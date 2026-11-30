@@ -31,7 +31,11 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
   <link rel="manifest" href="/site.webmanifest?v=2" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF7F4">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14100F">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161212">
+  <!-- Preload Critical Above-The-Fold Variable Fonts -->
+  <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -442,11 +446,11 @@
                 <!-- 2-Column Scannable KPI Metric Grid -->
                 <div class="exec-kpi-grid">
                   <div class="exec-kpi-box">
-                    <span class="exec-kpi-val">12,000+</span>
+                    <span class="exec-kpi-val"><span class="nowrap-token">12,000+</span></span>
                     <span class="exec-kpi-label">Normalized Records</span>
                   </div>
                   <div class="exec-kpi-box">
-                    <span class="exec-kpi-val exec-kpi-val-highlight">40%</span>
+                    <span class="exec-kpi-val exec-kpi-val-highlight"><span class="nowrap-token">40%</span></span>
                     <span class="exec-kpi-label">Turnaround Cut</span>
                   </div>
                 </div>
@@ -703,13 +707,13 @@
 
                   <!-- Dashed Horizontal Reference Gridlines -->
                   <line x1="40" y1="25" x2="520" y2="25" stroke="var(--border-hairline)" stroke-dasharray="4,4" />
-                  <text x="35" y="28" fill="var(--text-muted)" font-size="9" text-anchor="end" font-family="monospace">200k</text>
+                  <text x="35" y="28" fill="var(--text-muted)" font-size="12" text-anchor="end" font-family="var(--font-body)">200k</text>
                   <line x1="40" y1="65" x2="520" y2="65" stroke="var(--border-hairline)" stroke-dasharray="4,4" />
-                  <text x="35" y="68" fill="var(--text-muted)" font-size="9" text-anchor="end" font-family="monospace">150k</text>
+                  <text x="35" y="68" fill="var(--text-muted)" font-size="12" text-anchor="end" font-family="var(--font-body)">150k</text>
                   <line x1="40" y1="105" x2="520" y2="105" stroke="var(--border-hairline)" stroke-dasharray="4,4" />
-                  <text x="35" y="108" fill="var(--text-muted)" font-size="9" text-anchor="end" font-family="monospace">100k</text>
+                  <text x="35" y="108" fill="var(--text-muted)" font-size="12" text-anchor="end" font-family="var(--font-body)">100k</text>
                   <line x1="40" y1="145" x2="520" y2="145" stroke="var(--border-hairline)" />
-                  <text x="35" y="148" fill="var(--text-muted)" font-size="9" text-anchor="end" font-family="monospace">0</text>
+                  <text x="35" y="148" fill="var(--text-muted)" font-size="12" text-anchor="end" font-family="var(--font-body)">0</text>
 
                   <!-- Month 1: Jan -->
                   <rect x="58" y="70" width="22" height="75" rx="3" fill="url(#barRevGrad)" />
@@ -760,7 +764,7 @@
               <div class="sim-slider-row">
                 <div class="sim-slider-label">
                   <span>TARGET MONTHLY REVENUE</span>
-                  <span class="sim-slider-val mono" id="ctrl-rev-display">₹1,80,000</span>
+                  <span class="sim-slider-val mono" id="ctrl-rev-display">&nbsp;₹1,80,000&nbsp;</span>
                 </div>
                 <input type="range" class="sim-range-input" id="range-rev" min="50000" max="500000" step="10000" value="180000" oninput="recalculateSimulation()" aria-label="Target Monthly Revenue">
               </div>
@@ -776,7 +780,7 @@
               <div class="sim-slider-row">
                 <div class="sim-slider-label">
                   <span>REPEAT CUSTOMER RATE</span>
-                  <span class="sim-slider-val mono" id="ctrl-ret-display">40%</span>
+                  <span class="sim-slider-val mono" id="ctrl-ret-display"><span class="nowrap-token">40%</span></span>
                 </div>
                 <input type="range" class="sim-range-input" id="range-ret" min="15" max="75" step="5" value="40" oninput="recalculateSimulation()" aria-label="Repeat Customer Rate">
               </div>
@@ -894,7 +898,7 @@
               </div>
               <div class="etl-impact-callout">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                <span><strong>ETL Pipeline Solution:</strong> Automated Power Query M-code scripts ingest these messy rows, parse dates to ISO-8601, split postal components, extract numeric prices, and load distinct dimensional keys into MySQL 3NF tables—cutting weekly reporting turnaround by <strong>40%</strong>.</span>
+                <span><strong>ETL Pipeline Solution:</strong> Automated Power Query M-code scripts ingest these messy rows, parse dates to ISO-8601, split postal components, extract numeric prices, and load distinct dimensional keys into MySQL 3NF tables—cutting weekly reporting turnaround by <strong><span class="nowrap-token">40%</span></strong>.</span>
               </div>
             </div>
 
@@ -985,7 +989,7 @@
                   <button type="button" class="hub-slicer-pill" id="slicer-cbe" onclick="sliceRegionalData('Coimbatore', this)">Coimbatore</button>
                   <button type="button" class="hub-slicer-pill" id="slicer-hyd" onclick="sliceRegionalData('Hyderabad', this)">Hyderabad</button>
                 </div>
-                <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-pbi-modal" onclick="launchPowerBIEmbed()" style="font-size:11.5px; height:32px; padding:0 12px; gap:6px;">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-pbi-modal" onclick="launchPowerBIEmbed()" style="font-size:12px; height:36px; padding:0 12px; gap:6px;">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                   <span>Launch Pro Simulator</span>
                 </button>
@@ -1046,7 +1050,7 @@
                         <!-- Hover Tooltip -->
                         <div class="regional-bar-tooltip">
                           <div class="tip-title">Bangalore Distribution Hub</div>
-                          <div class="tip-row"><span>Revenue:</span><strong class="mono" id="tip-rev-blr">₹6,89,500</strong></div>
+                          <div class="tip-row"><span>Revenue:</span><strong class="mono" id="tip-rev-blr"><span class="nowrap-token">₹6,89,500</span></strong></div>
                           <div class="tip-row"><span>Order Count:</span><strong class="mono">4,120 orders</strong></div>
                           <div class="tip-row"><span>Average Order Value:</span><strong class="mono">₹1,673</strong></div>
                           <div class="tip-row"><span>YoY Revenue Growth:</span><strong class="text-green">+18.4%</strong></div>
@@ -1069,7 +1073,7 @@
                         <!-- Hover Tooltip -->
                         <div class="regional-bar-tooltip">
                           <div class="tip-title">Chennai Corporate Hub</div>
-                          <div class="tip-row"><span>Revenue:</span><strong class="mono" id="tip-rev-chn">₹5,84,200</strong></div>
+                          <div class="tip-row"><span>Revenue:</span><strong class="mono" id="tip-rev-chn"><span class="nowrap-token">₹5,84,200</span></strong></div>
                           <div class="tip-row"><span>Order Count:</span><strong class="mono">3,840 orders</strong></div>
                           <div class="tip-row"><span>Average Order Value:</span><strong class="mono">₹1,521</strong></div>
                           <div class="tip-row"><span>YoY Revenue Growth:</span><strong class="text-green">+14.2%</strong></div>
@@ -1092,7 +1096,7 @@
                         <!-- Hover Tooltip -->
                         <div class="regional-bar-tooltip">
                           <div class="tip-title">Coimbatore Logistics Hub</div>
-                          <div class="tip-row"><span>Revenue:</span><strong class="mono" id="tip-rev-cbe">₹3,42,800</strong></div>
+                          <div class="tip-row"><span>Revenue:</span><strong class="mono" id="tip-rev-cbe"><span class="nowrap-token">₹3,42,800</span></strong></div>
                           <div class="tip-row"><span>Order Count:</span><strong class="mono">2,420 orders</strong></div>
                           <div class="tip-row"><span>Average Order Value:</span><strong class="mono">₹1,416</strong></div>
                           <div class="tip-row"><span>YoY Revenue Growth:</span><strong class="text-green">+11.8%</strong></div>
@@ -1115,7 +1119,7 @@
                         <!-- Hover Tooltip -->
                         <div class="regional-bar-tooltip">
                           <div class="tip-title">Hyderabad Emerging Hub</div>
-                          <div class="tip-row"><span>Revenue:</span><strong class="mono" id="tip-rev-hyd">₹2,28,700</strong></div>
+                          <div class="tip-row"><span>Revenue:</span><strong class="mono" id="tip-rev-hyd"><span class="nowrap-token">₹2,28,700</span></strong></div>
                           <div class="tip-row"><span>Order Count:</span><strong class="mono">2,100 orders</strong></div>
                           <div class="tip-row"><span>Average Order Value:</span><strong class="mono">₹1,089</strong></div>
                           <div class="tip-row"><span>YoY Revenue Growth:</span><strong class="text-green">+9.6%</strong></div>
@@ -1297,7 +1301,7 @@
                 </div>
                 <div class="table-action-hint">
                   <span class="table-active-filter-indicator" id="table-filter-status">Filter: All Hubs (Active)</span>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="resetRegionalFilter()" style="font-size:11px; height:28px; padding:0 10px;">↺ Reset Selection</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="resetRegionalFilter()" style="font-size:12px; height:32px; padding:0 10px;">↺ Reset Selection</button>
                 </div>
               </div>
 
@@ -1325,7 +1329,7 @@
                       </td>
                       <td>Hardware &amp; IT</td>
                       <td class="mono font-semibold">4,120</td>
-                      <td class="mono font-bold" id="td-rev-blr">₹6,89,500</td>
+                      <td class="mono font-bold" id="td-rev-blr"><span class="nowrap-token">₹6,89,500</span></td>
                       <td><span class="mono font-bold text-green">35.2%</span></td>
                       <td><span class="mono">18.2 hrs</span> <span class="turnaround-improvement-pill">&minus;43%</span></td>
                       <td><span class="yoy-badge yoy-green">+18.4% YoY</span></td>
@@ -1340,7 +1344,7 @@
                       </td>
                       <td>Electronics</td>
                       <td class="mono font-semibold">3,840</td>
-                      <td class="mono font-bold" id="td-rev-chn">₹5,84,200</td>
+                      <td class="mono font-bold" id="td-rev-chn"><span class="nowrap-token">₹5,84,200</span></td>
                       <td><span class="mono font-bold text-green">33.8%</span></td>
                       <td><span class="mono">19.5 hrs</span> <span class="turnaround-improvement-pill">&minus;42%</span></td>
                       <td><span class="yoy-badge yoy-green">+14.2% YoY</span></td>
@@ -1355,7 +1359,7 @@
                       </td>
                       <td>Commercial Supplies</td>
                       <td class="mono font-semibold">2,420</td>
-                      <td class="mono font-bold" id="td-rev-cbe">₹3,42,800</td>
+                      <td class="mono font-bold" id="td-rev-cbe"><span class="nowrap-token">₹3,42,800</span></td>
                       <td><span class="mono font-bold text-green">31.4%</span></td>
                       <td><span class="mono">22.0 hrs</span> <span class="turnaround-improvement-pill">&minus;38%</span></td>
                       <td><span class="yoy-badge yoy-green">+11.8% YoY</span></td>
@@ -1370,7 +1374,7 @@
                       </td>
                       <td>Electronics</td>
                       <td class="mono font-semibold">2,100</td>
-                      <td class="mono font-bold" id="td-rev-hyd">₹2,28,700</td>
+                      <td class="mono font-bold" id="td-rev-hyd"><span class="nowrap-token">₹2,28,700</span></td>
                       <td><span class="mono font-bold text-amber">29.8%</span></td>
                       <td><span class="mono">24.5 hrs</span> <span class="turnaround-improvement-pill">&minus;36%</span></td>
                       <td><span class="yoy-badge yoy-amber">+9.6% YoY</span></td>
@@ -1381,7 +1385,7 @@
                       <td><strong>4 South India Hubs Total</strong></td>
                       <td>All Categories</td>
                       <td class="mono font-bold" id="td-total-orders">12,480</td>
-                      <td class="mono font-bold" id="td-total-rev">₹18,45,200</td>
+                      <td class="mono font-bold" id="td-total-rev"><span class="nowrap-token">₹18,45,200</span></td>
                       <td><span class="mono font-bold text-green">32.6% Wtd</span></td>
                       <td><span class="mono font-bold">20.8 hrs Wtd</span></td>
                       <td><span class="yoy-badge yoy-green">+14.8% Net</span></td>
@@ -2239,7 +2243,7 @@ GROUP BY p.category_name;
                   <span class="contact-channel-label">PHONE NUMBER (DIRECT CALL)</span>
                   <a href="tel:+919445780179" class="contact-channel-val mono">+91 9445780179</a>
                 </div>
-                <div class="contact-status-tag" style="font-size:11px; font-weight:700; color:var(--text-muted); padding:3px 8px; border-radius:6px; background:var(--bg-subtle); border:1px solid var(--border-hairline);">
+                <div class="contact-status-tag" style="font-size:12px; font-weight:600; color:var(--text-muted); padding:3px 8px; border-radius:6px; background:var(--bg-subtle); border:1px solid var(--border-hairline);">
                   Direct
                 </div>
               </div>
@@ -2320,10 +2324,10 @@ GROUP BY p.category_name;
               <!-- Navy S: Bottom-Left Foot -->
               <path class="brand-navy-shape" d="M 17 102.5 L 54.5 102.5 L 43.5 122.5 L 3.5 122.5 Z" fill="var(--brand-navy, var(--text-primary))" />
             </svg>
-              <span class="footer-brand-name" style="font-size:18px; font-weight:850; color:var(--brand-navy, var(--text-primary)); letter-spacing:0.12em; margin-top:6px;">SANJAI</span>
+              <span class="footer-brand-name" style="font-size:18px; font-weight:700; color:var(--brand-navy, var(--text-primary)); letter-spacing:0.12em; margin-top:6px;">SANJAI</span>
               <div class="footer-brand-sub" style="display:flex; align-items:center; gap:5px; width:130px; margin-top:2px;">
                 <div class="footer-brand-rule" style="flex:1; height:1.5px; background:var(--brand-navy, var(--text-primary));"></div>
-                <span class="footer-brand-role" style="font-size:9px; font-weight:800; color:var(--brand-orange, var(--accent)); letter-spacing:0.22em; text-transform:uppercase;">ANALYTICS</span>
+                <span class="footer-brand-role" style="font-size:12px; font-weight:700; color:var(--brand-orange, var(--accent)); letter-spacing:0.22em; text-transform:uppercase;">ANALYTICS</span>
                 <div class="footer-brand-rule" style="flex:1; height:1.5px; background:var(--brand-navy, var(--text-primary));"></div>
               </div>
             </div>
@@ -2550,7 +2554,7 @@ GROUP BY p.category_name;
         <div class="avatar-large-frame" onclick="window.closeModal('modal-avatar-preview')" style="cursor:pointer;" title="Click photo to minimize">
           <img src="assets/portrait.jpg" alt="Sanjai Ram M Portrait" class="avatar-large-img">
         </div>
-        <h4 style="margin:16px 0 4px; font-size:18px; font-weight:800; color:var(--text-primary);">Sanjai Ram M</h4>
+        <h4 style="margin:16px 0 4px; font-size:18px; font-weight:700; color:var(--text-primary);">Sanjai Ram M</h4>
         <p style="margin:0 0 16px; font-size:13.5px; color:var(--text-muted);">Data Analyst &amp; Business Intelligence Specialist &middot; Chennai, India</p>
         <button type="button" class="btn btn-outline" onclick="window.closeModal('modal-avatar-preview')" style="font-size:12px; height:36px; padding:0 16px;">
           <span>Tap photo or click here to minimize</span>
