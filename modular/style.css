@@ -5980,24 +5980,27 @@ html.sa-first-visit #sa-refresh-overlay {
 }
 
 .overview-hero-subline {
-  font-size: clamp(15px, 1.8vw, 18px);
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--text-secondary);
+  font-family: var(--font-body) !important;
+  font-size: var(--text-lead) !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  color: var(--text-muted) !important;
   margin: 0;
 }
 
 .overview-hero-subline .accent-highlight {
-  color: var(--accent-primary);
-  font-weight: 700;
+  color: var(--accent-primary) !important;
+  font-weight: 600 !important;
 }
 
 .overview-hero-prop {
-  font-size: 15px;
-  line-height: 1.68;
-  color: var(--text-secondary);
+  font-family: var(--font-body) !important;
+  font-size: var(--text-lead) !important;
+  line-height: var(--lh-lead) !important;
+  font-weight: 400 !important;
+  max-width: 56ch !important;
+  color: var(--text-secondary) !important;
   margin: 0 0 24px 0;
-  max-width: 620px;
 }
 
 /* CTAs */
