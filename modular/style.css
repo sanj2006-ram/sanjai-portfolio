@@ -4301,9 +4301,9 @@ html, body.deck-body {
 .avatar-large-img {
   width: 100%;
   height: auto;
-  max-height: 60vh;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
+  max-height: 65vh;
+  aspect-ratio: 991 / 1024;
+  object-fit: cover;
   display: block;
   transform: none;
   border-radius: 16px;
@@ -5926,15 +5926,15 @@ html.sa-first-visit #sa-refresh-overlay {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 78% 18%;
-  transform: scale(1.45);
-  transform-origin: 80% 20%;
+  object-position: 50% 14%;
+  transform: scale(1.12);
+  transform-origin: 50% 18%;
   display: block;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .exec-photo-wrap:hover .exec-photo-img {
-  transform: scale(1.52);
+  transform: scale(1.18);
 }
 
 .exec-photo-badge {
