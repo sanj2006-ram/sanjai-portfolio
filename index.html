@@ -7900,9 +7900,132 @@ html.sa-first-visit #sa-refresh-overlay {
   opacity: 0.4;
 }
 
+/* ==========================================================================
+   HUMAN-CRAFT ICONOGRAPHY & OVERFLOW SAFEGUARDS
+   ========================================================================== */
+
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.icon-sm { width: 16px; height: 16px; }
+.icon-md { width: 20px; height: 20px; }
+.icon-lg { width: 24px; height: 24px; }
+
+/* Theme toggle icon state visibility */
+[data-theme="light"] .icon-sun { display: none !important; }
+[data-theme="light"] .icon-moon { display: inline-block !important; }
+[data-theme="dark"] .icon-sun { display: inline-block !important; }
+[data-theme="dark"] .icon-moon { display: none !important; }
+
+/* Text wrapping & anti-overflow rules */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: manual;
+}
+
+p, li, span {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.overview-hero-left,
+.overview-hero-right,
+.cockpit-simulator-grid > *,
+.project-flagship-card > * {
+  min-width: 0;
+}
+
+/* Ensure contact form inputs are min 48px height with 16px font */
+.form-input,
+.form-textarea,
+.contact-form-input,
+.contact-form-textarea {
+  min-height: 48px;
+  font-size: 16px !important;
+}
+
+/* Wide content self-contained horizontal scroll */
+.table-scroll-wrapper,
+.code-scroll-wrapper,
+.matrix-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 </style>
 </head>
 <body class="deck-body">
+  <!-- Custom SVG Icon Sprite (24x24, 1.75px stroke, round caps/joins, currentColor) -->
+  <svg style="display: none;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </symbol>
+    <symbol id="icon-summary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+    </symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+    </symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+    </symbol>
+    <symbol id="icon-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+    </symbol>
+    <symbol id="icon-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+    </symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/>
+    </symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+    </symbol>
+    <symbol id="icon-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+    </symbol>
+    <symbol id="icon-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+    </symbol>
+  </svg>
+
 
   <!-- First-Visit Full Intro Screen (Plays Once Only) -->
   <div id="sw-reload-gate" class="reload-gate" aria-hidden="true">
@@ -7993,17 +8116,18 @@ html.sa-first-visit #sa-refresh-overlay {
 
         <!-- Theme Toggle -->
         <button type="button" class="header-icon-btn desktop-only" id="btn-theme-toggle" title="Toggle dark/light theme" aria-label="Toggle theme" onclick="window.toggleTheme()">
-          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon icon-md icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+          <svg class="icon icon-md icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
         </button>
 
         <!-- Desktop Action Buttons: ⚡ 15s Summary + Download Resume -->
         <button type="button" class="btn btn-sm btn-nav-summary desktop-only" onclick="window.openRecruiterSummaryModal()">
-          <span>⚡ 15s Summary</span>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-summary"></use></svg>
+          <span>Quick summary</span>
         </button>
         <button type="button" class="btn btn-sm btn-nav-resume desktop-only" onclick="window.printResume()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Download Resume</span>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-download"></use></svg>
+          <span>Download resume</span>
         </button>
 
         <!-- Mobile Right: Compact Resume Pill (<= 768px only) -->
@@ -8052,15 +8176,15 @@ html.sa-first-visit #sa-refresh-overlay {
       </div>
       <div class="drawer-action-grid">
         <button type="button" class="btn btn-outline" onclick="window.openRecruiterSummaryModal(); window.closeMobileMenu();" style="flex:1; justify-content:center; height:44px;">
-          <span>⚡ 15s Summary</span>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-summary"></use></svg><span>Quick summary</span>
         </button>
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-primary" onclick="window.closeMobileMenu()" style="flex:1; justify-content:center; height:44px;">
           <span>Email (Gmail)</span>
         </a>
             <div class="drawer-theme-box" style="margin-top: 12px;">
         <button type="button" class="drawer-theme-btn" id="btn-drawer-theme-toggle" onclick="window.toggleTheme()" aria-label="Toggle dark/light theme">
-          <span class="icon-sun">☀️</span>
-          <span class="icon-moon">🌙</span>
+          <svg class="icon icon-sm icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+          <svg class="icon icon-sm icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
           <span class="theme-toggle-label">Light Mode</span>
         </button>
       </div>
@@ -8087,7 +8211,7 @@ html.sa-first-visit #sa-refresh-overlay {
               <!-- Status Badge -->
               <div class="status-badge-executive">
                 <span class="status-dot-pulse"></span>
-                <span class="status-badge-text">AVAILABLE FOR DATA ANALYST &amp; BI ROLES</span>
+                <span class="status-badge-text">Open to data analyst roles</span>
               </div>
 
               <!-- Main Headline & Subheadline -->
@@ -8100,21 +8224,21 @@ html.sa-first-visit #sa-refresh-overlay {
 
               <!-- Concise 2-Sentence Value Proposition -->
               <p class="overview-hero-prop">
-                Transforming raw transactional datasets into normalized 3NF relational schemas, scalable star-schema dimensional models, and executive Power BI cockpits. Grounded in commercial accounting rigor and hands-on experience authoring performant DAX measures and automated Power Query ETL pipelines.
+                I build clean data models, Power BI dashboards, and ETL pipelines that turn messy business transactions into clear decisions. My background in commerce helps me understand the accounting behind every metric.
               </p>
 
               <!-- Primary CTAs -->
               <div class="overview-hero-ctas">
                 <button type="button" class="btn btn-primary overview-cta-btn" onclick="window.goToScreen(1)">
-                  <span>Explore BI Cockpit</span>
+                  <span>Try the dashboard</span>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
                 <button type="button" class="btn btn-secondary overview-cta-btn" onclick="window.goToScreen(2)">
-                  <span>View Projects</span>
+                  <span>View projects</span>
                 </button>
                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Role%20Inquiry%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-outline overview-cta-btn" title="Compose direct email in Gmail">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  <span>Email via Gmail</span>
+                  <span>Email me</span>
                 </a>
               </div>
 
@@ -8208,12 +8332,12 @@ html.sa-first-visit #sa-refresh-overlay {
           <div class="overview-bento-section">
             <div class="overview-bento-header">
               <span class="bento-section-eyebrow">PORTFOLIO HIGHLIGHTS &amp; ARCHITECTURE</span>
-              <h2 class="bento-section-title">Production Intelligence at a Glance</h2>
+              <h2 class="bento-section-title">Highlights</h2>
             </div>
 
             <div class="overview-bento-grid">
               
-              <!-- Bento Card 1: Featured BI Dashboard -->
+              <!-- Bento Card 1: Sales and margin dashboard -->
               <div class="bento-summary-card">
                 <div class="bento-card-top">
                   <div class="bento-card-tag">01 &middot; INTERACTIVE COCKPIT</div>
@@ -8221,7 +8345,7 @@ html.sa-first-visit #sa-refresh-overlay {
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                   </div>
                 </div>
-                <h3 class="bento-card-title">Featured BI Dashboard</h3>
+                <h3 class="bento-card-title">Sales and margin dashboard</h3>
                 <p class="bento-card-desc">
                   Interactive sales, margin, and retention simulator demonstrating live CALCULATE measures, dynamic parameter binding, and Star Schema vs. Raw Data relational comparison.
                 </p>
@@ -8231,13 +8355,13 @@ html.sa-first-visit #sa-refresh-overlay {
                 </div>
                 <div class="bento-card-action">
                   <button type="button" class="btn btn-outline btn-sm bento-nav-btn" onclick="window.goToScreen(1)">
-                    <span>Explore BI Cockpit</span>
+                    <span>Try the dashboard</span>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
                   </button>
                 </div>
               </div>
 
-              <!-- Bento Card 2: Core Technical Stack -->
+              <!-- Bento Card 2: Technical tools -->
               <div class="bento-summary-card">
                 <div class="bento-card-top">
                   <div class="bento-card-tag">02 &middot; TECHNICAL COMPETENCIES</div>
@@ -8245,7 +8369,7 @@ html.sa-first-visit #sa-refresh-overlay {
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
                   </div>
                 </div>
-                <h3 class="bento-card-title">Core Technical Stack</h3>
+                <h3 class="bento-card-title">Technical tools</h3>
                 <p class="bento-card-desc">
                   Rigorous data architecture across Power BI Pro, Star Schema dimensional design, MySQL 3NF normalization, CTEs, window functions, and automated Power Query M-code ETL.
                 </p>
@@ -8261,7 +8385,7 @@ html.sa-first-visit #sa-refresh-overlay {
                 </div>
               </div>
 
-              <!-- Bento Card 3: Verified Internship Experience -->
+              <!-- Bento Card 3: Internship experience -->
               <div class="bento-summary-card">
                 <div class="bento-card-top">
                   <div class="bento-card-tag">03 &middot; VERIFIED EXPERIENCE</div>
@@ -8269,7 +8393,7 @@ html.sa-first-visit #sa-refresh-overlay {
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                   </div>
                 </div>
-                <h3 class="bento-card-title">Verified Internship Experience</h3>
+                <h3 class="bento-card-title">Internship experience</h3>
                 <p class="bento-card-desc">
                   Data Analytics &amp; BI Intern at Izeon Innovative Pvt Ltd. Ingested and structured 12,000+ sales records into 3NF MySQL, cutting recurring weekly reporting turnaround by 40%.
                 </p>
@@ -8323,7 +8447,7 @@ html.sa-first-visit #sa-refresh-overlay {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             <span>Interactive BI Cockpit &amp; Sandbox</span>
           </span>
-          <h2 class="section-giant-title">Sales &amp; Margin Analytics Cockpit</h2>
+          <h2 class="section-giant-title">Sales and margin simulator</h2>
           <p class="section-subtitle-text">
             Adjust monthly targets and operating margins to see dynamic DAX formula binding, SVG charts, and relational schema validation in real time.
           </p>
@@ -9186,7 +9310,7 @@ GROUP BY p.category_name;
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
             <span>Production Case Studies &amp; Data Pipelines</span>
           </span>
-          <h2 class="section-giant-title">Enterprise Analytics Projects</h2>
+          <h2 class="section-giant-title">Featured projects</h2>
           <p class="section-subtitle-text">
             Production data models, ETL pipelines, and executive dashboards built for verified commercial impact.
           </p>
@@ -9220,7 +9344,7 @@ GROUP BY p.category_name;
             <div class="case-meta-list">
               <div class="case-block-header">
                 <div class="case-meta-tag">FLAGSHIP INTERNSHIP CASE STUDY</div>
-                <h3 class="case-main-title">Commercial Sales &amp; Revenue Intelligence Pipeline</h3>
+                <h3 class="case-main-title">Sales and revenue analytics pipeline</h3>
                 <div class="case-org-line">Izeon Innovative Pvt Ltd &middot; Chennai, India</div>
               </div>
 
@@ -9362,7 +9486,7 @@ GROUP BY p.category_name;
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
             <span>Technical Competencies</span>
           </span>
-          <h2 class="section-giant-title">Skills &amp; Practical Applications</h2>
+          <h2 class="section-giant-title">Skills</h2>
           <p class="section-subtitle-text">
             Scannable overview of production tooling, data architecture, and commercial acumen.
           </p>
@@ -9595,7 +9719,7 @@ GROUP BY p.category_name;
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
             <span>Professional Background</span>
           </span>
-          <h2 class="section-giant-title">Experience &amp; Education</h2>
+          <h2 class="section-giant-title">Experience and education</h2>
           <p class="section-subtitle-text">
             Verified professional track record, practical internship, and academic credentials.
           </p>
@@ -9737,7 +9861,7 @@ GROUP BY p.category_name;
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               <span>Executive ATS Dossier</span>
             </span>
-            <h2 class="section-title-h2">Verified Candidate Dossier</h2>
+            <h2 class="section-title-h2">Resume</h2>
             <p class="section-subtitle-p">Enterprise-standard single-page ATS resume, verified academic credentials, and immediate communication channels.</p>
           </div>
 
@@ -9750,7 +9874,7 @@ GROUP BY p.category_name;
               </button>
               <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-secondary dossier-btn-email" title="Email Sanjai Ram in Gmail">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                <span>Email via Gmail</span>
+                <span>Email me</span>
               </a>
             </div>
             <div class="dossier-jump-bar" aria-label="Resume sections quick navigation">
@@ -10089,13 +10213,13 @@ GROUP BY p.category_name;
     </div>
   </nav>
 
-  <!-- ⚡ 15s Recruiter Summary Modal -->
+  <!-- Quick recruiter summary Modal -->
   <div class="modal-backdrop" id="modal-recruiter-summary" aria-hidden="true" onclick="if(event.target === this) window.closeModal('modal-recruiter-summary')">
     <div class="modal-card modal-card-summary" role="dialog" aria-modal="true" aria-labelledby="recruiter-modal-title">
       <div class="modal-header">
         <div class="modal-title-lockup">
           <span class="modal-eyebrow">EXECUTIVE BRIEFING &middot; 15-SECOND SNAPSHOT</span>
-          <h3 class="modal-title" id="recruiter-modal-title">⚡ 15s Recruiter Summary</h3>
+          <h3 class="modal-title" id="recruiter-modal-title">Quick recruiter summary</h3>
         </div>
         <button type="button" class="modal-close-btn" onclick="window.closeModal('modal-recruiter-summary')" aria-label="Close modal">&times;</button>
       </div>
@@ -10135,7 +10259,7 @@ GROUP BY p.category_name;
         </button>
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <span>Email via Gmail</span>
+          <span>Email me</span>
         </a>
       </div>
     </div>
@@ -10208,7 +10332,7 @@ GROUP BY p.category_name;
 
         <div class="palette-group-heading">QUICK ACTIONS</div>
         <div class="palette-item" data-action="recruiter-summary" onclick="window.closeModal('modal-command-palette'); window.openRecruiterSummaryModal();">
-          <div class="palette-item-icon">⚡</div>
+          <div class="palette-item-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-summary"></use></svg></div>
           <div class="palette-item-content">
             <span class="palette-item-title">15-Second Recruiter Summary</span>
             <span class="palette-item-sub">Executive 3-bullet candidate snapshot &amp; key accomplishments</span>
@@ -10217,7 +10341,7 @@ GROUP BY p.category_name;
         </div>
 
         <div class="palette-item" data-action="print-resume" onclick="window.closeModal('modal-command-palette'); window.printResume();">
-          <div class="palette-item-icon">🖨️</div>
+          <div class="palette-item-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-print"></use></svg></div>
           <div class="palette-item-content">
             <span class="palette-item-title">Print / Save Resume PDF</span>
             <span class="palette-item-sub">Trigger clean single-page black &amp; white A4 print view</span>
@@ -10226,7 +10350,7 @@ GROUP BY p.category_name;
         </div>
 
         <div class="palette-item" data-action="gmail-compose" onclick="window.closeModal('modal-command-palette'); window.open('https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M', '_blank');">
-          <div class="palette-item-icon">✉️</div>
+          <div class="palette-item-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-mail"></use></svg></div>
           <div class="palette-item-content">
             <span class="palette-item-title">Email Direct via Gmail</span>
             <span class="palette-item-sub">Launch pre-addressed draft to sanjairam1179@gmail.com</span>
@@ -10235,7 +10359,7 @@ GROUP BY p.category_name;
         </div>
 
         <div class="palette-item" data-action="toggle-theme" onclick="window.closeModal('modal-command-palette'); window.toggleTheme();">
-          <div class="palette-item-icon">🌓</div>
+          <div class="palette-item-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-moon"></use></svg></div>
           <div class="palette-item-content">
             <span class="palette-item-title">Toggle Dark / Light Theme</span>
             <span class="palette-item-sub">Switch visual appearance contrast mode</span>
@@ -10404,7 +10528,7 @@ GROUP BY p.category_name;
         <h4 class="legal-heading">3. Intellectual Property Rights</h4>
         <ul class="legal-list">
           <li>All original content, portfolio case studies, DAX expressions, relational database diagrams, resume layouts, and branding assets on this Website are the intellectual property of <strong>Sanjai Ram M</strong>, with frontend architecture and technical implementation maintained by <strong>Sarvesh Works</strong> (<a href="https://sarveshworks.vercel.app" target="_blank" rel="noopener noreferrer" class="legal-link">https://sarveshworks.vercel.app</a>), unless otherwise stated.</li>
-          <li>You may view, download, or print the <strong>Resume / Verified Candidate Dossier</strong> strictly for legitimate recruitment, hiring evaluation, or academic reference purposes.</li>
+          <li>You may view, download, or print the <strong>Resume / Resume</strong> strictly for legitimate recruitment, hiring evaluation, or academic reference purposes.</li>
           <li>You may <strong>not</strong> scrape, clone, redistribute, commercially exploit, or misrepresent any code, visual design, or portfolio work on this Website as your own without prior written consent.</li>
         </ul>
 

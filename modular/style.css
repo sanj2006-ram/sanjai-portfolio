@@ -7778,3 +7778,59 @@ html.sa-first-visit #sa-refresh-overlay {
 .regional-row.dimmed {
   opacity: 0.4;
 }
+
+/* ==========================================================================
+   HUMAN-CRAFT ICONOGRAPHY & OVERFLOW SAFEGUARDS
+   ========================================================================== */
+
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.icon-sm { width: 16px; height: 16px; }
+.icon-md { width: 20px; height: 20px; }
+.icon-lg { width: 24px; height: 24px; }
+
+/* Theme toggle icon state visibility */
+[data-theme="light"] .icon-sun { display: none !important; }
+[data-theme="light"] .icon-moon { display: inline-block !important; }
+[data-theme="dark"] .icon-sun { display: inline-block !important; }
+[data-theme="dark"] .icon-moon { display: none !important; }
+
+/* Text wrapping & anti-overflow rules */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: manual;
+}
+
+p, li, span {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.overview-hero-left,
+.overview-hero-right,
+.cockpit-simulator-grid > *,
+.project-flagship-card > * {
+  min-width: 0;
+}
+
+/* Ensure contact form inputs are min 48px height with 16px font */
+.form-input,
+.form-textarea,
+.contact-form-input,
+.contact-form-textarea {
+  min-height: 48px;
+  font-size: 16px !important;
+}
+
+/* Wide content self-contained horizontal scroll */
+.table-scroll-wrapper,
+.code-scroll-wrapper,
+.matrix-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
