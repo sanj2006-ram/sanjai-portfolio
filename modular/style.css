@@ -6941,7 +6941,7 @@ html.sa-first-visit #sa-refresh-overlay {
   }
 }
 
-/* 2. Equal-Width 6-Column Mobile Dock (< 768px) */
+/* 2. Equal-Width 5-Column Mobile Bottom Dock (< 768px, Flush to Bottom) */
 @media (max-width: 768px) {
   .bottom-floating-dock {
     display: flex !important;
@@ -6952,60 +6952,107 @@ html.sa-first-visit #sa-refresh-overlay {
     transform: none !important;
     width: 100% !important;
     z-index: 50 !important;
-    pointer-events: none !important;
-    background: transparent !important;
-    padding: 0 6px 8px 6px !important;
+    pointer-events: auto !important;
+    background: var(--bg-surface) !important;
+    border-top: 1px solid var(--border-hairline) !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px !important;
     box-sizing: border-box !important;
   }
+
+  [data-theme="dark"] .bottom-floating-dock {
+    background: rgba(30, 24, 24, 0.95) !important;
+    border-top: 1px solid #332727 !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.35) !important;
+  }
+
   .dock-container-pill {
     pointer-events: auto !important;
     position: relative !important;
     display: grid !important;
-    grid-template-columns: repeat(6, 1fr) !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    align-items: center !important;
+    justify-items: center !important;
     width: 100% !important;
     max-width: 100% !important;
-    padding: 4px 2px !important;
-    gap: 2px !important;
-    border-radius: 14px !important;
+    padding: 0 !important;
+    gap: 3px !important;
+    border-radius: 0 !important;
     box-sizing: border-box !important;
-    background: var(--bg-surface) !important;
-    border: 1px solid var(--border-hairline) !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
   }
+
   .dock-pill-item {
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
     align-items: center !important;
     min-height: 44px !important;
-    padding: 2px 1px !important;
-    font-size: 12px !important;
-    text-align: center !important;
+    padding: 4px 2px !important;
     width: 100% !important;
-    gap: 2px !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+    gap: 3px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 8px !important;
+    color: var(--text-muted) !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+    transition: all 0.15s ease !important;
   }
+
   .dock-item-dot {
     display: inline-block !important;
     width: 4px !important;
     height: 4px !important;
     border-radius: 50% !important;
     background: currentColor !important;
+    opacity: 0.7 !important;
+    flex-shrink: 0 !important;
   }
+
+  .dock-item-name {
+    display: block !important;
+    width: 100% !important;
+    font-family: var(--font-body) !important;
+    font-size: clamp(0.65rem, 2.8vw, 0.75rem) !important;
+    font-weight: 500 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.01em !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
   .dock-active-pill-bg {
     display: none !important;
   }
+
   .dock-pill-item.active {
     background: var(--accent-primary) !important;
     color: #FFFFFF !important;
-    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(143, 43, 64, 0.25) !important;
   }
-  .deck-main {
-    padding-bottom: 72px !important;
+
+  [data-theme="dark"] .dock-pill-item.active {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(217, 95, 107, 0.3) !important;
+  }
+
+  .dock-pill-item.active .dock-item-name {
+    font-weight: 600 !important;
+  }
+
+  .deck-main,
+  .deck-screen,
+  .screen-content-layout {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 

@@ -33,9 +33,14 @@
      -------------------------------------------------------------------------- */
   function updateDockPillPosition(idx) {
     if (!dockActivePillBg) dockActivePillBg = document.getElementById('dock-active-pill-bg');
-    if (!dockActivePillBg || !dockPillItems[idx]) return;
+    if (!dockActivePillBg) return;
+    if (!dockPillItems[idx]) {
+      dockActivePillBg.style.opacity = '0';
+      return;
+    }
 
     var activeBtn = dockPillItems[idx];
+    dockActivePillBg.style.opacity = '1';
     dockActivePillBg.style.transform = 'translate3d(' + activeBtn.offsetLeft + 'px, 0, 0)';
     dockActivePillBg.style.width = activeBtn.offsetWidth + 'px';
   }
