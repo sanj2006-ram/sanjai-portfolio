@@ -30,7 +30,8 @@
   <link rel="shortcut icon" href="/favicon.ico?v=2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
   <link rel="manifest" href="/site.webmanifest?v=2" />
-  <meta name="theme-color" content="#0F172A" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF7F4">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14100F">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -126,95 +127,188 @@
 
 /* ---------- 1. ROOT DESIGN TOKENS (WARM EDITORIAL ALABASTER LIGHT + GRAPHITE OBSIDIAN DARK) ---------- */
 
-/* Light Theme (Warm Editorial Alabaster) */
+/* Light Theme (Photo-Derived: Maroon & Warm Alabaster) */
+:root,
 :root[data-theme="light"],
 html[data-theme="light"],
 body[data-theme="light"],
 [data-theme="light"] {
-  --bg-canvas: #F7F7F5;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #EFECE6;
-  --bg-nav: rgba(247, 247, 245, 0.96);
-  --border-hairline: #E2DFD7;
-  --border-strong: #CBC6B9;
-  --text-primary: #14171A;
-  --text-secondary: #4E5661;
-  --text-muted: #6E7681;
-  --accent-primary: #1E40AF; /* Executive Royal Blue */
-  --accent-primary-hover: #1E3A8A;
-  --accent-tint: rgba(30, 64, 175, 0.08);
-  --accent-gold: #B45309; /* Power BI Ochre/Amber highlight */
-  --accent-gold-tint: rgba(180, 83, 9, 0.10);
-  --positive: #15803D;
-  --positive-tint: rgba(21, 128, 61, 0.10);
-  --card-shadow: 0 1px 3px rgba(20, 23, 26, 0.05), 0 1px 2px rgba(20, 23, 26, 0.03);
+  --bg: #FBF7F4;
+  --surface: #FFFFFF;
+  --surface-2: #F3ECE7;
+  --border: #E8DDD6;
+  --text: #1C1412;
+  --text-muted: #6B5E58;
+  --primary: #8F2B40;
+  --primary-hover: #6B1D2E;
+  --primary-text: #8F2B40;
+  --on-primary: #FFFFFF;
+  --accent: #9A4A27;
+  --success: #2F7D5B;
+  --warning: #9A6A12;
+  --danger: #C2410C;
+  --focus-ring: 0 0 0 3px rgba(143, 43, 64, 0.35);
+  color-scheme: light;
 
   /* Aliased Semantic Variables for Compatibility */
+  --bg-canvas: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-subtle: var(--surface-2);
+  --bg-nav: rgba(251, 247, 244, 0.94);
+  --border-hairline: var(--border);
+  --border-strong: #D4C4B9;
+  --border-subtle: var(--border);
+  --text-primary: var(--text);
+  --text-secondary: #554842;
+  --text-muted: var(--text-muted);
+  --accent-primary: var(--primary);
+  --accent-primary-hover: var(--primary-hover);
+  --accent-tint: rgba(143, 43, 64, 0.08);
+  --accent-gold: var(--accent);
+  --accent-gold-tint: rgba(154, 74, 39, 0.10);
+  --positive: var(--success);
+  --positive-tint: rgba(47, 125, 91, 0.10);
+  --card-shadow: 0 1px 3px rgba(28, 20, 18, 0.05), 0 1px 2px rgba(28, 20, 18, 0.03);
+
   --bg-card: var(--bg-surface);
   --bg-card-hover: var(--bg-subtle);
-  --border-subtle: var(--border-hairline);
-  --border-focus: var(--accent-primary);
+  --border-focus: var(--primary);
   --text-pure: var(--text-primary);
-  --brand-navy: #0A1622;
-  --brand-orange: #DE4B00;
+  --brand-navy: var(--text-primary);
+  --brand-orange: var(--accent);
   --accent-hover: var(--accent-primary-hover);
   --accent-subtle: var(--accent-tint);
   --accent-green: var(--positive);
   --accent-green-subtle: var(--positive-tint);
-  --accent-green-border: rgba(21, 128, 61, 0.25);
-  --accent-amber: var(--accent-gold);
-  --accent-amber-subtle: var(--accent-gold-tint);
-  --accent-red: #DC2626;
-  --accent-red-subtle: rgba(220, 38, 38, 0.08);
+  --accent-green-border: rgba(47, 125, 91, 0.25);
+  --accent-amber: var(--warning);
+  --accent-amber-subtle: rgba(154, 106, 18, 0.10);
+  --accent-red: var(--danger);
+  --accent-red-subtle: rgba(194, 65, 12, 0.10);
   --shadow-subtle: var(--card-shadow);
   --shadow-card: var(--card-shadow);
-  --shadow-elevated: 0 10px 15px -3px rgba(20, 23, 26, 0.08), 0 4px 6px -2px rgba(20, 23, 26, 0.04);
+  --shadow-elevated: 0 10px 20px -3px rgba(28, 20, 18, 0.08), 0 4px 6px -2px rgba(28, 20, 18, 0.04);
 }
 
-/* Dark Theme (Graphite Obsidian, Zero AI Neon) - Default */
-:root,
+/* Dark Theme (Photo-Derived: Near-Black Hair & Bright Maroon) */
 :root[data-theme="dark"],
 html[data-theme="dark"],
 body[data-theme="dark"],
 [data-theme="dark"] {
-  --bg-canvas: #0E1116;
-  --bg-surface: #161B22;
-  --bg-subtle: #1F2630;
-  --bg-nav: rgba(14, 17, 22, 0.96);
-  --border-hairline: #2B333E;
-  --border-strong: #3B4554;
-  --text-primary: #F0F3F6;
-  --text-secondary: #9BA3AF;
-  --text-muted: #76808F;
-  --accent-primary: #58A6FF; /* Executive Slate Blue */
-  --accent-primary-hover: #79B8FF;
-  --accent-tint: rgba(88, 166, 255, 0.12);
-  --accent-gold: #E3B341; /* Power BI Warm Gold highlight */
-  --accent-gold-tint: rgba(227, 179, 65, 0.12);
-  --positive: #3FB950;
-  --positive-tint: rgba(63, 185, 80, 0.12);
-  --card-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --bg: #14100F;
+  --surface: #1E1816;
+  --surface-2: #281F1C;
+  --border: #3A2E2A;
+  --text: #F3EBE6;
+  --text-muted: #A89A93;
+  --primary: #C24560;
+  --primary-hover: #D8657D;
+  --primary-text: #F08CA0;
+  --on-primary: #FFFFFF;
+  --accent: #E08B5E;
+  --success: #5FBF95;
+  --warning: #E3B24F;
+  --danger: #F0845C;
+  --focus-ring: 0 0 0 3px rgba(240, 140, 160, 0.45);
+  color-scheme: dark;
 
   /* Aliased Semantic Variables for Compatibility */
+  --bg-canvas: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-subtle: var(--surface-2);
+  --bg-nav: rgba(20, 16, 15, 0.94);
+  --border-hairline: var(--border);
+  --border-strong: #4E3E38;
+  --border-subtle: var(--border);
+  --text-primary: var(--text);
+  --text-secondary: #C5B7AF;
+  --text-muted: var(--text-muted);
+  --accent-primary: var(--primary);
+  --accent-primary-hover: var(--primary-hover);
+  --accent-tint: rgba(194, 69, 96, 0.15);
+  --accent-gold: var(--accent);
+  --accent-gold-tint: rgba(224, 139, 94, 0.15);
+  --positive: var(--success);
+  --positive-tint: rgba(95, 191, 149, 0.15);
+  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+
   --bg-card: var(--bg-surface);
   --bg-card-hover: var(--bg-subtle);
-  --border-subtle: var(--border-hairline);
-  --border-focus: var(--accent-primary);
+  --border-focus: var(--primary);
   --text-pure: var(--text-primary);
-  --brand-navy: #F8FAFC;
-  --brand-orange: #FF6A00;
+  --brand-navy: var(--text-primary);
+  --brand-orange: var(--accent);
   --accent-hover: var(--accent-primary-hover);
   --accent-subtle: var(--accent-tint);
   --accent-green: var(--positive);
   --accent-green-subtle: var(--positive-tint);
-  --accent-green-border: rgba(63, 185, 80, 0.25);
-  --accent-amber: var(--accent-gold);
-  --accent-amber-subtle: var(--accent-gold-tint);
-  --accent-red: #F85149;
-  --accent-red-subtle: rgba(248, 81, 73, 0.12);
+  --accent-green-border: rgba(95, 191, 149, 0.25);
+  --accent-amber: var(--warning);
+  --accent-amber-subtle: rgba(227, 178, 79, 0.15);
+  --accent-red: var(--danger);
+  --accent-red-subtle: rgba(240, 132, 92, 0.15);
   --shadow-subtle: var(--card-shadow);
   --shadow-card: var(--card-shadow);
-  --shadow-elevated: 0 12px 24px -4px rgba(0, 0, 0, 0.4);
+  --shadow-elevated: 0 14px 28px -4px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14100F;
+    --surface: #1E1816;
+    --surface-2: #281F1C;
+    --border: #3A2E2A;
+    --text: #F3EBE6;
+    --text-muted: #A89A93;
+    --primary: #C24560;
+    --primary-hover: #D8657D;
+    --primary-text: #F08CA0;
+    --on-primary: #FFFFFF;
+    --accent: #E08B5E;
+    --success: #5FBF95;
+    --warning: #E3B24F;
+    --danger: #F0845C;
+    --focus-ring: 0 0 0 3px rgba(240, 140, 160, 0.45);
+    color-scheme: dark;
+
+    --bg-canvas: var(--bg);
+    --bg-surface: var(--surface);
+    --bg-subtle: var(--surface-2);
+    --bg-nav: rgba(20, 16, 15, 0.94);
+    --border-hairline: var(--border);
+    --border-strong: #4E3E38;
+    --border-subtle: var(--border);
+    --text-primary: var(--text);
+    --text-secondary: #C5B7AF;
+    --text-muted: var(--text-muted);
+    --accent-primary: var(--primary);
+    --accent-primary-hover: var(--primary-hover);
+    --accent-tint: rgba(194, 69, 96, 0.15);
+    --accent-gold: var(--accent);
+    --accent-gold-tint: rgba(224, 139, 94, 0.15);
+    --positive: var(--success);
+    --positive-tint: rgba(95, 191, 149, 0.15);
+    --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+
+    --bg-card: var(--bg-surface);
+    --bg-card-hover: var(--bg-subtle);
+    --border-focus: var(--primary);
+    --text-pure: var(--text-primary);
+    --brand-navy: var(--text-primary);
+    --brand-orange: var(--accent);
+    --accent-hover: var(--accent-primary-hover);
+    --accent-subtle: var(--accent-tint);
+    --accent-green: var(--positive);
+    --accent-green-subtle: var(--positive-tint);
+    --accent-green-border: rgba(95, 191, 149, 0.25);
+    --accent-amber: var(--warning);
+    --accent-amber-subtle: rgba(227, 178, 79, 0.15);
+    --accent-red: var(--danger);
+    --accent-red-subtle: rgba(240, 132, 92, 0.15);
+    --shadow-subtle: var(--card-shadow);
+    --shadow-card: var(--card-shadow);
+    --shadow-elevated: 0 14px 28px -4px rgba(0, 0, 0, 0.55);
+  }
 }
 
 :root {
@@ -494,7 +588,7 @@ button, input, textarea {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: #0F172A;
+  background: var(--text-primary);
   color: #FFFFFF;
   padding: 10px 18px;
   border-radius: 8px;
@@ -641,7 +735,7 @@ button, input, textarea {
 }
 
 html[data-theme="dark"] .sw-reload-overlay {
-  background: #0F172A;
+  background: var(--text-primary);
 }
 
 .sw-reload-overlay.dismissed {
@@ -662,13 +756,13 @@ html[data-theme="dark"] .sw-reload-overlay {
   width: 8px;
   height: 36px;
   border-radius: 4px;
-  background: #2563EB;
+  background: var(--primary);
   transform-origin: bottom;
   animation: v0BarAnim 750ms ease-in-out infinite;
 }
 
 .v0-bar-1 { animation-delay: 0ms; }
-.v0-bar-2 { animation-delay: 80ms; background: #3B82F6; }
+.v0-bar-2 { animation-delay: 80ms; background: var(--primary); }
 .v0-bar-3 { animation-delay: 160ms; background: #60A5FA; }
 
 @keyframes v0BarAnim {
@@ -692,7 +786,7 @@ html[data-theme="dark"] .sw-reload-overlay {
   left: 0;
   width: 100%;
   height: 1px;
-  background: #2563EB;
+  background: var(--primary);
   transform-origin: center;
   animation: v1SnapH 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -703,7 +797,7 @@ html[data-theme="dark"] .sw-reload-overlay {
   left: 50%;
   width: 1px;
   height: 100%;
-  background: #2563EB;
+  background: var(--primary);
   transform-origin: center;
   animation: v1SnapV 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -714,7 +808,7 @@ html[data-theme="dark"] .sw-reload-overlay {
   font-family: var(--font-mono);
   font-size: 1rem;
   font-weight: 800;
-  color: #0F172A;
+  color: var(--text-primary);
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 8px;
@@ -760,7 +854,7 @@ html[data-theme="dark"] .sw-reload-overlay {
   position: absolute;
   font-size: 0.75rem;
   font-weight: 800;
-  color: #2563EB;
+  color: var(--primary);
 }
 
 @keyframes v2SweepAnim {
@@ -787,7 +881,7 @@ html[data-theme="dark"] .sw-reload-overlay {
 }
 
 html[data-theme="dark"] .v3-curtain {
-  background: #0F172A;
+  background: var(--text-primary);
 }
 
 .v3-curtain-top {
@@ -1517,7 +1611,7 @@ html[data-theme="dark"] .v3-curtain {
   align-items: center;
   gap: 12px;
   background-color: var(--accent-subtle);
-  border: 1px solid rgba(37, 99, 235, 0.2);
+  border: 1px solid var(--accent-tint);
   border-radius: var(--radius-btn);
   padding: 14px 18px;
   font-size: 0.85rem;
@@ -1570,7 +1664,7 @@ html[data-theme="dark"] .v3-curtain {
 
 .badge-fact {
   background: #EFF6FF;
-  color: #1D4ED8;
+  color: var(--primary-hover);
   border: 1px solid #BFDBFE;
 }
 
@@ -2190,7 +2284,7 @@ html[data-theme="dark"] .v3-curtain {
   font-weight: 700;
   color: var(--accent-primary);
   background: var(--accent-subtle);
-  border: 1px solid rgba(37, 99, 235, 0.2);
+  border: 1px solid var(--accent-tint);
   padding: 2px 8px;
   border-radius: var(--radius-full);
 }
@@ -2383,7 +2477,7 @@ html[data-theme="dark"] .v3-curtain {
 
 .resume-sheet {
   background: #FFFFFF;
-  color: #0F172A;
+  color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
   padding: 40px 48px;
@@ -2394,7 +2488,7 @@ html[data-theme="dark"] .v3-curtain {
 .resume-doc-header {
   text-align: center;
   padding-bottom: 20px;
-  border-bottom: 1.5px solid #0F172A;
+  border-bottom: 1.5px solid var(--text-primary);
   margin-bottom: 24px;
 }
 
@@ -2402,7 +2496,7 @@ html[data-theme="dark"] .v3-curtain {
   font-size: 1.8rem;
   font-weight: 900;
   letter-spacing: 0.04em;
-  color: #0F172A;
+  color: var(--text-primary);
   margin-bottom: 2px;
 }
 
@@ -2424,7 +2518,7 @@ html[data-theme="dark"] .v3-curtain {
 }
 
 .resume-email-link, .resume-phone-link {
-  color: #0F172A;
+  color: var(--text-primary);
   text-decoration: underline;
 }
 
@@ -2436,7 +2530,7 @@ html[data-theme="dark"] .v3-curtain {
   font-size: 0.85rem;
   font-weight: 900;
   letter-spacing: 0.06em;
-  color: #0F172A;
+  color: var(--text-primary);
   border-bottom: 1px solid #CBD5E1;
   padding-bottom: 4px;
   margin-bottom: 12px;
@@ -2460,7 +2554,7 @@ html[data-theme="dark"] .v3-curtain {
   justify-content: space-between;
   align-items: baseline;
   font-size: 0.85rem;
-  color: #0F172A;
+  color: var(--text-primary);
   margin-bottom: 4px;
 }
 
@@ -2841,7 +2935,7 @@ html[data-theme="dark"] .v3-curtain {
   bottom: 2rem;
   right: 2rem;
   z-index: 2000;
-  background: #0F172A;
+  background: var(--text-primary);
   color: #FFFFFF;
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -3698,7 +3792,7 @@ html, body {
 .brand-title-rule {
   flex: 1;
   height: 1.5px;
-  background: var(--brand-navy, #0A1622);
+  background: var(--brand-navy, var(--bg-canvas));
   border-radius: 1px;
   min-width: 6px;
   transition: background 0.2s ease;
@@ -4442,7 +4536,7 @@ html.sa-first-visit #sa-refresh-overlay {
 .reload-gate {
   position: fixed;
   inset: 0;
-  background: var(--bg-canvas, #0A1622);
+  background: var(--bg-canvas, var(--bg-canvas));
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -4673,7 +4767,7 @@ html.sa-first-visit #sa-refresh-overlay {
   z-index: 0;
 }
 [data-theme="light"] .hero-canvas-spotlight {
-  background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(37, 99, 235, 0.08), transparent 70%);
+  background: radial-gradient(ellipse 70% 50% at 50% -10%, var(--accent-tint), transparent 70%);
 }
 [data-theme="light"] .hero-engineering-grid {
   background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
@@ -4731,7 +4825,7 @@ html.sa-first-visit #sa-refresh-overlay {
   }
 }
 .btn-nav-summary {
-  background: #2563EB;
+  background: var(--primary);
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
@@ -4748,7 +4842,7 @@ html.sa-first-visit #sa-refresh-overlay {
   transition: background 0.15s ease, transform 0.15s ease;
 }
 .btn-nav-summary:hover {
-  background: #1D4ED8;
+  background: var(--primary-hover);
   transform: translateY(-1px);
 }
 .btn-nav-resume {
@@ -4818,7 +4912,7 @@ html.sa-first-visit #sa-refresh-overlay {
   margin: 12px 0 16px;
 }
 [data-theme="light"] .hero-display-h1 {
-  color: #0F172A;
+  color: var(--text-primary);
 }
 .hero-headline-sub {
   display: block;
@@ -4876,7 +4970,7 @@ html.sa-first-visit #sa-refresh-overlay {
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
-  background: #0B101B;
+  background: var(--surface-2);
 }
 .portrait-photo-img {
   width: 100%;
@@ -4995,7 +5089,7 @@ html.sa-first-visit #sa-refresh-overlay {
   height: 9px;
   border-radius: 50%;
   background: #10B981;
-  border: 2px solid #0F172A;
+  border: 2px solid var(--text-primary);
 }
 .mobile-header-meta {
   display: flex;
@@ -5077,7 +5171,7 @@ html.sa-first-visit #sa-refresh-overlay {
   width: 100%;
 }
 .card-cobalt .capability-accent-line {
-  background: linear-gradient(90deg, #2563EB, #60A5FA);
+  background: linear-gradient(90deg, var(--primary), #60A5FA);
 }
 .card-cyan .capability-accent-line {
   background: linear-gradient(90deg, #06B6D4, #38BDF8);
@@ -5101,9 +5195,9 @@ html.sa-first-visit #sa-refresh-overlay {
   margin-bottom: 14px;
 }
 .icon-cobalt {
-  background: rgba(37, 99, 235, 0.15);
+  background: var(--accent-tint);
   color: #60A5FA;
-  border: 1px solid rgba(37, 99, 235, 0.3);
+  border: 1px solid var(--accent-tint);
 }
 .icon-cyan {
   background: rgba(6, 182, 212, 0.15);
@@ -5301,7 +5395,7 @@ html.sa-first-visit #sa-refresh-overlay {
 
 /* Brand Typography & Rule fills */
 .brand-title-name {
-  color: var(--brand-navy, #0A1622);
+  color: var(--brand-navy, var(--bg-canvas));
   font-weight: 850;
   letter-spacing: 0.12em;
 }
@@ -5311,11 +5405,11 @@ html.sa-first-visit #sa-refresh-overlay {
   letter-spacing: 0.22em;
 }
 .brand-title-rule {
-  background: var(--brand-navy, #0A1622);
+  background: var(--brand-navy, var(--bg-canvas));
   height: 1.5px;
 }
 .reload-name {
-  color: var(--brand-navy, #0A1622);
+  color: var(--brand-navy, var(--bg-canvas));
   font-weight: 850;
   letter-spacing: 0.14em;
 }
@@ -5325,10 +5419,10 @@ html.sa-first-visit #sa-refresh-overlay {
   letter-spacing: 0.26em;
 }
 .reload-line {
-  background: var(--brand-navy, #0A1622);
+  background: var(--brand-navy, var(--bg-canvas));
 }
 .brand-svg-mark .brand-navy-shape {
-  fill: var(--brand-navy, #0A1622);
+  fill: var(--brand-navy, var(--bg-canvas));
   transition: fill 0.2s ease;
 }
 .brand-svg-mark .brand-orange-shape {
@@ -6040,7 +6134,7 @@ html.sa-first-visit #sa-refresh-overlay {
 .exec-photo-wrap:hover {
   transform: scale(1.03);
   border-color: var(--accent-primary);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+  box-shadow: 0 6px 18px var(--accent-tint);
 }
 
 .exec-photo-img {
@@ -6110,7 +6204,7 @@ html.sa-first-visit #sa-refresh-overlay {
   padding: 2px 10px;
   border-radius: 9999px;
   background: #EFF6FF;
-  color: #1D4ED8;
+  color: var(--primary-hover);
   border: 1px solid rgba(191, 219, 254, 0.7);
   display: inline-flex;
   align-items: center;
@@ -6119,7 +6213,7 @@ html.sa-first-visit #sa-refresh-overlay {
 [data-theme="dark"] .exec-role-pill {
   background: rgba(30, 58, 138, 0.4);
   color: #93C5FD;
-  border-color: rgba(30, 64, 175, 0.6);
+  border-color: var(--primary);
 }
 
 .exec-sub {
@@ -6181,7 +6275,7 @@ html.sa-first-visit #sa-refresh-overlay {
 }
 
 .exec-kpi-val-highlight {
-  color: #2563EB;
+  color: var(--primary);
 }
 
 [data-theme="dark"] .exec-kpi-val-highlight {
@@ -6275,14 +6369,14 @@ html.sa-first-visit #sa-refresh-overlay {
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 6px;
-  background: rgba(37, 99, 235, 0.08);
+  background: var(--accent-tint);
   color: var(--accent-primary);
-  border: 1px solid rgba(37, 99, 235, 0.2);
+  border: 1px solid var(--accent-tint);
   white-space: nowrap;
 }
 
 [data-theme="dark"] .exec-academic-badge {
-  background: rgba(37, 99, 235, 0.18);
+  background: var(--accent-tint);
   color: #60A5FA;
   border-color: rgba(96, 165, 250, 0.3);
 }
@@ -7224,7 +7318,7 @@ html.sa-first-visit #sa-refresh-overlay {
 .hub-slicer-pill.active {
   background: var(--accent-primary) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 2px 6px var(--accent-tint);
 }
 
 /* Equal-Height Stretch Grid (7 cols + 5 cols) */
@@ -7421,7 +7515,7 @@ html.sa-first-visit #sa-refresh-overlay {
 }
 
 .fill-bangalore {
-  background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%);
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-hover) 100%);
 }
 .fill-chennai {
   background: linear-gradient(180deg, #10B981 0%, #047857 100%);
@@ -7446,7 +7540,7 @@ html.sa-first-visit #sa-refresh-overlay {
 .regional-bar-col.active .bar-pill-fill,
 .regional-bar-col:hover .bar-pill-fill {
   filter: brightness(1.22);
-  box-shadow: 0 0 16px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 0 16px var(--accent-tint);
 }
 
 .bar-hub-label {
@@ -7736,8 +7830,8 @@ html.sa-first-visit #sa-refresh-overlay {
   font-size: 11.5px;
   font-weight: 700;
   color: var(--accent-primary);
-  background: rgba(37, 99, 235, 0.08);
-  border: 1px solid rgba(37, 99, 235, 0.2);
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-tint);
   padding: 3px 8px;
   border-radius: 6px;
 }
@@ -7785,7 +7879,7 @@ html.sa-first-visit #sa-refresh-overlay {
 }
 
 .regional-row.active {
-  background: rgba(37, 99, 235, 0.08) !important;
+  background: var(--accent-tint) !important;
   border-left: 3px solid var(--accent-primary);
 }
 
@@ -7956,6 +8050,11 @@ p, li, span {
   -webkit-overflow-scrolling: touch;
 }
 
+:focus-visible {
+  outline: none !important;
+  box-shadow: var(--focus-ring) !important;
+}
+
 </style>
 </head>
 <body class="deck-body">
@@ -8035,8 +8134,8 @@ p, li, span {
           <rect width="100" height="100" rx="20" fill="#FFFFFF"/>
           <path fill="#E04F00" d="M 62.64 25.21 L 92.00 79.12 L 81.65 79.12 L 62.64 44.46 L 52.53 41.82 Z"/>
           <path fill="#E04F00" d="M 45.07 55.54 L 54.45 55.54 L 41.46 79.12 L 31.35 79.12 Z"/>
-          <path fill="#0F172A" d="M 59.03 20.88 L 24.13 20.88 C 14.50 20.88, 8.00 27.38, 8.00 36.76 C 8.00 46.15, 14.50 55.05, 24.13 55.05 L 51.56 55.05 C 55.90 55.05, 58.54 57.46, 58.54 61.07 C 58.54 64.68, 56.14 67.33, 50.36 69.74 L 44.83 79.12 L 54.45 79.12 C 62.15 79.12, 68.41 71.90, 68.41 61.55 C 68.41 52.17, 63.84 44.95, 56.86 44.95 L 24.13 44.95 C 19.79 44.95, 17.63 41.34, 17.63 36.76 C 17.63 32.19, 19.79 30.99, 24.13 30.99 L 54.21 30.99 Z"/>
-          <path fill="#0F172A" d="M 15.46 69.50 L 33.51 69.50 L 28.22 79.12 L 8.96 79.12 Z"/>
+          <path fill="currentColor" d="M 59.03 20.88 L 24.13 20.88 C 14.50 20.88, 8.00 27.38, 8.00 36.76 C 8.00 46.15, 14.50 55.05, 24.13 55.05 L 51.56 55.05 C 55.90 55.05, 58.54 57.46, 58.54 61.07 C 58.54 64.68, 56.14 67.33, 50.36 69.74 L 44.83 79.12 L 54.45 79.12 C 62.15 79.12, 68.41 71.90, 68.41 61.55 C 68.41 52.17, 63.84 44.95, 56.86 44.95 L 24.13 44.95 C 19.79 44.95, 17.63 41.34, 17.63 36.76 C 17.63 32.19, 19.79 30.99, 24.13 30.99 L 54.21 30.99 Z"/>
+          <path fill="currentColor" d="M 15.46 69.50 L 33.51 69.50 L 28.22 79.12 L 8.96 79.12 Z"/>
         </svg>
       </div>
       <div class="reload-brand-wordmark">
@@ -8060,8 +8159,8 @@ p, li, span {
           <rect width="100" height="100" rx="20" fill="#FFFFFF"/>
           <path fill="#E04F00" d="M 62.64 25.21 L 92.00 79.12 L 81.65 79.12 L 62.64 44.46 L 52.53 41.82 Z"/>
           <path fill="#E04F00" d="M 45.07 55.54 L 54.45 55.54 L 41.46 79.12 L 31.35 79.12 Z"/>
-          <path fill="#0F172A" d="M 59.03 20.88 L 24.13 20.88 C 14.50 20.88, 8.00 27.38, 8.00 36.76 C 8.00 46.15, 14.50 55.05, 24.13 55.05 L 51.56 55.05 C 55.90 55.05, 58.54 57.46, 58.54 61.07 C 58.54 64.68, 56.14 67.33, 50.36 69.74 L 44.83 79.12 L 54.45 79.12 C 62.15 79.12, 68.41 71.90, 68.41 61.55 C 68.41 52.17, 63.84 44.95, 56.86 44.95 L 24.13 44.95 C 19.79 44.95, 17.63 41.34, 17.63 36.76 C 17.63 32.19, 19.79 30.99, 24.13 30.99 L 54.21 30.99 Z"/>
-          <path fill="#0F172A" d="M 15.46 69.50 L 33.51 69.50 L 28.22 79.12 L 8.96 79.12 Z"/>
+          <path fill="currentColor" d="M 59.03 20.88 L 24.13 20.88 C 14.50 20.88, 8.00 27.38, 8.00 36.76 C 8.00 46.15, 14.50 55.05, 24.13 55.05 L 51.56 55.05 C 55.90 55.05, 58.54 57.46, 58.54 61.07 C 58.54 64.68, 56.14 67.33, 50.36 69.74 L 44.83 79.12 L 54.45 79.12 C 62.15 79.12, 68.41 71.90, 68.41 61.55 C 68.41 52.17, 63.84 44.95, 56.86 44.95 L 24.13 44.95 C 19.79 44.95, 17.63 41.34, 17.63 36.76 C 17.63 32.19, 19.79 30.99, 24.13 30.99 L 54.21 30.99 Z"/>
+          <path fill="currentColor" d="M 15.46 69.50 L 33.51 69.50 L 28.22 79.12 L 8.96 79.12 Z"/>
         </svg>
       </div>
     </div>
@@ -8076,14 +8175,14 @@ p, li, span {
         <div class="brand-symbol" aria-hidden="true">
             <svg viewBox="0 0 178 126" width="38" height="27" fill="none" class="brand-svg-mark" aria-hidden="true">
               <!-- Orange A: Apex & Right Leg -->
-              <path class="brand-orange-shape" d="M 115 10.5 L 176 122.5 L 154.5 122.5 L 115 50.5 L 94 45 Z" fill="var(--brand-orange, #DE4B00)" />
+              <path class="brand-orange-shape" d="M 115 10.5 L 176 122.5 L 154.5 122.5 L 115 50.5 L 94 45 Z" fill="var(--brand-orange, var(--accent))" />
               <!-- Orange A: Lower Left Leg -->
-              <path class="brand-orange-shape" d="M 78.5 73.5 L 98 73.5 L 71 122.5 L 50 122.5 Z" fill="var(--brand-orange, #DE4B00)" />
+              <path class="brand-orange-shape" d="M 78.5 73.5 L 98 73.5 L 71 122.5 L 50 122.5 Z" fill="var(--brand-orange, var(--accent))" />
 
               <!-- Navy S: Main Spine & Right Loop -->
-              <path class="brand-navy-shape" d="M 107.5 1.5 L 35 1.5 C 15 1.5, 1.5 15, 1.5 34.5 C 1.5 54, 15 72.5, 35 72.5 L 92 72.5 C 101 72.5, 106.5 77.5, 106.5 85 C 106.5 92.5, 101.5 98, 89.5 103 L 78 122.5 L 98 122.5 C 114 122.5, 127 107.5, 127 86 C 127 66.5, 117.5 51.5, 103 51.5 L 35 51.5 C 26 51.5, 21.5 44, 21.5 34.5 C 21.5 25, 26 22.5, 35 22.5 L 97.5 22.5 Z" fill="var(--brand-navy, #0A1622)" />
+              <path class="brand-navy-shape" d="M 107.5 1.5 L 35 1.5 C 15 1.5, 1.5 15, 1.5 34.5 C 1.5 54, 15 72.5, 35 72.5 L 92 72.5 C 101 72.5, 106.5 77.5, 106.5 85 C 106.5 92.5, 101.5 98, 89.5 103 L 78 122.5 L 98 122.5 C 114 122.5, 127 107.5, 127 86 C 127 66.5, 117.5 51.5, 103 51.5 L 35 51.5 C 26 51.5, 21.5 44, 21.5 34.5 C 21.5 25, 26 22.5, 35 22.5 L 97.5 22.5 Z" fill="var(--brand-navy, var(--text-primary))" />
               <!-- Navy S: Bottom-Left Foot -->
-              <path class="brand-navy-shape" d="M 17 102.5 L 54.5 102.5 L 43.5 122.5 L 3.5 122.5 Z" fill="var(--brand-navy, #0A1622)" />
+              <path class="brand-navy-shape" d="M 17 102.5 L 54.5 102.5 L 43.5 122.5 L 3.5 122.5 Z" fill="var(--brand-navy, var(--text-primary))" />
             </svg>
         </div>
         <div class="brand-title-wrap">
@@ -8978,7 +9077,7 @@ p, li, span {
                   </div>
                   <div class="summary-metric-cell">
                     <span class="summary-cell-label">HIGHEST GROWTH HUB</span>
-                    <strong class="summary-cell-val" id="footer-metric-growth" style="color:var(--brand-orange, #DE4B00);">Bangalore</strong>
+                    <strong class="summary-cell-val" id="footer-metric-growth" style="color:var(--brand-orange, var(--accent));">Bangalore</strong>
                     <span class="summary-cell-sub text-green">+18.4% YoY Leader</span>
                   </div>
                 </div>
@@ -9001,7 +9100,7 @@ p, li, span {
                   <div class="category-breakdown-block" id="cat-block-electronics">
                     <div class="cat-block-header">
                       <div class="cat-identity">
-                        <span class="cat-bullet" style="background:#2563EB;"></span>
+                        <span class="cat-bullet" style="background:var(--primary);"></span>
                         <strong class="cat-name">Electronics</strong>
                       </div>
                       <div class="cat-margin-badge text-green">
@@ -9011,7 +9110,7 @@ p, li, span {
                     </div>
                     <!-- Horizontal Progress Bar -->
                     <div class="cat-progress-track">
-                      <div class="cat-progress-fill" id="cat-bar-electronics" style="width: 64.8%; background:#2563EB;"></div>
+                      <div class="cat-progress-fill" id="cat-bar-electronics" style="width: 64.8%; background:var(--primary);"></div>
                       <div class="cat-target-marker" style="left: 60%;" title="30.0% Standard Target"></div>
                     </div>
                     <!-- Detailed Analytical Metrics Row -->
@@ -9155,7 +9254,7 @@ p, li, span {
                     <tr class="regional-row" id="row-bangalore" data-region="Bangalore" onclick="selectRegion('Bangalore')">
                       <td>
                         <div class="region-cell-name">
-                          <span class="region-flag-dot" style="background:#2563EB;"></span>
+                          <span class="region-flag-dot" style="background:var(--primary);"></span>
                           <strong>Bangalore</strong>
                           <span class="region-badge-pill">Top Hub</span>
                         </div>
@@ -10123,9 +10222,9 @@ GROUP BY p.category_name;
 
                 <!-- Explicit Legal Consent Checkbox -->
                 <div class="form-checkbox-row" style="display:flex; align-items:flex-start; gap:8px; margin: 4px 0 16px 0;">
-                  <input type="checkbox" id="privacy-consent-checkbox" name="privacy_consent" style="margin-top:2px; accent-color:var(--brand-orange, #DE4B00); cursor:pointer;" required>
+                  <input type="checkbox" id="privacy-consent-checkbox" name="privacy_consent" style="margin-top:2px; accent-color:var(--brand-orange, var(--accent)); cursor:pointer;" required>
                   <label for="privacy-consent-checkbox" style="font-size:12px; color:var(--text-secondary); line-height:1.45; cursor:pointer;">
-                    I have reviewed and agree to the <a href="javascript:void(0)" onclick="window.openPrivacyModal()" style="color:var(--brand-orange, #DE4B00); text-decoration:underline;">Privacy Policy</a> &amp; <a href="javascript:void(0)" onclick="window.openTermsModal()" style="color:var(--brand-orange, #DE4B00); text-decoration:underline;">Terms &amp; Conditions</a>.
+                    I have reviewed and agree to the <a href="javascript:void(0)" onclick="window.openPrivacyModal()" style="color:var(--brand-orange, var(--accent)); text-decoration:underline;">Privacy Policy</a> &amp; <a href="javascript:void(0)" onclick="window.openTermsModal()" style="color:var(--brand-orange, var(--accent)); text-decoration:underline;">Terms &amp; Conditions</a>.
                   </label>
                 </div>
 
@@ -10148,20 +10247,20 @@ GROUP BY p.category_name;
               
             <svg viewBox="0 0 178 126" width="38" height="27" fill="none" class="brand-svg-mark" aria-hidden="true">
               <!-- Orange A: Apex & Right Leg -->
-              <path class="brand-orange-shape" d="M 115 10.5 L 176 122.5 L 154.5 122.5 L 115 50.5 L 94 45 Z" fill="var(--brand-orange, #DE4B00)" />
+              <path class="brand-orange-shape" d="M 115 10.5 L 176 122.5 L 154.5 122.5 L 115 50.5 L 94 45 Z" fill="var(--brand-orange, var(--accent))" />
               <!-- Orange A: Lower Left Leg -->
-              <path class="brand-orange-shape" d="M 78.5 73.5 L 98 73.5 L 71 122.5 L 50 122.5 Z" fill="var(--brand-orange, #DE4B00)" />
+              <path class="brand-orange-shape" d="M 78.5 73.5 L 98 73.5 L 71 122.5 L 50 122.5 Z" fill="var(--brand-orange, var(--accent))" />
 
               <!-- Navy S: Main Spine & Right Loop -->
-              <path class="brand-navy-shape" d="M 107.5 1.5 L 35 1.5 C 15 1.5, 1.5 15, 1.5 34.5 C 1.5 54, 15 72.5, 35 72.5 L 92 72.5 C 101 72.5, 106.5 77.5, 106.5 85 C 106.5 92.5, 101.5 98, 89.5 103 L 78 122.5 L 98 122.5 C 114 122.5, 127 107.5, 127 86 C 127 66.5, 117.5 51.5, 103 51.5 L 35 51.5 C 26 51.5, 21.5 44, 21.5 34.5 C 21.5 25, 26 22.5, 35 22.5 L 97.5 22.5 Z" fill="var(--brand-navy, #0A1622)" />
+              <path class="brand-navy-shape" d="M 107.5 1.5 L 35 1.5 C 15 1.5, 1.5 15, 1.5 34.5 C 1.5 54, 15 72.5, 35 72.5 L 92 72.5 C 101 72.5, 106.5 77.5, 106.5 85 C 106.5 92.5, 101.5 98, 89.5 103 L 78 122.5 L 98 122.5 C 114 122.5, 127 107.5, 127 86 C 127 66.5, 117.5 51.5, 103 51.5 L 35 51.5 C 26 51.5, 21.5 44, 21.5 34.5 C 21.5 25, 26 22.5, 35 22.5 L 97.5 22.5 Z" fill="var(--brand-navy, var(--text-primary))" />
               <!-- Navy S: Bottom-Left Foot -->
-              <path class="brand-navy-shape" d="M 17 102.5 L 54.5 102.5 L 43.5 122.5 L 3.5 122.5 Z" fill="var(--brand-navy, #0A1622)" />
+              <path class="brand-navy-shape" d="M 17 102.5 L 54.5 102.5 L 43.5 122.5 L 3.5 122.5 Z" fill="var(--brand-navy, var(--text-primary))" />
             </svg>
-              <span class="footer-brand-name" style="font-size:18px; font-weight:850; color:var(--brand-navy, #0A1622); letter-spacing:0.12em; margin-top:6px;">SANJAI</span>
+              <span class="footer-brand-name" style="font-size:18px; font-weight:850; color:var(--brand-navy, var(--text-primary)); letter-spacing:0.12em; margin-top:6px;">SANJAI</span>
               <div class="footer-brand-sub" style="display:flex; align-items:center; gap:5px; width:130px; margin-top:2px;">
-                <div class="footer-brand-rule" style="flex:1; height:1.5px; background:var(--brand-navy, #0A1622);"></div>
-                <span class="footer-brand-role" style="font-size:9px; font-weight:800; color:var(--brand-orange, #DE4B00); letter-spacing:0.22em; text-transform:uppercase;">ANALYTICS</span>
-                <div class="footer-brand-rule" style="flex:1; height:1.5px; background:var(--brand-navy, #0A1622);"></div>
+                <div class="footer-brand-rule" style="flex:1; height:1.5px; background:var(--brand-navy, var(--text-primary));"></div>
+                <span class="footer-brand-role" style="font-size:9px; font-weight:800; color:var(--brand-orange, var(--accent)); letter-spacing:0.22em; text-transform:uppercase;">ANALYTICS</span>
+                <div class="footer-brand-rule" style="flex:1; height:1.5px; background:var(--brand-navy, var(--text-primary));"></div>
               </div>
             </div>
             <p class="footer-colophon-sub">B.Com (Computer Applications) &middot; Data Analyst &amp; BI Specialist &middot; Chennai, India</p>
@@ -10227,7 +10326,7 @@ GROUP BY p.category_name;
         <div class="recruiter-summary-card">
           <div class="recruiter-point-item">
             <div class="recruiter-point-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
             <div class="recruiter-point-text">
               <strong>Data Analytics &amp; BI Intern @ Izeon Innovative Pvt Ltd:</strong> Normalized 12,000+ raw transactional retail records into a 3NF MySQL relational database; authored automated Power Query M-code ETL workflows reducing recurring reporting preparation turnaround by 40%.
@@ -10236,7 +10335,7 @@ GROUP BY p.category_name;
 
           <div class="recruiter-point-item">
             <div class="recruiter-point-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
             <div class="recruiter-point-text">
               <strong>Power BI, DAX &amp; Relational Modeling Stack:</strong> Formulated 18+ production DAX calculated measures (Time Intelligence, iterators, Margin %), built Star schema dimensional models, and wrote complex SQL queries with window functions and indexing.
@@ -10245,7 +10344,7 @@ GROUP BY p.category_name;
 
           <div class="recruiter-point-item">
             <div class="recruiter-point-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
             <div class="recruiter-point-text">
               <strong>Commercial Foundation &amp; Immediate Availability:</strong> Final-year B.Com (Computer Applications) at Guru Nanak College, Chennai (CGPA 8.6/10), bridging accounting domain acumen with modern BI engineering. Ready for immediate full-time on-site or hybrid deployment in Chennai.
@@ -11252,11 +11351,11 @@ GROUP BY p.category_name;
         '<defs>',
         '  <linearGradient id="barRevGrad" x1="0" y1="0" x2="0" y2="1">',
         '    <stop offset="0%" stop-color="var(--accent-primary)" />',
-        '    <stop offset="100%" stop-color="var(--accent-primary-hover, #1D4ED8)" />',
+        '    <stop offset="100%" stop-color="var(--accent-primary-hover)" />',
         '  </linearGradient>',
         '  <linearGradient id="barProfitGrad" x1="0" y1="0" x2="0" y2="1">',
-        '    <stop offset="0%" stop-color="var(--positive, #10B981)" />',
-        '    <stop offset="100%" stop-color="#059669" />',
+        '    <stop offset="0%" stop-color="var(--positive)" />',
+        '    <stop offset="100%" stop-color="var(--positive)" />',
         '  </linearGradient>',
         '  <linearGradient id="barHighlight" x1="0" y1="0" x2="1" y2="0">',
         '    <stop offset="0%" stop-color="rgba(255,255,255,0.3)" />',
@@ -11400,7 +11499,7 @@ GROUP BY p.category_name;
     });
 
     if (dim === 'cust' && fkCust) {
-      fkCust.style.background = 'rgba(37, 99, 235, 0.18)';
+      fkCust.style.background = 'var(--accent-tint, rgba(143, 43, 64, 0.18))';
     } else if (dim === 'prod' && fkProd) {
       fkProd.style.background = 'rgba(16, 185, 129, 0.18)';
     } else if (dim === 'date' && fkDate) {

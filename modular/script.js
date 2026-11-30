@@ -654,11 +654,11 @@
         '<defs>',
         '  <linearGradient id="barRevGrad" x1="0" y1="0" x2="0" y2="1">',
         '    <stop offset="0%" stop-color="var(--accent-primary)" />',
-        '    <stop offset="100%" stop-color="var(--accent-primary-hover, #1D4ED8)" />',
+        '    <stop offset="100%" stop-color="var(--accent-primary-hover)" />',
         '  </linearGradient>',
         '  <linearGradient id="barProfitGrad" x1="0" y1="0" x2="0" y2="1">',
-        '    <stop offset="0%" stop-color="var(--positive, #10B981)" />',
-        '    <stop offset="100%" stop-color="#059669" />',
+        '    <stop offset="0%" stop-color="var(--positive)" />',
+        '    <stop offset="100%" stop-color="var(--positive)" />',
         '  </linearGradient>',
         '  <linearGradient id="barHighlight" x1="0" y1="0" x2="1" y2="0">',
         '    <stop offset="0%" stop-color="rgba(255,255,255,0.3)" />',
@@ -802,7 +802,7 @@
     });
 
     if (dim === 'cust' && fkCust) {
-      fkCust.style.background = 'rgba(37, 99, 235, 0.18)';
+      fkCust.style.background = 'var(--accent-tint, rgba(143, 43, 64, 0.18))';
     } else if (dim === 'prod' && fkProd) {
       fkProd.style.background = 'rgba(16, 185, 129, 0.18)';
     } else if (dim === 'date' && fkDate) {
