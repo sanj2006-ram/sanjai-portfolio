@@ -538,76 +538,179 @@
   };
 
   /* --------------------------------------------------------------------------
-     5. DUAL-STAGE LOADING ARCHITECTURE (Single-Play Intro + Refresh Frosted Blur)
+     5. ONE-TIME BRANDED INTRO SPLASH CONTROLLER (1800ms · Maroon Palette)
      -------------------------------------------------------------------------- */
+  var SPLASH_MS = 1800;
+  var SPLASH_EXIT_MS = 300;
+  var SPLASH_MAX_MS = 3000;
+  var splashControllerStarted = false;
+
   function initLoadingExperience() {
-    var hasSeenIntro = false;
-    try {
-      hasSeenIntro = localStorage.getItem('sa_initial_intro_seen') === 'true';
-    } catch (e) {
-      hasSeenIntro = false;
+    if (splashControllerStarted) return;
+    splashControllerStarted = true;
+
+    var htmlEl = document.documentElement;
+    var splashEl = document.getElementById('splash');
+    var mainEl = document.getElementById('deck-viewport');
+    var fillEl = document.getElementById('splash-progress-fill');
+    var pctEl = document.getElementById('splash-percent');
+    var isDone = false;
+    var isExiting = false;
+    var rafId = null;
+    var failsafeTimer = null;
+
+    function dispatchDone() {
+      window.__SA_SPLASH_DONE = true;
+      window.__SA_SPLASH_DONE_AT = (window.performance && performance.now) ? performance.now() : Date.now();
+      try {
+        window.dispatchEvent(new CustomEvent('splash:done'));
+      } catch (e) {
+        var evt = document.createEvent('Event');
+        evt.initEvent('splash:done', true, true);
+        window.dispatchEvent(evt);
+      }
     }
+
+    function finalizeSplash() {
+      if (isDone) return;
+      isDone = true;
+      try {
+        if (rafId) cancelAnimationFrame(rafId);
+        if (failsafeTimer) clearTimeout(failsafeTimer);
+        document.removeEventListener('keydown', onEscapeKey);
+        if (splashEl && splashEl.parentNode) {
+          splashEl.parentNode.removeChild(splashEl);
+        }
+      } finally {
+        htmlEl.classList.remove('splash-on');
+        if (mainEl) {
+          mainEl.removeAttribute('aria-hidden');
+          try { mainEl.inert = false; } catch (e) {}
+        }
+        dispatchDone();
+      }
+    }
+
+    // Immediate exit on bfcache restore
+    window.addEventListener('pageshow', function (evt) {
+      if (evt && evt.persisted) {
+        finalizeSplash();
+      }
+    });
+
+    if (!htmlEl.classList.contains('splash-on') || !splashEl) {
+      finalizeSplash();
+      return;
+    }
+
+    // Lock background main content strictly during active splash
+    if (mainEl) {
+      mainEl.setAttribute('aria-hidden', 'true');
+      try { mainEl.inert = true; } catch (e) {}
+    }
+
+    // Hard 3.0s fail-safe guarantee so overlay and scroll lock never get stuck
+    failsafeTimer = setTimeout(finalizeSplash, SPLASH_MAX_MS);
 
     var prefersReduced = false;
     try {
-      prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     } catch (e) {}
 
-    var introGate = document.getElementById('sw-reload-gate');
-    var refreshOverlay = document.getElementById('sa-refresh-overlay');
+    var startTime = window.__SA_SPLASH_START || (window.performance && performance.now ? performance.now() : Date.now());
+    var exitDuration = prefersReduced ? 500 : SPLASH_EXIT_MS;
 
-    if (hasSeenIntro) {
-      // Subsequent visit / page refresh: remove full intro gate immediately
-      if (introGate && introGate.parentNode) {
-        introGate.parentNode.removeChild(introGate);
-      }
+    function beginExit() {
+      if (isExiting || isDone) return;
+      isExiting = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (fillEl) fillEl.style.transform = 'scaleX(1)';
+      if (pctEl) pctEl.textContent = '100%';
+      splashEl.classList.add('splash-out');
 
-      if (refreshOverlay) {
-        var dismissDelay = prefersReduced ? 120 : 380;
-        var cleanupDelay = prefersReduced ? 150 : 300;
+      var cleanupTimer = setTimeout(finalizeSplash, exitDuration + 20);
+      splashEl.addEventListener('transitionend', function (e) {
+        if (e.target === splashEl) {
+          clearTimeout(cleanupTimer);
+          finalizeSplash();
+        }
+      });
+    }
 
-        setTimeout(function () {
-          refreshOverlay.classList.add('dismissed');
-          refreshOverlay.style.pointerEvents = 'none';
-          setTimeout(function () {
-            if (refreshOverlay.parentNode) {
-              refreshOverlay.parentNode.removeChild(refreshOverlay);
-            }
-          }, cleanupDelay);
-        }, dismissDelay);
-      }
-    } else {
-      // First-time visit: remove refresh overlay immediately
-      if (refreshOverlay && refreshOverlay.parentNode) {
-        refreshOverlay.parentNode.removeChild(refreshOverlay);
-      }
-
-      if (introGate) {
-        var introDuration = prefersReduced ? 250 : 1350;
-        var introFadeDuration = prefersReduced ? 150 : 320;
-
-        setTimeout(function () {
-          try {
-            localStorage.setItem('sa_initial_intro_seen', 'true');
-          } catch (e) {}
-          introGate.classList.add('dismissed');
-          introGate.style.pointerEvents = 'none';
-
-          setTimeout(function () {
-            if (introGate.parentNode) {
-              introGate.parentNode.removeChild(introGate);
-            }
-          }, introFadeDuration);
-        }, introDuration);
-      } else {
-        try {
-          localStorage.setItem('sa_initial_intro_seen', 'true');
-        } catch (e) {}
+    function onEscapeKey(e) {
+      if (e.key === 'Escape') {
+        beginExit();
       }
     }
+
+    document.addEventListener('keydown', onEscapeKey);
+    splashEl.addEventListener('click', beginExit, { once: true });
+
+    if (prefersReduced) {
+      if (fillEl) fillEl.style.transform = 'scaleX(1)';
+      if (pctEl) pctEl.textContent = '100%';
+      var nowRm = (window.performance && performance.now) ? performance.now() : Date.now();
+      var elapsedRm = Math.max(0, nowRm - startTime);
+      if (elapsedRm >= 680) {
+        finalizeSplash();
+        return;
+      }
+      var rmFade = Math.max(80, Math.min(500, 740 - elapsedRm));
+      exitDuration = rmFade;
+      splashEl.style.setProperty('transition', 'opacity ' + rmFade + 'ms ease', 'important');
+      beginExit();
+      return;
+    }
+
+    var windowLoaded = document.readyState === 'complete';
+    var fontsReady = !(document.fonts && document.fonts.ready);
+
+    if (!windowLoaded) {
+      window.addEventListener('load', function () {
+        windowLoaded = true;
+      }, { once: true });
+    }
+    if (!fontsReady && document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        fontsReady = true;
+      }, function () {
+        fontsReady = true;
+      });
+    }
+
+    var minExitAt = SPLASH_MS - SPLASH_EXIT_MS; // 1500ms -> removed at 1800ms
+    var maxExitAt = SPLASH_MAX_MS - SPLASH_EXIT_MS; // 2700ms -> removed at 3000ms cap
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function tick() {
+      if (isExiting || isDone) return;
+      var now = (window.performance && performance.now) ? performance.now() : Date.now();
+      var elapsed = Math.max(0, now - startTime);
+
+      // 0.20s to 1.50s: thin progress bar fills 0 -> 100% with ease-in-out curve
+      var progress = 0;
+      if (elapsed > 200) {
+        var raw = Math.min(1, (elapsed - 200) / 1300);
+        progress = easeInOutCubic(raw);
+      }
+      if (fillEl) fillEl.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+      if (pctEl) pctEl.textContent = Math.round(progress * 100) + '%';
+
+      var readyToExit = elapsed >= minExitAt && windowLoaded && fontsReady;
+      if (readyToExit || elapsed >= maxExitAt) {
+        beginExit();
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
   }
 
-  // Alias for backward compatibility
+  // Backward-compatible aliases
   function initReloadPreloader() {
     initLoadingExperience();
   }
@@ -1637,7 +1740,11 @@
     initMobileReadMore();
     initIntegrityGuard();
     initContactDrafts();
-    window.initCookieConsent();
+    if (window.__SA_SPLASH_DONE || !document.documentElement.classList.contains('splash-on')) {
+      window.initCookieConsent();
+    } else {
+      window.addEventListener('splash:done', window.initCookieConsent, { once: true });
+    }
 
     // Check initial hash (snap immediately without 500vw initial slide transition)
     var hash = (window.location.hash || '').replace('#', '');

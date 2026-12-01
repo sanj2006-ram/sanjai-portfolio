@@ -109,20 +109,65 @@
     })();
   </script>
 
-  <!-- Loading Gate Pre-Hydration to Prevent FOUC on Refresh -->
+  <!-- One-Time Splash Gate Pre-Hydration (Runs Before First Paint · Zero Flash) -->
   <script>
     (function () {
+      var SPLASH_KEY = 'sa_splash_v1';
+      var SPLASH_TTL_DAYS = 7;
+      var SPLASH_TTL_MS = SPLASH_TTL_DAYS * 86400000;
+      var COOKIE_STR = 'sa_splash=1; Max-Age=604800; SameSite=Lax;' + (location.protocol === 'https:' ? ' Secure;' : '') + ' Path=/';
+
+      var search = '';
+      try { search = window.location.search || ''; } catch (e) {}
+      var forceShow = /[?&]splash=1(?:&|$)/.test(search);
+      var forceSkip = /[?&]splash=0(?:&|$)/.test(search);
+
+      var isBackForward = false;
       try {
-        if (localStorage.getItem('sa_initial_intro_seen') === 'true') {
-          document.documentElement.classList.add('sa-has-seen-intro');
-        } else {
-          document.documentElement.classList.add('sa-first-visit');
+        var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+        if (navEntries && navEntries.length && navEntries[0].type === 'back_forward') {
+          isBackForward = true;
+        } else if (performance.navigation && performance.navigation.type === 2) {
+          isBackForward = true;
         }
-      } catch (e) {
-        document.documentElement.classList.add('sa-first-visit');
+      } catch (e) {}
+
+      var fresh = false;
+      if (!forceShow && !forceSkip && !isBackForward) {
+        try {
+          var raw = localStorage.getItem(SPLASH_KEY);
+          if (raw) {
+            var ts = parseInt(raw, 10);
+            if (!isNaN(ts) && (Date.now() - ts) < SPLASH_TTL_MS) {
+              fresh = true;
+            }
+          }
+        } catch (e) {}
+        if (!fresh) {
+          try {
+            if ((document.cookie || '').indexOf('sa_splash=1') !== -1) {
+              fresh = true;
+            }
+          } catch (e) {}
+        }
+      }
+
+      var show = !forceSkip && !isBackForward && (forceShow || !fresh);
+      if (show) {
+        try { localStorage.setItem(SPLASH_KEY, String(Date.now())); } catch (e) {}
+        try { document.cookie = COOKIE_STR; } catch (e) {}
+        window.__SA_SPLASH_START = (window.performance && performance.now) ? performance.now() : Date.now();
+        document.documentElement.classList.add('splash-on');
       }
     })();
   </script>
+  <style id="splash-critical-css">
+    #splash { display: none; }
+    html.splash-on { overflow: hidden !important; }
+    html.splash-on #splash { display: flex; position: fixed; inset: 0; z-index: 99999; background: #FBF7F4; }
+    html[data-theme="dark"].splash-on #splash { background: #161212; }
+  </style>
+  <noscript><style>#splash{display:none!important;}html,body{overflow:auto!important;}</style></noscript>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="deck-body">
@@ -203,42 +248,28 @@
   </svg>
 
 
-  <!-- First-Visit Full Intro Screen (Plays Once Only) -->
-  <div id="sw-reload-gate" class="reload-gate" aria-hidden="true">
-    <div class="reload-gate-inner">
-      <div class="reload-logo-box">
-        <svg viewBox="0 0 100 100" width="68" height="68" fill="none" class="brand-svg-mark">
-          <rect width="100" height="100" rx="20" fill="#FFFFFF"/>
-          <path fill="#E04F00" d="M 62.64 25.21 L 92.00 79.12 L 81.65 79.12 L 62.64 44.46 L 52.53 41.82 Z"/>
-          <path fill="#E04F00" d="M 45.07 55.54 L 54.45 55.54 L 41.46 79.12 L 31.35 79.12 Z"/>
-          <path fill="currentColor" d="M 59.03 20.88 L 24.13 20.88 C 14.50 20.88, 8.00 27.38, 8.00 36.76 C 8.00 46.15, 14.50 55.05, 24.13 55.05 L 51.56 55.05 C 55.90 55.05, 58.54 57.46, 58.54 61.07 C 58.54 64.68, 56.14 67.33, 50.36 69.74 L 44.83 79.12 L 54.45 79.12 C 62.15 79.12, 68.41 71.90, 68.41 61.55 C 68.41 52.17, 63.84 44.95, 56.86 44.95 L 24.13 44.95 C 19.79 44.95, 17.63 41.34, 17.63 36.76 C 17.63 32.19, 19.79 30.99, 24.13 30.99 L 54.21 30.99 Z"/>
-          <path fill="currentColor" d="M 15.46 69.50 L 33.51 69.50 L 28.22 79.12 L 8.96 79.12 Z"/>
+  <!-- One-Time Branded Intro Splash (1800ms · Maroon Palette · Removed on Exit) -->
+  <div id="splash" class="sa-splash" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <span class="splash-sr-only">Loading portfolio</span>
+    <div class="splash-inner">
+      <div class="splash-mark-wrap" aria-hidden="true">
+        <div class="splash-glow"></div>
+        <svg class="splash-svg" viewBox="0 0 100 74" fill="none">
+          <path class="splash-path splash-path-a" pathLength="100" vector-effect="non-scaling-stroke"
+            d="M 41 62 L 64 14 L 87 62 M 50 46 L 78 46" />
+          <path class="splash-path splash-path-s" pathLength="100" vector-effect="non-scaling-stroke"
+            d="M 56 14 L 28 14 C 16 14 10 21 10 29 C 10 37.5 16 41.5 28 41.5 L 45 41.5 C 56 41.5 62 46.5 62 53.5 C 62 60 55 62 44 62 L 13 62" />
         </svg>
       </div>
-      <div class="reload-brand-wordmark">
-        <span class="reload-name">SANJAI</span>
-        <div class="reload-sub">
-          <div class="reload-line"></div>
-          <span class="reload-role">ANALYTICS</span>
-          <div class="reload-line"></div>
+      <div class="splash-text-group">
+        <div class="splash-name">Sanjai Ram M</div>
+        <div class="splash-role">Data Analyst &amp; BI Specialist</div>
+      </div>
+      <div class="splash-progress-group" aria-hidden="true">
+        <div class="splash-progress-track">
+          <div class="splash-progress-fill" id="splash-progress-fill"></div>
         </div>
-      </div>
-      <div class="reload-progress-bar"><div class="reload-progress-fill"></div></div>
-    </div>
-  </div>
-
-  <!-- Subsequent Browser Refresh Frosted-Blur Overlay -->
-  <div id="sa-refresh-overlay" class="sa-refresh-overlay" aria-hidden="true">
-    <div class="sa-refresh-spinner-wrap">
-      <div class="sa-refresh-spinner-ring"></div>
-      <div class="sa-refresh-icon">
-        <svg viewBox="0 0 100 100" width="22" height="22" fill="none">
-          <rect width="100" height="100" rx="20" fill="#FFFFFF"/>
-          <path fill="#E04F00" d="M 62.64 25.21 L 92.00 79.12 L 81.65 79.12 L 62.64 44.46 L 52.53 41.82 Z"/>
-          <path fill="#E04F00" d="M 45.07 55.54 L 54.45 55.54 L 41.46 79.12 L 31.35 79.12 Z"/>
-          <path fill="currentColor" d="M 59.03 20.88 L 24.13 20.88 C 14.50 20.88, 8.00 27.38, 8.00 36.76 C 8.00 46.15, 14.50 55.05, 24.13 55.05 L 51.56 55.05 C 55.90 55.05, 58.54 57.46, 58.54 61.07 C 58.54 64.68, 56.14 67.33, 50.36 69.74 L 44.83 79.12 L 54.45 79.12 C 62.15 79.12, 68.41 71.90, 68.41 61.55 C 68.41 52.17, 63.84 44.95, 56.86 44.95 L 24.13 44.95 C 19.79 44.95, 17.63 41.34, 17.63 36.76 C 17.63 32.19, 19.79 30.99, 24.13 30.99 L 54.21 30.99 Z"/>
-          <path fill="currentColor" d="M 15.46 69.50 L 33.51 69.50 L 28.22 79.12 L 8.96 79.12 Z"/>
-        </svg>
+        <div class="splash-percent" id="splash-percent">0%</div>
       </div>
     </div>
   </div>
