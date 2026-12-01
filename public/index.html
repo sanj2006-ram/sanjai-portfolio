@@ -5749,21 +5749,43 @@ html.sa-first-visit #sa-refresh-overlay {
 
 .dossier-toolbar-wrap {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
   margin-bottom: 20px;
 }
-@media (min-width: 769px) {
-  .dossier-toolbar-wrap {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-}
-.dossier-actions-row {
+.dossier-actions-row,
+.resume-actions {
   display: flex;
-  gap: 10px;
   align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.resume-actions .dossier-btn-print,
+.resume-actions .dossier-btn-email,
+button.btn.dossier-btn-print,
+a.btn.dossier-btn-email {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 0 16px !important;
+  width: max-content !important;
+  max-width: none !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
+.dossier-btn-print span,
+.dossier-btn-email span {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
 }
 .dossier-jump-bar {
   display: flex;
@@ -5786,7 +5808,10 @@ html.sa-first-visit #sa-refresh-overlay {
   border: 1px solid var(--border-hairline);
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 .dossier-jump-pill:hover {
   background: var(--accent-tint);
@@ -8944,19 +8969,23 @@ strong, b { font-weight: 700 !important; }
 /* Resume Jump Bar Wrapper & Right-Edge Fade */
 .dossier-jump-wrap {
   position: relative;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  flex: 0 1 auto;
   min-width: 0;
 }
 
-.dossier-jump-wrap::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 28px;
-  pointer-events: none;
-  background: linear-gradient(to left, var(--bg-canvas), transparent);
+@media (max-width: 768px) {
+  .dossier-jump-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 28px;
+    pointer-events: none;
+    background: linear-gradient(to left, var(--bg-canvas), transparent);
+  }
 }
 
 .dossier-jump-pill.active {
@@ -9271,23 +9300,45 @@ strong, b { font-weight: 700 !important; }
     padding: 8px 0 6px 0 !important;
     margin: 0 0 12px 0 !important;
     border-bottom: 1px solid var(--border-hairline) !important;
-    gap: 8px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px 12px !important;
   }
 
-  .dossier-actions-row {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
+  .dossier-actions-row,
+  .resume-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
   }
 
-  .dossier-btn-print,
-  .dossier-btn-email {
-    width: 100% !important;
+  .resume-actions .dossier-btn-print,
+  .resume-actions .dossier-btn-email,
+  button.btn.dossier-btn-print,
+  a.btn.dossier-btn-email {
+    display: inline-flex !important;
+    align-items: center !important;
     justify-content: center !important;
-    min-height: 44px !important;
-    height: 44px !important;
+    gap: 8px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    padding: 0 16px !important;
+    width: max-content !important;
+    max-width: none !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
     font-size: 14px !important;
-    padding: 0 10px !important;
+  }
+
+  .dossier-jump-wrap {
+    width: 100% !important;
+    flex: 1 1 100% !important;
   }
 
   .dossier-jump-bar {
@@ -9302,7 +9353,7 @@ strong, b { font-weight: 700 !important; }
 
   .dossier-jump-pill {
     min-height: 40px !important;
-    height: 42px !important;
+    height: 40px !important;
     padding: 0 12px !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -9310,6 +9361,8 @@ strong, b { font-weight: 700 !important; }
     font-family: var(--font-body) !important;
     font-size: 13px !important;
     font-weight: 600 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
     flex-shrink: 0 !important;
   }
 
@@ -11583,7 +11636,7 @@ GROUP BY p.category_name;
         <div class="site-container">
           <!-- Top Sticky Action & Quick-Jump Bar (Directly Under Header While Scrolling) -->
           <div class="dossier-toolbar-wrap no-print" id="resume-sticky-toolbar">
-            <div class="dossier-actions-row">
+            <div class="dossier-actions-row resume-actions">
               <button type="button" class="btn btn-primary dossier-btn-print" onclick="window.printResume()" title="Download or Print PDF">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Download PDF</span>
