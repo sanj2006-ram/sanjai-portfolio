@@ -4044,7 +4044,7 @@ html, body.deck-body {
 }
 .deck-screen {
   width: 100vw;
-  height: 100dvh;
+  height: 100%;
   flex-shrink: 0;
   overflow-y: auto;
   overflow-x: hidden;

@@ -1639,10 +1639,15 @@
     initContactDrafts();
     window.initCookieConsent();
 
-    // Check initial hash
+    // Check initial hash (snap immediately without 500vw initial slide transition)
     var hash = (window.location.hash || '').replace('#', '');
     var initialIdx = screenNames.indexOf(hash);
-    if (initialIdx >= 0) {
+    if (initialIdx > 0 && deckTrack) {
+      deckTrack.style.transition = 'none';
+      window.goToScreen(initialIdx, false);
+      void deckTrack.offsetWidth;
+      deckTrack.style.transition = '';
+    } else if (initialIdx >= 0) {
       window.goToScreen(initialIdx, false);
     } else {
       window.goToScreen(0, false);
