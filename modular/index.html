@@ -67,7 +67,7 @@
         },
         "sameAs": [
           "https://github.com/sanj2006-ram",
-          "https://linkedin.com/in/sanjai-ram"
+          "https://www.linkedin.com/in/sanjai-ram-395627304"
         ]
       },
       {
@@ -190,6 +190,15 @@
     </symbol>
     <symbol id="icon-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>
+    </symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+    </symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
     </symbol>
   </svg>
 
@@ -317,27 +326,45 @@
     <div class="mobile-drawer-pane" id="mobile-drawer-pane" aria-hidden="true">
       <div class="drawer-row-list">
         <button type="button" class="drawer-nav-row active" onclick="window.goToScreen(0); window.closeMobileMenu();">
-          <span class="drawer-row-label">Overview</span>
+          <span class="drawer-row-left">
+            <svg class="drawer-row-icon" aria-hidden="true"><use href="#icon-home"></use></svg>
+            <span class="drawer-row-label">Overview</span>
+          </span>
           <span class="drawer-row-num">01 &rarr;</span>
         </button>
         <button type="button" class="drawer-nav-row" onclick="window.goToScreen(1); window.closeMobileMenu();">
-          <span class="drawer-row-label">BI Cockpit</span>
+          <span class="drawer-row-left">
+            <svg class="drawer-row-icon" aria-hidden="true"><use href="#icon-chart"></use></svg>
+            <span class="drawer-row-label">BI Cockpit</span>
+          </span>
           <span class="drawer-row-num">02 &rarr;</span>
         </button>
         <button type="button" class="drawer-nav-row" onclick="window.goToScreen(2); window.closeMobileMenu();">
-          <span class="drawer-row-label">Projects</span>
+          <span class="drawer-row-left">
+            <svg class="drawer-row-icon" aria-hidden="true"><use href="#icon-grid"></use></svg>
+            <span class="drawer-row-label">Projects</span>
+          </span>
           <span class="drawer-row-num">03 &rarr;</span>
         </button>
         <button type="button" class="drawer-nav-row" onclick="window.goToScreen(3); window.closeMobileMenu();">
-          <span class="drawer-row-label">Skills</span>
+          <span class="drawer-row-left">
+            <svg class="drawer-row-icon" aria-hidden="true"><use href="#icon-layers"></use></svg>
+            <span class="drawer-row-label">Skills</span>
+          </span>
           <span class="drawer-row-num">04 &rarr;</span>
         </button>
         <button type="button" class="drawer-nav-row" onclick="window.goToScreen(4); window.closeMobileMenu();">
-          <span class="drawer-row-label">Experience</span>
+          <span class="drawer-row-left">
+            <svg class="drawer-row-icon" aria-hidden="true"><use href="#icon-briefcase"></use></svg>
+            <span class="drawer-row-label">Experience</span>
+          </span>
           <span class="drawer-row-num">05 &rarr;</span>
         </button>
         <button type="button" class="drawer-nav-row" onclick="window.goToScreen(5); window.closeMobileMenu();">
-          <span class="drawer-row-label">Resume</span>
+          <span class="drawer-row-left">
+            <svg class="drawer-row-icon" aria-hidden="true"><use href="#icon-summary"></use></svg>
+            <span class="drawer-row-label">Resume</span>
+          </span>
           <span class="drawer-row-num">06 &rarr;</span>
         </button>
       </div>
@@ -483,7 +510,7 @@
                     <span>GitHub</span>
                     <span class="exec-btn-arrow" aria-hidden="true">&nearr;</span>
                   </a>
-                  <a href="https://linkedin.com/in/sanjai-ram" target="_blank" rel="noopener noreferrer" class="exec-action-btn" title="View Sanjai's LinkedIn profile">
+                  <a href="https://www.linkedin.com/in/sanjai-ram-395627304" target="_blank" rel="noopener noreferrer" class="exec-action-btn" title="View Sanjai's LinkedIn profile">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                     <span>LinkedIn</span>
                     <span class="exec-btn-arrow" aria-hidden="true">&nearr;</span>
@@ -2070,7 +2097,7 @@ GROUP BY p.category_name;
                 <span class="dossier-sep">&middot;</span>
                 <a href="https://github.com/sanj2006-ram" target="_blank" rel="noopener noreferrer" class="dossier-contact-item">github.com/sanj2006-ram</a>
                 <span class="dossier-sep">&middot;</span>
-                <a href="https://linkedin.com/in/sanjai-ram" target="_blank" rel="noopener noreferrer" class="dossier-contact-item">linkedin.com/in/sanjai-ram</a>
+                <a href="https://www.linkedin.com/in/sanjai-ram-395627304" target="_blank" rel="noopener noreferrer" class="dossier-contact-item">linkedin.com/in/sanjai-ram-395627304</a>
               </div>
               <div class="dossier-header-rule" aria-hidden="true"></div>
             </header>
@@ -2354,23 +2381,23 @@ GROUP BY p.category_name;
     <div class="dock-container-pill">
       <div class="dock-active-pill-bg" id="dock-active-pill-bg"></div>
       <button type="button" class="dock-pill-item active" data-index="0" onclick="window.goToScreen(0)">
-        <span class="dock-item-dot"></span>
+        <svg class="dock-item-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-home"></use></svg>
         <span class="dock-item-name">Overview</span>
       </button>
       <button type="button" class="dock-pill-item" data-index="1" onclick="window.goToScreen(1)">
-        <span class="dock-item-dot"></span>
+        <svg class="dock-item-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chart"></use></svg>
         <span class="dock-item-name">BI Cockpit</span>
       </button>
       <button type="button" class="dock-pill-item" data-index="2" onclick="window.goToScreen(2)">
-        <span class="dock-item-dot"></span>
+        <svg class="dock-item-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-grid"></use></svg>
         <span class="dock-item-name">Projects</span>
       </button>
       <button type="button" class="dock-pill-item" data-index="3" onclick="window.goToScreen(3)">
-        <span class="dock-item-dot"></span>
+        <svg class="dock-item-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-layers"></use></svg>
         <span class="dock-item-name">Skills</span>
       </button>
       <button type="button" class="dock-pill-item" data-index="4" onclick="window.goToScreen(4)">
-        <span class="dock-item-dot"></span>
+        <svg class="dock-item-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-briefcase"></use></svg>
         <span class="dock-item-name">Experience</span>
       </button>
     </div>
@@ -2704,7 +2731,7 @@ GROUP BY p.category_name;
         </ul>
 
         <h4 class="legal-heading">5. Third-Party Links</h4>
-        <p class="legal-text">This Website contains external links to third-party platforms including <strong>GitHub</strong> (<a href="https://github.com/sanj2006-ram" target="_blank" rel="noopener noreferrer" class="legal-link">github.com/sanj2006-ram</a>), <strong>LinkedIn</strong> (<a href="https://linkedin.com/in/sanjai-ram" target="_blank" rel="noopener noreferrer" class="legal-link">linkedin.com/in/sanjai-ram</a>), <strong>Google Mail</strong>, and <strong>Sarvesh Works</strong> (<a href="https://sarveshworks.vercel.app" target="_blank" rel="noopener noreferrer" class="legal-link">sarveshworks.vercel.app</a>). We do not control and are not responsible for the content, availability, or privacy practices of external websites. Accessing third-party links is at your own discretion.</p>
+        <p class="legal-text">This Website contains external links to third-party platforms including <strong>GitHub</strong> (<a href="https://github.com/sanj2006-ram" target="_blank" rel="noopener noreferrer" class="legal-link">github.com/sanj2006-ram</a>), <strong>LinkedIn</strong> (<a href="https://www.linkedin.com/in/sanjai-ram-395627304" target="_blank" rel="noopener noreferrer" class="legal-link">linkedin.com/in/sanjai-ram-395627304</a>), <strong>Google Mail</strong>, and <strong>Sarvesh Works</strong> (<a href="https://sarveshworks.vercel.app" target="_blank" rel="noopener noreferrer" class="legal-link">sarveshworks.vercel.app</a>). We do not control and are not responsible for the content, availability, or privacy practices of external websites. Accessing third-party links is at your own discretion.</p>
 
         <h4 class="legal-heading">6. Disclaimer of Warranties ("As-Is" Basis)</h4>
         <p class="legal-text">The Website and all its interactive components are provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, express or implied, including but not limited to merchantability, fitness for a particular purpose, uninterrupted availability, or absolute freedom from typographical or technical errors.</p>

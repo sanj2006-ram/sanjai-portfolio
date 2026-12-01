@@ -3997,6 +3997,23 @@ html, body.deck-body {
   color: var(--accent-primary);
   border-color: var(--accent-primary);
 }
+.drawer-row-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.drawer-row-icon {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+.drawer-nav-row.active .drawer-row-icon {
+  opacity: 1;
+}
 .drawer-row-num {
   font-size: 12px;
   color: var(--text-muted);
@@ -6991,8 +7008,8 @@ html.sa-first-visit #sa-refresh-overlay {
     flex-direction: column !important;
     justify-content: center !important;
     align-items: center !important;
-    min-height: 44px !important;
-    padding: 4px 2px !important;
+    min-height: 48px !important;
+    padding: 5px 2px !important;
     width: 100% !important;
     max-width: 100% !important;
     gap: 3px !important;
@@ -7005,14 +7022,19 @@ html.sa-first-visit #sa-refresh-overlay {
     transition: all 0.15s ease !important;
   }
 
-  .dock-item-dot {
-    display: inline-block !important;
-    width: 4px !important;
-    height: 4px !important;
-    border-radius: 50% !important;
-    background: currentColor !important;
-    opacity: 0.7 !important;
+  .dock-item-icon {
+    display: block !important;
+    width: 18px !important;
+    height: 18px !important;
+    stroke: currentColor !important;
+    fill: none !important;
+    stroke-width: 1.8 !important;
     flex-shrink: 0 !important;
+    transition: transform 200ms ease !important;
+  }
+
+  .dock-pill-item.active .dock-item-icon {
+    transform: scale(1.08) !important;
   }
 
   .dock-item-name {
