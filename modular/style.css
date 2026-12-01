@@ -27,23 +27,23 @@
   font-display: swap;
 }
 
-/* Fallback Metric Adjustments to Prevent Layout Shift (CLS < 0.05) */
+/* Fallback Metric Adjustments to Prevent Layout Shift (CLS = 0) */
 @font-face {
   font-family: 'Manrope Fallback';
   src: local('Segoe UI'), local('system-ui'), local('sans-serif');
-  ascent-override: 106.6%;
-  descent-override: 30%;
+  ascent-override: 103%;
+  descent-override: 29%;
   line-gap-override: 0%;
-  size-adjust: 100%;
+  size-adjust: 103.5%;
 }
 
 @font-face {
   font-family: 'Inter Fallback';
   src: local('Segoe UI'), local('system-ui'), local('sans-serif');
-  ascent-override: 96.9%;
-  descent-override: 24.1%;
+  ascent-override: 90.3%;
+  descent-override: 22.5%;
   line-gap-override: 0%;
-  size-adjust: 100%;
+  size-adjust: 107.3%;
 }
 
 @font-face {
