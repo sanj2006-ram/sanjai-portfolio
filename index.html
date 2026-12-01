@@ -419,6 +419,8 @@ body[data-theme="dark"],
   --radius-full: 9999px;
 
   --header-height: 60px;
+  --header-h: 60px;
+  --dock-h: 60px;
 }
 
 /* Base Body Styles */
@@ -4154,7 +4156,7 @@ html, body.deck-body {
 /* Strict Fluid Viewport Locking (100dvh sarveshworks.vercel.app Geometry) */
 .deck-viewport {
   width: 100vw;
-  height: 100dvh;
+  height: calc(100dvh - var(--header-h, 60px));
   overflow: hidden;
   position: relative;
 }
@@ -4894,7 +4896,7 @@ html.sa-first-visit #sa-refresh-overlay {
 
 /* 60px Sticky Header */
 .deck-header {
-  height: 60px !important;
+  height: var(--header-h, 60px) !important;
   background: var(--bg-card);
   border-bottom: 1px solid var(--border-hairline);
   position: sticky;
@@ -4904,7 +4906,7 @@ html.sa-first-visit #sa-refresh-overlay {
   box-sizing: border-box;
 }
 .header-inner {
-  height: 60px !important;
+  height: var(--header-h, 60px) !important;
   max-width: 1280px !important;
   margin: 0 auto !important;
   padding: 0 24px !important;
@@ -8706,6 +8708,764 @@ label {
 }
 strong, b { font-weight: 700 !important; }
 
+/* ==========================================================================
+   MOBILE-FIRST STRUCTURED ENRICHMENT, NEXT BUTTONS & READ-MORE CONTROLS
+   ========================================================================== */
+
+.overview-snapshot-band {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 0 24px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.snapshot-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.glance-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .glance-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+.glance-stat-tile {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: var(--card-shadow);
+}
+
+.glance-stat-val {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.glance-stat-lbl {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.overview-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.overview-tool-chip {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 6px 12px;
+  line-height: 1.3;
+}
+
+.overview-featured-certs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .overview-featured-certs-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.overview-featured-card,
+.overview-certs-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.featured-mini-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.featured-mini-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.featured-mini-btn {
+  align-self: flex-start;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.overview-certs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.overview-cert-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.overview-cert-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.overview-contact-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.overview-contact-btn {
+  min-height: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.overview-contact-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-tint);
+}
+
+/* Resume Compact Top Summary Card */
+.resume-compact-summary-card {
+  margin-top: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--card-shadow);
+}
+
+.resume-compact-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.resume-compact-name {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.resume-compact-role {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.resume-compact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.resume-compact-link {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.resume-compact-link:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+
+/* Resume Jump Bar Wrapper & Right-Edge Fade */
+.dossier-jump-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.dossier-jump-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+  background: linear-gradient(to left, var(--bg-canvas), transparent);
+}
+
+.dossier-jump-pill.active {
+  background: var(--accent-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent-primary) !important;
+}
+
+/* Next Screen Navigation Footer Strip */
+.screen-next-bar {
+  margin: 16px 0 8px 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.screen-next-btn {
+  min-height: 44px;
+  height: 46px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+/* Mobile Read-More Toggle (Hidden on Desktop) */
+.mobile-read-more-btn {
+  display: none;
+}
+
+/* ==========================================================================
+   COMPLETE MOBILE LAYOUT SYSTEM (320px - 768px, Light & Dark Mode)
+   ========================================================================== */
+@media (max-width: 768px) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --header-h: 56px;
+    --dock-h: 60px;
+  }
+
+  body {
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+
+  p {
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+
+  h1, .hero-display-h1, .overview-hero-name {
+    font-size: clamp(1.75rem, 7.5vw, 2.25rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  h2, .section-title-h2, .section-giant-title, .bento-section-title {
+    font-size: 1.375rem !important;
+    line-height: 1.22 !important;
+  }
+
+  h3, .modal-title, .bento-card-title, .sec-title, .case-main-title,
+  .category-header-title, .timeline-role-title, .cert-title, .featured-mini-title {
+    font-size: 1.0625rem !important;
+    line-height: 1.28 !important;
+  }
+
+  /* Header Bar & Resume Action Pill */
+  .header-inner {
+    padding: 0 12px !important;
+    gap: 8px !important;
+  }
+
+  .header-resume-pill {
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 0 12px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    border-radius: 9999px !important;
+  }
+
+  .mobile-hamburger-btn {
+    min-width: 44px !important;
+    width: 44px !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Deck Screens: Exact 12px side padding, zero double-padding, exact header/dock clearance */
+  .deck-screen {
+    padding: 8px 12px calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + 8px) 12px !important;
+  }
+
+  #resume.deck-screen {
+    padding-top: 0 !important;
+  }
+
+  .deck-screen > .site-container,
+  .deck-screen > .hero-layout-container,
+  .site-container,
+  .hero-layout-container,
+  .screen-content-layout {
+    padding-inline: 0 !important;
+    padding-bottom: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Hero & Card Full-Bleed Width + 12-14px Internal Padding */
+  .overview-hero-grid {
+    gap: 16px !important;
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .executive-profile-card,
+  .bento-summary-card,
+  .cockpit-panel,
+  .regional-perf-card,
+  .category-margin-card,
+  .sql-workbench-strip,
+  .project-card,
+  .category-skill-card,
+  .timeline-card,
+  .certifications-summary-card,
+  .ats-dossier-sheet,
+  .contact-form-card,
+  .glance-stat-tile,
+  .overview-featured-card,
+  .overview-certs-card,
+  .resume-compact-summary-card {
+    padding: 12px 14px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .kpi-stat-box,
+  .chart-canvas-card,
+  .simulator-controls-card {
+    padding: 12px !important;
+    max-width: 100% !important;
+  }
+
+  .section-header-block {
+    margin-bottom: 12px !important;
+  }
+
+  .overview-bento-section {
+    margin-top: 16px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .overview-bento-header {
+    margin-bottom: 12px !important;
+  }
+
+  .overview-hero-prop {
+    margin-bottom: 12px !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+
+  .overview-hero-ctas {
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .overview-cta-btn,
+  .btn,
+  button.btn,
+  .btn-sm,
+  .bento-nav-btn,
+  .filter-pill-btn,
+  .sql-preset-btn,
+  .view-tab-btn,
+  .screen-next-btn,
+  .exec-action-btn {
+    min-height: 44px !important;
+    max-height: 48px !important;
+    font-size: 14px !important;
+    padding: 0 14px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Cockpit 3-Mode Switcher Single-Line Horizontal Tabs */
+  .view-mode-tabs {
+    display: flex !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    gap: 4px !important;
+  }
+
+  .view-mode-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .view-tab-btn {
+    flex: 1 0 auto !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    justify-content: center !important;
+  }
+
+  .kpi-scorecards-grid {
+    gap: 8px !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Highlights Horizontal Scroll-Snap Row with Next Card Peek */
+  .overview-bento-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    padding-bottom: 4px !important;
+  }
+
+  .overview-bento-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .overview-bento-grid > .bento-summary-card {
+    flex: 0 0 82% !important;
+    width: 82% !important;
+    max-width: 82% !important;
+    scroll-snap-align: start !important;
+  }
+
+  /* Card Text Sizes & Labels >= 12px */
+  .bento-card-desc,
+  .sec-desc,
+  .skill-app-note,
+  .timeline-body-text,
+  .case-body-text,
+  .category-header-desc,
+  .featured-mini-desc,
+  .overview-cert-row {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  .skill-level-pill {
+    display: inline-flex !important;
+    width: auto !important;
+    flex-shrink: 0 !important;
+    font-size: 12px !important;
+    padding: 3px 8px !important;
+  }
+
+  /* Projects & Skills 2-Line Clamping + Read More */
+  .mobile-clamp-text {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    margin-bottom: 4px !important;
+  }
+
+  .mobile-clamp-text.is-expanded {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+  }
+
+  .mobile-read-more-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 0 4px !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--accent-primary) !important;
+    font-family: var(--font-body) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* Overview Direct Contact Strip */
+  .overview-contact-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .overview-contact-btn {
+    min-height: 44px !important;
+    height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  /* Resume Sticky Action Bar & Scroll-Snap Section Tabs */
+  .dossier-toolbar-wrap {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
+    background: var(--bg-canvas) !important;
+    padding: 8px 0 6px 0 !important;
+    margin: 0 0 12px 0 !important;
+    border-bottom: 1px solid var(--border-hairline) !important;
+    gap: 8px !important;
+  }
+
+  .dossier-actions-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .dossier-btn-print,
+  .dossier-btn-email {
+    width: 100% !important;
+    justify-content: center !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    font-size: 14px !important;
+    padding: 0 10px !important;
+  }
+
+  .dossier-jump-bar {
+    display: flex !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 0 28px 0 0 !important;
+    scrollbar-width: none !important;
+  }
+
+  .dossier-jump-pill {
+    min-height: 40px !important;
+    height: 42px !important;
+    padding: 0 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    scroll-snap-align: start !important;
+    font-family: var(--font-body) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Next Screen Button Full Width */
+  .screen-next-bar {
+    width: 100% !important;
+    margin: 16px 0 8px 0 !important;
+  }
+
+  .screen-next-btn {
+    width: 100% !important;
+    height: 46px !important;
+  }
+
+  /* 6-Item Equal Flex Mobile Bottom Dock (>= 56px tall, >= 44px tap target) */
+  .bottom-floating-dock {
+    display: flex !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    min-height: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 50 !important;
+    padding: 4px 0 calc(4px + env(safe-area-inset-bottom, 0px)) 0 !important;
+    background: var(--bg-surface) !important;
+    border-top: 1px solid var(--border-hairline) !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+
+  [data-theme="dark"] .bottom-floating-dock {
+    background: rgba(30, 24, 24, 0.96) !important;
+    border-top: 1px solid #332727 !important;
+  }
+
+  .dock-container-pill {
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 0px !important;
+    padding: 0 2px !important;
+  }
+
+  .dock-pill-item {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    min-height: 48px !important;
+    padding: 4px 0 !important;
+    gap: 2px !important;
+    border-radius: 8px !important;
+  }
+
+  .dock-item-icon {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .dock-item-name {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.035em !important;
+    padding: 0 1px !important;
+  }
+
+  /* Compact Cookie Banner Above Dock (max 88px height, zero overlap) */
+  .cookie-consent-bar {
+    bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + 6px) !important;
+    left: 8px !important;
+    right: 8px !important;
+    padding: 6px 10px !important;
+    max-height: 88px !important;
+    border-radius: 12px !important;
+    z-index: 45 !important;
+  }
+
+  .cookie-consent-container {
+    gap: 4px !important;
+  }
+
+  .cookie-consent-desc {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  .cookie-consent-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .cookie-btn-accept,
+  .cookie-btn-dismiss {
+    min-height: 44px !important;
+    height: 44px !important;
+    font-size: 14px !important;
+    padding: 0 10px !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .cookie-legal-link-btn {
+    font-size: 12px !important;
+    padding: 0 8px !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+@media (max-width: 359px) {
+  .brand-title-name {
+    font-size: 13px !important;
+  }
+
+  .brand-title-role {
+    font-size: 12px !important;
+    letter-spacing: 0.1em !important;
+  }
+
+  .header-resume-pill {
+    padding: 0 10px !important;
+    font-size: 14px !important;
+  }
+
+  .dock-item-name {
+    font-size: 11px !important;
+    letter-spacing: -0.04em !important;
+  }
+}
+
 </style>
 </head>
 <body class="deck-body">
@@ -9105,6 +9865,99 @@ strong, b { font-weight: 700 !important; }
 
           </div>
 
+          <!-- Overview Structured Fact Strip (At a glance, Tools, Featured project, Certifications, Contact) -->
+          <div class="overview-snapshot-band" aria-label="Candidate snapshot">
+            <!-- (a) At a glance: 4 stat tiles -->
+            <div class="glance-block">
+              <span class="snapshot-label">AT A GLANCE</span>
+              <div class="glance-stat-grid">
+                <div class="glance-stat-tile">
+                  <span class="glance-stat-val">12,000+</span>
+                  <span class="glance-stat-lbl">Sales Records</span>
+                </div>
+                <div class="glance-stat-tile">
+                  <span class="glance-stat-val">18+</span>
+                  <span class="glance-stat-lbl">DAX Measures</span>
+                </div>
+                <div class="glance-stat-tile">
+                  <span class="glance-stat-val">40%</span>
+                  <span class="glance-stat-lbl">Turnaround Cut</span>
+                </div>
+                <div class="glance-stat-tile">
+                  <span class="glance-stat-val">8.6</span>
+                  <span class="glance-stat-lbl">CGPA &middot; B.Com</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- (b) Tools chip row -->
+            <div class="overview-tools-block">
+              <span class="snapshot-label">TOOLS</span>
+              <div class="overview-tools-row">
+                <span class="overview-tool-chip">Power BI Pro</span>
+                <span class="overview-tool-chip">DAX</span>
+                <span class="overview-tool-chip">MySQL 8.0</span>
+                <span class="overview-tool-chip">Power Query M</span>
+                <span class="overview-tool-chip">MS Excel</span>
+                <span class="overview-tool-chip">Tally Prime</span>
+              </div>
+            </div>
+
+            <!-- (c) Featured project mini card + (d) Certifications row -->
+            <div class="overview-featured-certs-grid">
+              <div class="overview-featured-card">
+                <span class="snapshot-label">FEATURED PROJECT</span>
+                <h3 class="featured-mini-title">Sales and revenue analytics pipeline</h3>
+                <p class="featured-mini-desc">Izeon Innovative Pvt Ltd &middot; 12,000+ rows in 3NF MySQL &amp; Power BI cutting weekly reporting by 40%.</p>
+                <button type="button" class="btn btn-outline featured-mini-btn" onclick="window.goToScreen(2)">
+                  <span>Read case study</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+
+              <div class="overview-certs-card">
+                <span class="snapshot-label">CERTIFICATIONS</span>
+                <div class="overview-certs-list">
+                  <div class="overview-cert-row">
+                    <span class="overview-cert-dot"></span>
+                    <span>Power BI Data Analyst &mdash; Izeon Innovative</span>
+                  </div>
+                  <div class="overview-cert-row">
+                    <span class="overview-cert-dot"></span>
+                    <span>MERN Stack Engineering Traineeship</span>
+                  </div>
+                  <div class="overview-cert-row">
+                    <span class="overview-cert-dot"></span>
+                    <span>AI &amp; Cybersecurity Fundamentals</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- (e) Contact quick strip: Email, Call, GitHub, LinkedIn (44px tap targets) -->
+            <div class="overview-contact-block">
+              <span class="snapshot-label">DIRECT CONTACT</span>
+              <div class="overview-contact-row">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="overview-contact-btn" aria-label="Email Sanjai Ram M" title="Email">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                  <span>Email</span>
+                </a>
+                <a href="tel:+919445780179" class="overview-contact-btn" aria-label="Call Sanjai Ram M" title="Call +91 9445780179">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-phone"></use></svg>
+                  <span>Call</span>
+                </a>
+                <a href="https://github.com/sanj2006-ram" target="_blank" rel="noopener noreferrer" class="overview-contact-btn" aria-label="Sanjai GitHub profile" title="GitHub">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/sanjai-ram-395627304" target="_blank" rel="noopener noreferrer" class="overview-contact-btn" aria-label="Sanjai LinkedIn profile" title="LinkedIn">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
           <!-- Quick-Access Bento Preview Grid below Hero (3 Equal-Height Summary Cards) -->
           <div class="overview-bento-section">
             <div class="overview-bento-header">
@@ -9187,6 +10040,13 @@ strong, b { font-weight: 700 !important; }
               </div>
 
             </div>
+          </div>
+
+          <div class="screen-next-bar">
+            <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(1)">
+              <span>Next: BI Cockpit</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
           </div>
 
           <!-- Screen Minimal Footer -->
@@ -10051,6 +10911,13 @@ GROUP BY p.category_name;
 
         </div>
 
+        <div class="screen-next-bar">
+          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(2)">
+            <span>Next: Projects</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
         <!-- Screen Minimal Footer -->
         <footer class="deck-screen-footer" role="contentinfo">
           <div class="footer-inner-lockup">
@@ -10225,6 +11092,13 @@ GROUP BY p.category_name;
             </div>
           </div>
 
+        </div>
+
+        <div class="screen-next-bar">
+          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(3)">
+            <span>Next: Skills</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
         </div>
 
         <!-- Screen Minimal Footer -->
@@ -10460,6 +11334,13 @@ GROUP BY p.category_name;
 
           </div>
 
+        <div class="screen-next-bar">
+          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(4)">
+            <span>Next: Experience</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
         <!-- Screen Minimal Footer -->
         <footer class="deck-screen-footer" role="contentinfo">
           <div class="footer-inner-lockup">
@@ -10604,6 +11485,13 @@ GROUP BY p.category_name;
           </div>
         </div>
 
+        <div class="screen-next-bar">
+          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(5)">
+            <span>Next: Resume</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
         <!-- Screen Minimal Footer -->
         <footer class="deck-screen-footer" role="contentinfo">
           <div class="footer-inner-lockup">
@@ -10633,33 +11521,45 @@ GROUP BY p.category_name;
       <!-- SCREEN 5: RESUME & CONTACT -->
       <section class="deck-screen" id="resume" data-screen-index="5" aria-label="Screen 5: Resume">
         <div class="site-container">
+          <!-- Top Sticky Action & Quick-Jump Bar (Directly Under Header While Scrolling) -->
+          <div class="dossier-toolbar-wrap no-print" id="resume-sticky-toolbar">
+            <div class="dossier-actions-row">
+              <button type="button" class="btn btn-primary dossier-btn-print" onclick="window.printResume()" title="Download or Print PDF">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download PDF</span>
+              </button>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-secondary dossier-btn-email" title="Email Sanjai Ram in Gmail">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Email</span>
+              </a>
+            </div>
+            <div class="dossier-jump-wrap">
+              <div class="dossier-jump-bar" id="dossier-jump-bar" aria-label="Resume sections quick navigation">
+                <button type="button" class="dossier-jump-pill active" data-target="dossier-sec-summary" onclick="window.scrollToDossierSection('dossier-sec-summary', this)">Summary</button>
+                <button type="button" class="dossier-jump-pill" data-target="dossier-sec-skills" onclick="window.scrollToDossierSection('dossier-sec-skills', this)">Skills</button>
+                <button type="button" class="dossier-jump-pill" data-target="dossier-sec-experience" onclick="window.scrollToDossierSection('dossier-sec-experience', this)">Experience</button>
+                <button type="button" class="dossier-jump-pill" data-target="dossier-sec-projects" onclick="window.scrollToDossierSection('dossier-sec-projects', this)">Projects</button>
+                <button type="button" class="dossier-jump-pill" data-target="dossier-sec-education" onclick="window.scrollToDossierSection('dossier-sec-education', this)">Education</button>
+              </div>
+            </div>
+          </div>
+
           <div class="section-header-block no-print">
             <span class="section-eyebrow">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               <span>Executive ATS Dossier</span>
             </span>
             <h2 class="section-title-h2">Resume</h2>
-            <p class="section-subtitle-p">Enterprise-standard single-page ATS resume, verified academic credentials, and immediate communication channels.</p>
-          </div>
-
-          <!-- Top Action & Quick-Jump Bar (Screen UI Only, Hidden in Print) -->
-          <div class="dossier-toolbar-wrap no-print">
-            <div class="dossier-actions-row">
-              <button type="button" class="btn btn-primary dossier-btn-print" onclick="window.printResume()" title="Print or Save as PDF">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                <span>Print / Save PDF</span>
-              </button>
-              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-secondary dossier-btn-email" title="Email Sanjai Ram in Gmail">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                <span>Email me</span>
-              </a>
-            </div>
-            <div class="dossier-jump-bar" aria-label="Resume sections quick navigation">
-              <button type="button" class="dossier-jump-pill" onclick="window.scrollToDossierSection('dossier-sec-summary')">Summary</button>
-              <button type="button" class="dossier-jump-pill" onclick="window.scrollToDossierSection('dossier-sec-skills')">Skills</button>
-              <button type="button" class="dossier-jump-pill" onclick="window.scrollToDossierSection('dossier-sec-experience')">Experience</button>
-              <button type="button" class="dossier-jump-pill" onclick="window.scrollToDossierSection('dossier-sec-projects')">Projects</button>
-              <button type="button" class="dossier-jump-pill" onclick="window.scrollToDossierSection('dossier-sec-education')">Education</button>
+            <!-- Compact Top Summary Card (Name, Role, Email, Phone) -->
+            <div class="resume-compact-summary-card">
+              <div class="resume-compact-top">
+                <strong class="resume-compact-name">Sanjai Ram M</strong>
+                <span class="resume-compact-role">Data Analyst &amp; BI Specialist</span>
+              </div>
+              <div class="resume-compact-links">
+                <a href="mailto:sanjairam1179@gmail.com" class="resume-compact-link">sanjairam1179@gmail.com</a>
+                <a href="tel:+919445780179" class="resume-compact-link">+91 9445780179</a>
+              </div>
             </div>
           </div>
 
@@ -10919,6 +11819,13 @@ GROUP BY p.category_name;
             </div>
           </div>
 
+          <div class="screen-next-bar">
+            <button type="button" class="btn btn-outline screen-next-btn" onclick="window.goToScreen(0)">
+              <span>Next: Overview</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
           <!-- Bottom Screen Colophon & Sarvesh Works Attribution Fail-Safe -->
           <footer class="deck-screen-footer" role="contentinfo">
             <div class="footer-brand-lockup" style="display:flex; flex-direction:column; align-items:center; text-align:center;">
@@ -10982,6 +11889,10 @@ GROUP BY p.category_name;
       <button type="button" class="dock-pill-item" data-index="4" onclick="window.goToScreen(4)">
         <svg class="dock-item-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-briefcase"></use></svg>
         <span class="dock-item-name">Experience</span>
+      </button>
+      <button type="button" class="dock-pill-item" data-index="5" onclick="window.goToScreen(5)">
+        <svg class="dock-item-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-summary"></use></svg>
+        <span class="dock-item-name">Resume</span>
       </button>
     </div>
   </nav>
@@ -11342,24 +12253,18 @@ GROUP BY p.category_name;
   <!-- Cookie Consent Banner -->
   <aside id="cookie-consent-banner" class="cookie-consent-bar" role="region" aria-label="Cookie and Session Consent" style="display:none;">
     <div class="cookie-consent-container">
-      <div class="cookie-consent-text">
-        <div class="cookie-consent-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 10 10 0 1 0-10-10"/></svg>
-          <span>SESSION &amp; PREFERENCE COOKIES</span>
-        </div>
-        <p class="cookie-consent-desc">
-          We use strictly necessary first-party cookies and session storage to maintain your theme preference and protect contact inquiries against automated spam. No advertising or third-party trackers are used.
-        </p>
-      </div>
+      <p class="cookie-consent-desc">
+        Essential cookies for theme &amp; security.
+      </p>
       <div class="cookie-consent-actions">
         <button type="button" class="btn btn-primary cookie-btn-accept" onclick="window.acceptCookies('essential')">
-          <span>Accept Essential</span>
+          <span>Accept</span>
         </button>
         <button type="button" class="btn btn-outline cookie-btn-dismiss" onclick="window.closeCookieBanner()">
           <span>Dismiss</span>
         </button>
         <button type="button" class="cookie-legal-link-btn" onclick="window.openPrivacyModal()">
-          <span>Privacy Policy</span>
+          <span>Privacy</span>
         </button>
       </div>
     </div>
@@ -11464,8 +12369,13 @@ GROUP BY p.category_name;
 
     // Update Bottom Dock Pills
     dockPillItems.forEach(function (pill, pIdx) {
-      if (pIdx === idx) pill.classList.add('active');
-      else pill.classList.remove('active');
+      if (pIdx === idx) {
+        pill.classList.add('active');
+        pill.setAttribute('aria-current', 'page');
+      } else {
+        pill.classList.remove('active');
+        pill.removeAttribute('aria-current');
+      }
     });
 
     updateDockPillPosition(idx);
@@ -11489,13 +12399,94 @@ GROUP BY p.category_name;
     }
   };
 
+  function setActiveDossierTab(sectionId) {
+    var bar = document.getElementById('dossier-jump-bar');
+    if (!bar) return;
+    var pills = Array.prototype.slice.call(bar.querySelectorAll('.dossier-jump-pill'));
+    var activePill = null;
+    pills.forEach(function (pill) {
+      var target = pill.getAttribute('data-target');
+      if (target === sectionId) {
+        pill.classList.add('active');
+        pill.setAttribute('aria-selected', 'true');
+        activePill = pill;
+      } else {
+        pill.classList.remove('active');
+        pill.setAttribute('aria-selected', 'false');
+      }
+    });
+    if (activePill && bar.scrollTo) {
+      var targetLeft = activePill.offsetLeft - (bar.clientWidth / 2) + (activePill.offsetWidth / 2);
+      bar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+  }
+
   window.scrollToDossierSection = function (id) {
     var el = document.getElementById(id);
     var resumeContainer = document.getElementById('resume');
     if (!el || !resumeContainer) return;
-    var targetPos = el.offsetTop - 76;
+    setActiveDossierTab(id);
+    var toolbar = document.getElementById('resume-sticky-toolbar');
+    var offset = toolbar ? toolbar.offsetHeight + 12 : 96;
+    var targetPos = el.offsetTop - offset;
     resumeContainer.scrollTo({ top: Math.max(0, targetPos), behavior: 'smooth' });
   };
+
+  function initResumeScrollSpy() {
+    var resumeScreen = document.getElementById('resume');
+    if (!resumeScreen) return;
+    var secIds = [
+      'dossier-sec-summary',
+      'dossier-sec-skills',
+      'dossier-sec-experience',
+      'dossier-sec-projects',
+      'dossier-sec-education'
+    ];
+    var lastActive = secIds[0];
+
+    resumeScreen.addEventListener('scroll', function () {
+      var toolbar = document.getElementById('resume-sticky-toolbar');
+      var offset = toolbar ? toolbar.offsetHeight + 24 : 112;
+      var scrollTop = resumeScreen.scrollTop + offset;
+      var current = secIds[0];
+      for (var i = 0; i < secIds.length; i++) {
+        var sec = document.getElementById(secIds[i]);
+        if (sec && sec.offsetTop <= scrollTop) {
+          current = secIds[i];
+        }
+      }
+      if (current !== lastActive) {
+        lastActive = current;
+        setActiveDossierTab(current);
+      }
+    }, { passive: true });
+  }
+
+  window.toggleMobileReadMore = function (btn) {
+    if (!btn) return;
+    var p = btn.previousElementSibling;
+    if (!p) return;
+    var expanded = p.classList.toggle('is-expanded');
+    btn.textContent = expanded ? 'Show less' : 'Read more';
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  };
+
+  function initMobileReadMore() {
+    var selectors = '.case-body-text, .step-body-desc, .sec-desc, .category-header-desc, .skill-app-note';
+    var nodes = document.querySelectorAll(selectors);
+    Array.prototype.forEach.call(nodes, function (p) {
+      if (p.classList.contains('mobile-clamp-text')) return;
+      if ((p.textContent || '').trim().length < 95) return;
+      p.classList.add('mobile-clamp-text');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mobile-read-more-btn';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Read more';
+      btn.onclick = function () { window.toggleMobileReadMore(btn); };
+      p.insertAdjacentElement('afterend', btn);
+    });
+  }
 
   window.nextScreen = function () {
     if (currentScreenIndex < screenNames.length - 1) {
@@ -12801,10 +13792,12 @@ GROUP BY p.category_name;
     if (!banner) return;
     try {
       var consent = localStorage.getItem('sa_cookie_consent');
-      var dismissed = sessionStorage.getItem('sa_cookie_dismissed');
-      if (consent || dismissed === '1') {
+      var dismissedSession = sessionStorage.getItem('sa_cookie_dismissed');
+      var dismissedLocal = localStorage.getItem('sa_cookie_dismissed');
+      if (consent || dismissedSession === '1' || dismissedLocal === '1') {
         banner.style.display = 'none';
       } else {
+        banner.classList.remove('fade-out');
         banner.style.display = 'block';
       }
     } catch (e) {
@@ -12814,12 +13807,11 @@ GROUP BY p.category_name;
 
   window.acceptCookies = function (type) {
     try {
-      localStorage.setItem('sa_cookie_consent', type || 'accepted');
+      localStorage.setItem('sa_cookie_consent', type || 'essential');
     } catch (e) {}
     var banner = document.getElementById('cookie-consent-banner');
     if (banner) {
-      banner.classList.add('fade-out');
-      setTimeout(function () { banner.style.display = 'none'; }, 280);
+      banner.style.display = 'none';
     }
     window.showToast("Cookie preferences saved.");
   };
@@ -12827,11 +13819,11 @@ GROUP BY p.category_name;
   window.closeCookieBanner = function () {
     try {
       sessionStorage.setItem('sa_cookie_dismissed', '1');
+      localStorage.setItem('sa_cookie_dismissed', '1');
     } catch (e) {}
     var banner = document.getElementById('cookie-consent-banner');
     if (banner) {
-      banner.classList.add('fade-out');
-      setTimeout(function () { banner.style.display = 'none'; }, 280);
+      banner.style.display = 'none';
     }
   };
 
@@ -12917,6 +13909,8 @@ GROUP BY p.category_name;
     initLoadingExperience();
     initTheme();
     initGestureControls();
+    initResumeScrollSpy();
+    initMobileReadMore();
     initIntegrityGuard();
     initContactDrafts();
     window.initCookieConsent();

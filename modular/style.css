@@ -293,6 +293,8 @@ body[data-theme="dark"],
   --radius-full: 9999px;
 
   --header-height: 60px;
+  --header-h: 60px;
+  --dock-h: 60px;
 }
 
 /* Base Body Styles */
@@ -4028,7 +4030,7 @@ html, body.deck-body {
 /* Strict Fluid Viewport Locking (100dvh sarveshworks.vercel.app Geometry) */
 .deck-viewport {
   width: 100vw;
-  height: 100dvh;
+  height: calc(100dvh - var(--header-h, 60px));
   overflow: hidden;
   position: relative;
 }
@@ -4768,7 +4770,7 @@ html.sa-first-visit #sa-refresh-overlay {
 
 /* 60px Sticky Header */
 .deck-header {
-  height: 60px !important;
+  height: var(--header-h, 60px) !important;
   background: var(--bg-card);
   border-bottom: 1px solid var(--border-hairline);
   position: sticky;
@@ -4778,7 +4780,7 @@ html.sa-first-visit #sa-refresh-overlay {
   box-sizing: border-box;
 }
 .header-inner {
-  height: 60px !important;
+  height: var(--header-h, 60px) !important;
   max-width: 1280px !important;
   margin: 0 auto !important;
   padding: 0 24px !important;
@@ -8579,3 +8581,761 @@ label {
   transform: translateY(-1px) !important;
 }
 strong, b { font-weight: 700 !important; }
+
+/* ==========================================================================
+   MOBILE-FIRST STRUCTURED ENRICHMENT, NEXT BUTTONS & READ-MORE CONTROLS
+   ========================================================================== */
+
+.overview-snapshot-band {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 0 24px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.snapshot-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.glance-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .glance-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+.glance-stat-tile {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: var(--card-shadow);
+}
+
+.glance-stat-val {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.glance-stat-lbl {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.overview-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.overview-tool-chip {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 6px 12px;
+  line-height: 1.3;
+}
+
+.overview-featured-certs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .overview-featured-certs-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.overview-featured-card,
+.overview-certs-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.featured-mini-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.featured-mini-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.featured-mini-btn {
+  align-self: flex-start;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.overview-certs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.overview-cert-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.overview-cert-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.overview-contact-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.overview-contact-btn {
+  min-height: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.overview-contact-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-tint);
+}
+
+/* Resume Compact Top Summary Card */
+.resume-compact-summary-card {
+  margin-top: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--card-shadow);
+}
+
+.resume-compact-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.resume-compact-name {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.resume-compact-role {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.resume-compact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.resume-compact-link {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.resume-compact-link:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+
+/* Resume Jump Bar Wrapper & Right-Edge Fade */
+.dossier-jump-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.dossier-jump-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+  background: linear-gradient(to left, var(--bg-canvas), transparent);
+}
+
+.dossier-jump-pill.active {
+  background: var(--accent-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent-primary) !important;
+}
+
+/* Next Screen Navigation Footer Strip */
+.screen-next-bar {
+  margin: 16px 0 8px 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.screen-next-btn {
+  min-height: 44px;
+  height: 46px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+/* Mobile Read-More Toggle (Hidden on Desktop) */
+.mobile-read-more-btn {
+  display: none;
+}
+
+/* ==========================================================================
+   COMPLETE MOBILE LAYOUT SYSTEM (320px - 768px, Light & Dark Mode)
+   ========================================================================== */
+@media (max-width: 768px) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --header-h: 56px;
+    --dock-h: 60px;
+  }
+
+  body {
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+
+  p {
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+
+  h1, .hero-display-h1, .overview-hero-name {
+    font-size: clamp(1.75rem, 7.5vw, 2.25rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  h2, .section-title-h2, .section-giant-title, .bento-section-title {
+    font-size: 1.375rem !important;
+    line-height: 1.22 !important;
+  }
+
+  h3, .modal-title, .bento-card-title, .sec-title, .case-main-title,
+  .category-header-title, .timeline-role-title, .cert-title, .featured-mini-title {
+    font-size: 1.0625rem !important;
+    line-height: 1.28 !important;
+  }
+
+  /* Header Bar & Resume Action Pill */
+  .header-inner {
+    padding: 0 12px !important;
+    gap: 8px !important;
+  }
+
+  .header-resume-pill {
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 0 12px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    border-radius: 9999px !important;
+  }
+
+  .mobile-hamburger-btn {
+    min-width: 44px !important;
+    width: 44px !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Deck Screens: Exact 12px side padding, zero double-padding, exact header/dock clearance */
+  .deck-screen {
+    padding: 8px 12px calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + 8px) 12px !important;
+  }
+
+  #resume.deck-screen {
+    padding-top: 0 !important;
+  }
+
+  .deck-screen > .site-container,
+  .deck-screen > .hero-layout-container,
+  .site-container,
+  .hero-layout-container,
+  .screen-content-layout {
+    padding-inline: 0 !important;
+    padding-bottom: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Hero & Card Full-Bleed Width + 12-14px Internal Padding */
+  .overview-hero-grid {
+    gap: 16px !important;
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .executive-profile-card,
+  .bento-summary-card,
+  .cockpit-panel,
+  .regional-perf-card,
+  .category-margin-card,
+  .sql-workbench-strip,
+  .project-card,
+  .category-skill-card,
+  .timeline-card,
+  .certifications-summary-card,
+  .ats-dossier-sheet,
+  .contact-form-card,
+  .glance-stat-tile,
+  .overview-featured-card,
+  .overview-certs-card,
+  .resume-compact-summary-card {
+    padding: 12px 14px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .kpi-stat-box,
+  .chart-canvas-card,
+  .simulator-controls-card {
+    padding: 12px !important;
+    max-width: 100% !important;
+  }
+
+  .section-header-block {
+    margin-bottom: 12px !important;
+  }
+
+  .overview-bento-section {
+    margin-top: 16px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .overview-bento-header {
+    margin-bottom: 12px !important;
+  }
+
+  .overview-hero-prop {
+    margin-bottom: 12px !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+
+  .overview-hero-ctas {
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .overview-cta-btn,
+  .btn,
+  button.btn,
+  .btn-sm,
+  .bento-nav-btn,
+  .filter-pill-btn,
+  .sql-preset-btn,
+  .view-tab-btn,
+  .screen-next-btn,
+  .exec-action-btn {
+    min-height: 44px !important;
+    max-height: 48px !important;
+    font-size: 14px !important;
+    padding: 0 14px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Cockpit 3-Mode Switcher Single-Line Horizontal Tabs */
+  .view-mode-tabs {
+    display: flex !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    gap: 4px !important;
+  }
+
+  .view-mode-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .view-tab-btn {
+    flex: 1 0 auto !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    justify-content: center !important;
+  }
+
+  .kpi-scorecards-grid {
+    gap: 8px !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Highlights Horizontal Scroll-Snap Row with Next Card Peek */
+  .overview-bento-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    padding-bottom: 4px !important;
+  }
+
+  .overview-bento-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .overview-bento-grid > .bento-summary-card {
+    flex: 0 0 82% !important;
+    width: 82% !important;
+    max-width: 82% !important;
+    scroll-snap-align: start !important;
+  }
+
+  /* Card Text Sizes & Labels >= 12px */
+  .bento-card-desc,
+  .sec-desc,
+  .skill-app-note,
+  .timeline-body-text,
+  .case-body-text,
+  .category-header-desc,
+  .featured-mini-desc,
+  .overview-cert-row {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  .skill-level-pill {
+    display: inline-flex !important;
+    width: auto !important;
+    flex-shrink: 0 !important;
+    font-size: 12px !important;
+    padding: 3px 8px !important;
+  }
+
+  /* Projects & Skills 2-Line Clamping + Read More */
+  .mobile-clamp-text {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    margin-bottom: 4px !important;
+  }
+
+  .mobile-clamp-text.is-expanded {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+  }
+
+  .mobile-read-more-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 0 4px !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--accent-primary) !important;
+    font-family: var(--font-body) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* Overview Direct Contact Strip */
+  .overview-contact-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .overview-contact-btn {
+    min-height: 44px !important;
+    height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  /* Resume Sticky Action Bar & Scroll-Snap Section Tabs */
+  .dossier-toolbar-wrap {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
+    background: var(--bg-canvas) !important;
+    padding: 8px 0 6px 0 !important;
+    margin: 0 0 12px 0 !important;
+    border-bottom: 1px solid var(--border-hairline) !important;
+    gap: 8px !important;
+  }
+
+  .dossier-actions-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .dossier-btn-print,
+  .dossier-btn-email {
+    width: 100% !important;
+    justify-content: center !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    font-size: 14px !important;
+    padding: 0 10px !important;
+  }
+
+  .dossier-jump-bar {
+    display: flex !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 0 28px 0 0 !important;
+    scrollbar-width: none !important;
+  }
+
+  .dossier-jump-pill {
+    min-height: 40px !important;
+    height: 42px !important;
+    padding: 0 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    scroll-snap-align: start !important;
+    font-family: var(--font-body) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Next Screen Button Full Width */
+  .screen-next-bar {
+    width: 100% !important;
+    margin: 16px 0 8px 0 !important;
+  }
+
+  .screen-next-btn {
+    width: 100% !important;
+    height: 46px !important;
+  }
+
+  /* 6-Item Equal Flex Mobile Bottom Dock (>= 56px tall, >= 44px tap target) */
+  .bottom-floating-dock {
+    display: flex !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    min-height: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 50 !important;
+    padding: 4px 0 calc(4px + env(safe-area-inset-bottom, 0px)) 0 !important;
+    background: var(--bg-surface) !important;
+    border-top: 1px solid var(--border-hairline) !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+
+  [data-theme="dark"] .bottom-floating-dock {
+    background: rgba(30, 24, 24, 0.96) !important;
+    border-top: 1px solid #332727 !important;
+  }
+
+  .dock-container-pill {
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 0px !important;
+    padding: 0 2px !important;
+  }
+
+  .dock-pill-item {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    min-height: 48px !important;
+    padding: 4px 0 !important;
+    gap: 2px !important;
+    border-radius: 8px !important;
+  }
+
+  .dock-item-icon {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .dock-item-name {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.035em !important;
+    padding: 0 1px !important;
+  }
+
+  /* Compact Cookie Banner Above Dock (max 88px height, zero overlap) */
+  .cookie-consent-bar {
+    bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + 6px) !important;
+    left: 8px !important;
+    right: 8px !important;
+    padding: 6px 10px !important;
+    max-height: 88px !important;
+    border-radius: 12px !important;
+    z-index: 45 !important;
+  }
+
+  .cookie-consent-container {
+    gap: 4px !important;
+  }
+
+  .cookie-consent-desc {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  .cookie-consent-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .cookie-btn-accept,
+  .cookie-btn-dismiss {
+    min-height: 44px !important;
+    height: 44px !important;
+    font-size: 14px !important;
+    padding: 0 10px !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .cookie-legal-link-btn {
+    font-size: 12px !important;
+    padding: 0 8px !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+@media (max-width: 359px) {
+  .brand-title-name {
+    font-size: 13px !important;
+  }
+
+  .brand-title-role {
+    font-size: 12px !important;
+    letter-spacing: 0.1em !important;
+  }
+
+  .header-resume-pill {
+    padding: 0 10px !important;
+    font-size: 14px !important;
+  }
+
+  .dock-item-name {
+    font-size: 11px !important;
+    letter-spacing: -0.04em !important;
+  }
+}

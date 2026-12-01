@@ -522,6 +522,99 @@
 
           </div>
 
+          <!-- Overview Structured Fact Strip (At a glance, Tools, Featured project, Certifications, Contact) -->
+          <div class="overview-snapshot-band" aria-label="Candidate snapshot">
+            <!-- (a) At a glance: 4 stat tiles -->
+            <div class="glance-block">
+              <span class="snapshot-label">AT A GLANCE</span>
+              <div class="glance-stat-grid">
+                <div class="glance-stat-tile">
+                  <span class="glance-stat-val">12,000+</span>
+                  <span class="glance-stat-lbl">Sales Records</span>
+                </div>
+                <div class="glance-stat-tile">
+                  <span class="glance-stat-val">18+</span>
+                  <span class="glance-stat-lbl">DAX Measures</span>
+                </div>
+                <div class="glance-stat-tile">
+                  <span class="glance-stat-val">40%</span>
+                  <span class="glance-stat-lbl">Turnaround Cut</span>
+                </div>
+                <div class="glance-stat-tile">
+                  <span class="glance-stat-val">8.6</span>
+                  <span class="glance-stat-lbl">CGPA &middot; B.Com</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- (b) Tools chip row -->
+            <div class="overview-tools-block">
+              <span class="snapshot-label">TOOLS</span>
+              <div class="overview-tools-row">
+                <span class="overview-tool-chip">Power BI Pro</span>
+                <span class="overview-tool-chip">DAX</span>
+                <span class="overview-tool-chip">MySQL 8.0</span>
+                <span class="overview-tool-chip">Power Query M</span>
+                <span class="overview-tool-chip">MS Excel</span>
+                <span class="overview-tool-chip">Tally Prime</span>
+              </div>
+            </div>
+
+            <!-- (c) Featured project mini card + (d) Certifications row -->
+            <div class="overview-featured-certs-grid">
+              <div class="overview-featured-card">
+                <span class="snapshot-label">FEATURED PROJECT</span>
+                <h3 class="featured-mini-title">Sales and revenue analytics pipeline</h3>
+                <p class="featured-mini-desc">Izeon Innovative Pvt Ltd &middot; 12,000+ rows in 3NF MySQL &amp; Power BI cutting weekly reporting by 40%.</p>
+                <button type="button" class="btn btn-outline featured-mini-btn" onclick="window.goToScreen(2)">
+                  <span>Read case study</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+
+              <div class="overview-certs-card">
+                <span class="snapshot-label">CERTIFICATIONS</span>
+                <div class="overview-certs-list">
+                  <div class="overview-cert-row">
+                    <span class="overview-cert-dot"></span>
+                    <span>Power BI Data Analyst &mdash; Izeon Innovative</span>
+                  </div>
+                  <div class="overview-cert-row">
+                    <span class="overview-cert-dot"></span>
+                    <span>MERN Stack Engineering Traineeship</span>
+                  </div>
+                  <div class="overview-cert-row">
+                    <span class="overview-cert-dot"></span>
+                    <span>AI &amp; Cybersecurity Fundamentals</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- (e) Contact quick strip: Email, Call, GitHub, LinkedIn (44px tap targets) -->
+            <div class="overview-contact-block">
+              <span class="snapshot-label">DIRECT CONTACT</span>
+              <div class="overview-contact-row">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="overview-contact-btn" aria-label="Email Sanjai Ram M" title="Email">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                  <span>Email</span>
+                </a>
+                <a href="tel:+919445780179" class="overview-contact-btn" aria-label="Call Sanjai Ram M" title="Call +91 9445780179">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-phone"></use></svg>
+                  <span>Call</span>
+                </a>
+                <a href="https://github.com/sanj2006-ram" target="_blank" rel="noopener noreferrer" class="overview-contact-btn" aria-label="Sanjai GitHub profile" title="GitHub">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/sanjai-ram-395627304" target="_blank" rel="noopener noreferrer" class="overview-contact-btn" aria-label="Sanjai LinkedIn profile" title="LinkedIn">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
           <!-- Quick-Access Bento Preview Grid below Hero (3 Equal-Height Summary Cards) -->
           <div class="overview-bento-section">
             <div class="overview-bento-header">
@@ -604,6 +697,13 @@
               </div>
 
             </div>
+          </div>
+
+          <div class="screen-next-bar">
+            <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(1)">
+              <span>Next: BI Cockpit</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
           </div>
 
           <!-- Screen Minimal Footer -->
@@ -1468,6 +1568,13 @@ GROUP BY p.category_name;
 
         </div>
 
+        <div class="screen-next-bar">
+          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(2)">
+            <span>Next: Projects</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
         <!-- Screen Minimal Footer -->
         <footer class="deck-screen-footer" role="contentinfo">
           <div class="footer-inner-lockup">
@@ -1642,6 +1749,13 @@ GROUP BY p.category_name;
             </div>
           </div>
 
+        </div>
+
+        <div class="screen-next-bar">
+          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(3)">
+            <span>Next: Skills</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
         </div>
 
         <!-- Screen Minimal Footer -->
@@ -1877,6 +1991,13 @@ GROUP BY p.category_name;
 
           </div>
 
+        <div class="screen-next-bar">
+          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(4)">
+            <span>Next: Experience</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
         <!-- Screen Minimal Footer -->
         <footer class="deck-screen-footer" role="contentinfo">
           <div class="footer-inner-lockup">
@@ -2021,6 +2142,13 @@ GROUP BY p.category_name;
           </div>
         </div>
 
+        <div class="screen-next-bar">
+          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(5)">
+            <span>Next: Resume</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
         <!-- Screen Minimal Footer -->
         <footer class="deck-screen-footer" role="contentinfo">
           <div class="footer-inner-lockup">
@@ -2050,33 +2178,45 @@ GROUP BY p.category_name;
       <!-- SCREEN 5: RESUME & CONTACT -->
       <section class="deck-screen" id="resume" data-screen-index="5" aria-label="Screen 5: Resume">
         <div class="site-container">
+          <!-- Top Sticky Action & Quick-Jump Bar (Directly Under Header While Scrolling) -->
+          <div class="dossier-toolbar-wrap no-print" id="resume-sticky-toolbar">
+            <div class="dossier-actions-row">
+              <button type="button" class="btn btn-primary dossier-btn-print" onclick="window.printResume()" title="Download or Print PDF">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download PDF</span>
+              </button>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-secondary dossier-btn-email" title="Email Sanjai Ram in Gmail">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Email</span>
+              </a>
+            </div>
+            <div class="dossier-jump-wrap">
+              <div class="dossier-jump-bar" id="dossier-jump-bar" aria-label="Resume sections quick navigation">
+                <button type="button" class="dossier-jump-pill active" data-target="dossier-sec-summary" onclick="window.scrollToDossierSection('dossier-sec-summary', this)">Summary</button>
+                <button type="button" class="dossier-jump-pill" data-target="dossier-sec-skills" onclick="window.scrollToDossierSection('dossier-sec-skills', this)">Skills</button>
+                <button type="button" class="dossier-jump-pill" data-target="dossier-sec-experience" onclick="window.scrollToDossierSection('dossier-sec-experience', this)">Experience</button>
+                <button type="button" class="dossier-jump-pill" data-target="dossier-sec-projects" onclick="window.scrollToDossierSection('dossier-sec-projects', this)">Projects</button>
+                <button type="button" class="dossier-jump-pill" data-target="dossier-sec-education" onclick="window.scrollToDossierSection('dossier-sec-education', this)">Education</button>
+              </div>
+            </div>
+          </div>
+
           <div class="section-header-block no-print">
             <span class="section-eyebrow">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               <span>Executive ATS Dossier</span>
             </span>
             <h2 class="section-title-h2">Resume</h2>
-            <p class="section-subtitle-p">Enterprise-standard single-page ATS resume, verified academic credentials, and immediate communication channels.</p>
-          </div>
-
-          <!-- Top Action & Quick-Jump Bar (Screen UI Only, Hidden in Print) -->
-          <div class="dossier-toolbar-wrap no-print">
-            <div class="dossier-actions-row">
-              <button type="button" class="btn btn-primary dossier-btn-print" onclick="window.printResume()" title="Print or Save as PDF">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                <span>Print / Save PDF</span>
-              </button>
-              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-secondary dossier-btn-email" title="Email Sanjai Ram in Gmail">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                <span>Email me</span>
-              </a>
-            </div>
-            <div class="dossier-jump-bar" aria-label="Resume sections quick navigation">
-              <button type="button" class="dossier-jump-pill" onclick="window.scrollToDossierSection('dossier-sec-summary')">Summary</button>
-              <button type="button" class="dossier-jump-pill" onclick="window.scrollToDossierSection('dossier-sec-skills')">Skills</button>
-              <button type="button" class="dossier-jump-pill" onclick="window.scrollToDossierSection('dossier-sec-experience')">Experience</button>
-              <button type="button" class="dossier-jump-pill" onclick="window.scrollToDossierSection('dossier-sec-projects')">Projects</button>
-              <button type="button" class="dossier-jump-pill" onclick="window.scrollToDossierSection('dossier-sec-education')">Education</button>
+            <!-- Compact Top Summary Card (Name, Role, Email, Phone) -->
+            <div class="resume-compact-summary-card">
+              <div class="resume-compact-top">
+                <strong class="resume-compact-name">Sanjai Ram M</strong>
+                <span class="resume-compact-role">Data Analyst &amp; BI Specialist</span>
+              </div>
+              <div class="resume-compact-links">
+                <a href="mailto:sanjairam1179@gmail.com" class="resume-compact-link">sanjairam1179@gmail.com</a>
+                <a href="tel:+919445780179" class="resume-compact-link">+91 9445780179</a>
+              </div>
             </div>
           </div>
 
@@ -2336,6 +2476,13 @@ GROUP BY p.category_name;
             </div>
           </div>
 
+          <div class="screen-next-bar">
+            <button type="button" class="btn btn-outline screen-next-btn" onclick="window.goToScreen(0)">
+              <span>Next: Overview</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
           <!-- Bottom Screen Colophon & Sarvesh Works Attribution Fail-Safe -->
           <footer class="deck-screen-footer" role="contentinfo">
             <div class="footer-brand-lockup" style="display:flex; flex-direction:column; align-items:center; text-align:center;">
@@ -2399,6 +2546,10 @@ GROUP BY p.category_name;
       <button type="button" class="dock-pill-item" data-index="4" onclick="window.goToScreen(4)">
         <svg class="dock-item-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-briefcase"></use></svg>
         <span class="dock-item-name">Experience</span>
+      </button>
+      <button type="button" class="dock-pill-item" data-index="5" onclick="window.goToScreen(5)">
+        <svg class="dock-item-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-summary"></use></svg>
+        <span class="dock-item-name">Resume</span>
       </button>
     </div>
   </nav>
@@ -2759,24 +2910,18 @@ GROUP BY p.category_name;
   <!-- Cookie Consent Banner -->
   <aside id="cookie-consent-banner" class="cookie-consent-bar" role="region" aria-label="Cookie and Session Consent" style="display:none;">
     <div class="cookie-consent-container">
-      <div class="cookie-consent-text">
-        <div class="cookie-consent-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 10 10 0 1 0-10-10"/></svg>
-          <span>SESSION &amp; PREFERENCE COOKIES</span>
-        </div>
-        <p class="cookie-consent-desc">
-          We use strictly necessary first-party cookies and session storage to maintain your theme preference and protect contact inquiries against automated spam. No advertising or third-party trackers are used.
-        </p>
-      </div>
+      <p class="cookie-consent-desc">
+        Essential cookies for theme &amp; security.
+      </p>
       <div class="cookie-consent-actions">
         <button type="button" class="btn btn-primary cookie-btn-accept" onclick="window.acceptCookies('essential')">
-          <span>Accept Essential</span>
+          <span>Accept</span>
         </button>
         <button type="button" class="btn btn-outline cookie-btn-dismiss" onclick="window.closeCookieBanner()">
           <span>Dismiss</span>
         </button>
         <button type="button" class="cookie-legal-link-btn" onclick="window.openPrivacyModal()">
-          <span>Privacy Policy</span>
+          <span>Privacy</span>
         </button>
       </div>
     </div>

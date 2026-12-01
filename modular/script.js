@@ -93,8 +93,13 @@
 
     // Update Bottom Dock Pills
     dockPillItems.forEach(function (pill, pIdx) {
-      if (pIdx === idx) pill.classList.add('active');
-      else pill.classList.remove('active');
+      if (pIdx === idx) {
+        pill.classList.add('active');
+        pill.setAttribute('aria-current', 'page');
+      } else {
+        pill.classList.remove('active');
+        pill.removeAttribute('aria-current');
+      }
     });
 
     updateDockPillPosition(idx);
@@ -118,13 +123,94 @@
     }
   };
 
+  function setActiveDossierTab(sectionId) {
+    var bar = document.getElementById('dossier-jump-bar');
+    if (!bar) return;
+    var pills = Array.prototype.slice.call(bar.querySelectorAll('.dossier-jump-pill'));
+    var activePill = null;
+    pills.forEach(function (pill) {
+      var target = pill.getAttribute('data-target');
+      if (target === sectionId) {
+        pill.classList.add('active');
+        pill.setAttribute('aria-selected', 'true');
+        activePill = pill;
+      } else {
+        pill.classList.remove('active');
+        pill.setAttribute('aria-selected', 'false');
+      }
+    });
+    if (activePill && bar.scrollTo) {
+      var targetLeft = activePill.offsetLeft - (bar.clientWidth / 2) + (activePill.offsetWidth / 2);
+      bar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+  }
+
   window.scrollToDossierSection = function (id) {
     var el = document.getElementById(id);
     var resumeContainer = document.getElementById('resume');
     if (!el || !resumeContainer) return;
-    var targetPos = el.offsetTop - 76;
+    setActiveDossierTab(id);
+    var toolbar = document.getElementById('resume-sticky-toolbar');
+    var offset = toolbar ? toolbar.offsetHeight + 12 : 96;
+    var targetPos = el.offsetTop - offset;
     resumeContainer.scrollTo({ top: Math.max(0, targetPos), behavior: 'smooth' });
   };
+
+  function initResumeScrollSpy() {
+    var resumeScreen = document.getElementById('resume');
+    if (!resumeScreen) return;
+    var secIds = [
+      'dossier-sec-summary',
+      'dossier-sec-skills',
+      'dossier-sec-experience',
+      'dossier-sec-projects',
+      'dossier-sec-education'
+    ];
+    var lastActive = secIds[0];
+
+    resumeScreen.addEventListener('scroll', function () {
+      var toolbar = document.getElementById('resume-sticky-toolbar');
+      var offset = toolbar ? toolbar.offsetHeight + 24 : 112;
+      var scrollTop = resumeScreen.scrollTop + offset;
+      var current = secIds[0];
+      for (var i = 0; i < secIds.length; i++) {
+        var sec = document.getElementById(secIds[i]);
+        if (sec && sec.offsetTop <= scrollTop) {
+          current = secIds[i];
+        }
+      }
+      if (current !== lastActive) {
+        lastActive = current;
+        setActiveDossierTab(current);
+      }
+    }, { passive: true });
+  }
+
+  window.toggleMobileReadMore = function (btn) {
+    if (!btn) return;
+    var p = btn.previousElementSibling;
+    if (!p) return;
+    var expanded = p.classList.toggle('is-expanded');
+    btn.textContent = expanded ? 'Show less' : 'Read more';
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  };
+
+  function initMobileReadMore() {
+    var selectors = '.case-body-text, .step-body-desc, .sec-desc, .category-header-desc, .skill-app-note';
+    var nodes = document.querySelectorAll(selectors);
+    Array.prototype.forEach.call(nodes, function (p) {
+      if (p.classList.contains('mobile-clamp-text')) return;
+      if ((p.textContent || '').trim().length < 95) return;
+      p.classList.add('mobile-clamp-text');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mobile-read-more-btn';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Read more';
+      btn.onclick = function () { window.toggleMobileReadMore(btn); };
+      p.insertAdjacentElement('afterend', btn);
+    });
+  }
 
   window.nextScreen = function () {
     if (currentScreenIndex < screenNames.length - 1) {
@@ -1430,10 +1516,12 @@
     if (!banner) return;
     try {
       var consent = localStorage.getItem('sa_cookie_consent');
-      var dismissed = sessionStorage.getItem('sa_cookie_dismissed');
-      if (consent || dismissed === '1') {
+      var dismissedSession = sessionStorage.getItem('sa_cookie_dismissed');
+      var dismissedLocal = localStorage.getItem('sa_cookie_dismissed');
+      if (consent || dismissedSession === '1' || dismissedLocal === '1') {
         banner.style.display = 'none';
       } else {
+        banner.classList.remove('fade-out');
         banner.style.display = 'block';
       }
     } catch (e) {
@@ -1443,12 +1531,11 @@
 
   window.acceptCookies = function (type) {
     try {
-      localStorage.setItem('sa_cookie_consent', type || 'accepted');
+      localStorage.setItem('sa_cookie_consent', type || 'essential');
     } catch (e) {}
     var banner = document.getElementById('cookie-consent-banner');
     if (banner) {
-      banner.classList.add('fade-out');
-      setTimeout(function () { banner.style.display = 'none'; }, 280);
+      banner.style.display = 'none';
     }
     window.showToast("Cookie preferences saved.");
   };
@@ -1456,11 +1543,11 @@
   window.closeCookieBanner = function () {
     try {
       sessionStorage.setItem('sa_cookie_dismissed', '1');
+      localStorage.setItem('sa_cookie_dismissed', '1');
     } catch (e) {}
     var banner = document.getElementById('cookie-consent-banner');
     if (banner) {
-      banner.classList.add('fade-out');
-      setTimeout(function () { banner.style.display = 'none'; }, 280);
+      banner.style.display = 'none';
     }
   };
 
@@ -1546,6 +1633,8 @@
     initLoadingExperience();
     initTheme();
     initGestureControls();
+    initResumeScrollSpy();
+    initMobileReadMore();
     initIntegrityGuard();
     initContactDrafts();
     window.initCookieConsent();
