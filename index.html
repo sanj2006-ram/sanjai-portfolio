@@ -4219,6 +4219,7 @@ html, body.deck-body {
   flex-shrink: 0;
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-gutter: stable;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
   box-sizing: border-box;
@@ -4896,6 +4897,8 @@ html[data-theme="dark"] .splash-glow {
   font-size: 12px;
   font-weight: 500;
   line-height: 1.2;
+  min-width: 4ch;
+  text-align: center;
   color: var(--text-muted, #6B5E58);
   font-variant-numeric: tabular-nums;
 }
