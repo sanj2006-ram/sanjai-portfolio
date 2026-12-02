@@ -109,101 +109,60 @@
     })();
   </script>
 
-  <!-- One-Time Splash Gate Pre-Hydration (Runs Before First Paint · Zero Flash) -->
+  <!-- Unified Dual-Mode Loader Gate Pre-Hydration (1.4s First-Session Intro · 450ms Frosted Reveal on Refresh · ?loader=1) -->
   <script>
     (function () {
-      var SPLASH_KEY = 'sa_splash_v1';
-      var SPLASH_TTL_DAYS = 7;
-      var SPLASH_TTL_MS = SPLASH_TTL_DAYS * 86400000;
-      var COOKIE_STR = 'sa_splash=1; Max-Age=604800; SameSite=Lax;' + (location.protocol === 'https:' ? ' Secure;' : '') + ' Path=/';
-
+      var INTRO_KEY = 'sa_intro_seen';
+      var html = document.documentElement;
       var search = '';
       try { search = window.location.search || ''; } catch (e) {}
-      var forceShow = /[?&]splash=1(?:&|$)/.test(search);
-      var forceSkip = /[?&]splash=0(?:&|$)/.test(search);
-
-      var isBackForward = false;
-      try {
-        var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
-        if (navEntries && navEntries.length && navEntries[0].type === 'back_forward') {
-          isBackForward = true;
-        } else if (performance.navigation && performance.navigation.type === 2) {
-          isBackForward = true;
-        }
-      } catch (e) {}
-
-      var fresh = false;
-      if (!forceShow && !forceSkip && !isBackForward) {
-        try {
-          var raw = localStorage.getItem(SPLASH_KEY);
-          if (raw) {
-            var ts = parseInt(raw, 10);
-            if (!isNaN(ts) && (Date.now() - ts) < SPLASH_TTL_MS) {
-              fresh = true;
-            }
-          }
-        } catch (e) {}
-        if (!fresh) {
-          try {
-            if ((document.cookie || '').indexOf('sa_splash=1') !== -1) {
-              fresh = true;
-            }
-          } catch (e) {}
-        }
-      }
-
-      var show = !forceSkip && !isBackForward && (forceShow || !fresh);
-      if (show) {
-        try { localStorage.setItem(SPLASH_KEY, String(Date.now())); } catch (e) {}
-        try { document.cookie = COOKIE_STR; } catch (e) {}
-        window.__SA_SPLASH_START = (window.performance && performance.now) ? performance.now() : Date.now();
-        document.documentElement.classList.add('splash-on');
-      }
-    })();
-  </script>
-  <style id="splash-critical-css">
-    #splash { display: none; }
-    html.is-repeat #splash { display: none !important; }
-    html.is-first #quick-loader { display: none !important; }
-    html.splash-on { overflow: hidden !important; }
-    html.splash-on #splash { display: flex; position: fixed; inset: 0; z-index: 99999; background: #FAF8F5; }
-    html[data-theme="dark"].splash-on #splash { background: #121010; }
-  </style>
-  <script>
-    (function () {
-      var html = document.documentElement;
-      try {
-        var t = localStorage.getItem('sa_theme') || localStorage.getItem('sr_portfolio_theme');
-        if (!t) {
-          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-        }
-        html.setAttribute('data-theme', t);
-      } catch (e) {}
+      var forceIntro = /[?&](?:loader|splash)=1(?:&|$)/.test(search);
+      var forceQuick = /[?&]loader=quick(?:&|$)/.test(search);
+      var forceSkip = /[?&](?:loader|splash)=0(?:&|$)/.test(search);
 
       var navType = '';
       try {
-        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation');
-        navType = (nav && nav[0] && nav[0].type) || '';
+        var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+        navType = (navEntries && navEntries[0] && navEntries[0].type) || '';
         if (!navType && performance.navigation) {
           if (performance.navigation.type === 1) navType = 'reload';
           else if (performance.navigation.type === 2) navType = 'back_forward';
         }
       } catch (e) {}
 
-      var isRepeat = navType === 'reload' || navType === 'back_forward';
-      if (!isRepeat) {
-        try { isRepeat = sessionStorage.getItem('sa_loaded') === '1'; }
-        catch (e) { isRepeat = true; }
+      var introSeen = false;
+      try { introSeen = sessionStorage.getItem(INTRO_KEY) === '1'; } catch (e) { introSeen = false; }
+
+      var isRepeat = !forceIntro && (forceQuick || navType === 'reload' || navType === 'back_forward' || introSeen);
+
+      if (forceSkip) {
+        html.classList.add('is-skip');
+        return;
       }
 
-      html.classList.add(isRepeat ? 'is-repeat' : 'is-first');
       if (isRepeat) {
-        html.classList.remove('splash-on');
-        html.classList.add('ql-lock');
+        html.classList.remove('splash-on', 'is-first');
+        html.classList.add('is-repeat', 'ql-lock');
+      } else {
+        html.classList.remove('is-repeat', 'ql-lock');
+        html.classList.add('is-first', 'splash-on');
+        window.__SA_SPLASH_START = (window.performance && performance.now) ? performance.now() : Date.now();
       }
     })();
   </script>
-  <noscript><style>#splash{display:none!important;}html,body{overflow:auto!important;}</style></noscript>
+  <style id="splash-critical-css">
+    #splash { display: none; }
+    #quick-loader { display: none; }
+    html.is-repeat #splash,
+    html.is-skip #splash { display: none !important; }
+    html.is-first #quick-loader,
+    html.is-skip #quick-loader { display: none !important; }
+    html.splash-on { overflow: hidden !important; }
+    html.splash-on #splash { display: flex; position: fixed; inset: 0; z-index: 99999; background: #FAF8F5; }
+    html[data-theme="dark"].splash-on #splash { background: #121010; }
+    html.is-repeat #quick-loader { display: grid; position: fixed; inset: 0; z-index: 100000; }
+  </style>
+  <noscript><style>#splash,#quick-loader{display:none!important;}html,body{overflow:auto!important;}</style></noscript>
   <style>
 /* ==========================================================================
    SELF-HOSTED VARIABLE WOFF2 FONTS (LATIN + CURRENCY + ARROWS)
@@ -4898,11 +4857,11 @@ html[data-theme="dark"] .splash-glow {
 }
 
 .splash-path-a {
-  animation: splashDraw 380ms cubic-bezier(0.22, 1, 0.36, 1) 150ms forwards;
+  animation: splashDraw 340ms cubic-bezier(0.22, 1, 0.36, 1) 100ms forwards;
 }
 
 .splash-path-s {
-  animation: splashDraw 420ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+  animation: splashDraw 380ms cubic-bezier(0.22, 1, 0.36, 1) 130ms forwards;
 }
 
 @keyframes splashDraw {
@@ -4923,10 +4882,10 @@ html[data-theme="dark"] .splash-glow {
   font-size: clamp(1.25rem, 4vw, 1.5rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: var(--text, #1C1412);
+  color: var(--text, #1C1917);
   opacity: 0;
   transform: translate3d(0, 8px, 0);
-  animation: splashFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) 400ms forwards;
+  animation: splashFadeUp 360ms cubic-bezier(0.16, 1, 0.3, 1) 300ms forwards;
 }
 
 .splash-role {
@@ -4934,10 +4893,10 @@ html[data-theme="dark"] .splash-glow {
   font-weight: 500;
   font-size: 13px;
   line-height: 1.35;
-  color: var(--text-muted, #6B5E58);
+  color: var(--text-muted, #6B635E);
   opacity: 0;
   transform: translate3d(0, 8px, 0);
-  animation: splashFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) 480ms forwards;
+  animation: splashFadeUp 360ms cubic-bezier(0.16, 1, 0.3, 1) 370ms forwards;
 }
 
 @keyframes splashFadeUp {
@@ -5096,6 +5055,12 @@ html[data-theme="dark"] .splash-glow {
 html[data-theme="dark"] .hero-canvas-spotlight {
   display: none !important;
   background: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-canvas-spotlight {
+    display: none !important;
+    background: none !important;
+  }
 }
 
 /* 60px Sticky Header */
@@ -5778,22 +5743,31 @@ html[data-theme="dark"] .hero-canvas-spotlight {
   border: 1px solid var(--border-hairline);
   box-shadow: var(--card-shadow);
 }
+/* Dark mode clean flat #121010 (remove duplicate colored corner wash) */
 .hero-canvas-spotlight {
+  display: none;
+  background: none;
+}
+[data-theme="light"] .hero-canvas-spotlight {
+  display: block;
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 480px;
-  background: none;
+  background: radial-gradient(ellipse 65% 50% at 50% -10%, var(--accent-tint), transparent 70%);
   pointer-events: none;
   z-index: 0;
-}
-[data-theme="light"] .hero-canvas-spotlight {
-  background: radial-gradient(ellipse 65% 50% at 50% -10%, var(--accent-tint), transparent 70%);
 }
 [data-theme="dark"] .hero-canvas-spotlight {
   display: none !important;
   background: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-canvas-spotlight {
+    display: none !important;
+    background: none !important;
+  }
 }
 .hero-engineering-grid {
   position: absolute;
@@ -10399,6 +10373,7 @@ strong, b { font-weight: 700 !important; }
 .filter-pill-btn.active,
 .sql-preset-btn.active,
 .hub-slicer-pill.active,
+.pbi-slicer-btn.active,
 .dossier-jump-pill.active,
 .dock-pill-item.active,
 [data-theme="dark"] .dock-pill-item.active {
@@ -10470,27 +10445,23 @@ html.ql-lock, body.ql-lock { overflow: hidden !important; }
 }
 .ql-track { width: 168px; height: 2px; border-radius: 9999px; background: var(--border, #EAE4DC); overflow: hidden; }
 .ql-bar { display: block; width: 100%; height: 100%; background: var(--primary, #6B1829); transform: scaleX(0); transform-origin: left; }
-html.is-repeat .ql-overlay { display: grid; will-change: opacity, backdrop-filter; animation: ql-bg 1.3s ease forwards; }
-html.is-repeat .ql-logo { will-change: transform, opacity; animation: ql-logo 1.3s ease forwards; }
-html.is-repeat .ql-glow { will-change: transform, opacity; animation: ql-glow 1.3s ease-in-out forwards; }
-html.is-repeat .ql-bar { will-change: transform; animation: ql-bar 0.7s ease-in-out 0.25s forwards; }
+html.is-repeat .ql-overlay { display: grid; will-change: opacity, backdrop-filter; animation: ql-bg 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+html.is-repeat .ql-logo { will-change: transform, opacity; animation: ql-logo 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+html.is-repeat .ql-glow { display: none; }
+html.is-repeat .ql-bar { will-change: transform; animation: ql-bar 320ms cubic-bezier(0.22, 1, 0.36, 1) 40ms forwards; }
 @keyframes ql-bg {
-  0% { opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); }
-  19.2%, 73.1% { opacity: 1; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  0% { opacity: 1; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  52% { opacity: 1; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
   100% { opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); }
 }
 @keyframes ql-logo {
-  0% { opacity: 0; transform: scale(0.92); }
-  19.2%, 73.1% { opacity: 1; transform: scale(1) translateY(0); }
-  100% { opacity: 0; transform: translateY(-8px); }
-}
-@keyframes ql-glow {
-  0%, 19.2%, 73.1%, 100% { opacity: 0; transform: scale(0.9); }
-  46% { opacity: 1; transform: scale(1.1); }
+  0% { opacity: 1; transform: scale(1) translateY(0); }
+  55% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: translateY(-6px); }
 }
 @keyframes ql-bar { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) {
-  html.is-repeat .ql-overlay { animation: ql-fade 0.3s ease forwards; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html.is-repeat .ql-overlay { animation: ql-fade 250ms ease forwards; backdrop-filter: none; -webkit-backdrop-filter: none; }
   html.is-repeat .ql-logo { animation: none; opacity: 1; transform: none; }
   html.is-repeat .ql-glow { display: none; }
   html.is-repeat .ql-bar { animation: none; transform: scaleX(1); }
@@ -13928,11 +13899,11 @@ GROUP BY p.category_name;
   };
 
   /* --------------------------------------------------------------------------
-     5. ONE-TIME BRANDED INTRO SPLASH CONTROLLER (1800ms · Maroon Palette)
+     5. DUAL-MODE INTRO SPLASH CONTROLLER (1400ms First Visit · ?loader=1)
      -------------------------------------------------------------------------- */
-  var SPLASH_MS = 1800;
-  var SPLASH_EXIT_MS = 300;
-  var SPLASH_MAX_MS = 3000;
+  var SPLASH_MS = 1400;
+  var SPLASH_EXIT_MS = 250;
+  var SPLASH_MAX_MS = 2600;
   var splashControllerStarted = false;
 
   function initLoadingExperience() {
@@ -13986,7 +13957,7 @@ GROUP BY p.category_name;
         if (splashEl && splashEl.parentNode) {
           splashEl.parentNode.removeChild(splashEl);
         }
-        try { sessionStorage.setItem('sa_loaded', '1'); } catch (e) {}
+        try { sessionStorage.setItem('sa_intro_seen', '1'); } catch (e) {}
       } finally {
         releaseScrollLock();
         revealPage();
@@ -14089,8 +14060,8 @@ GROUP BY p.category_name;
       });
     }
 
-    var minExitAt = SPLASH_MS - SPLASH_EXIT_MS; // 1500ms -> removed at 1800ms
-    var maxExitAt = SPLASH_MAX_MS - SPLASH_EXIT_MS; // 2700ms -> removed at 3000ms cap
+    var minExitAt = SPLASH_MS - SPLASH_EXIT_MS; // 1150ms -> removed at 1400ms
+    var maxExitAt = SPLASH_MAX_MS - SPLASH_EXIT_MS; // 2350ms -> removed at 2600ms cap
 
     function easeInOutCubic(t) {
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -14101,10 +14072,10 @@ GROUP BY p.category_name;
       var now = (window.performance && performance.now) ? performance.now() : Date.now();
       var elapsed = Math.max(0, now - startTime);
 
-      // 0.20s to 1.50s: thin progress bar fills 0 -> 100% with ease-in-out curve
+      // 0.15s to 1.15s: thin progress bar fills 0 -> 100% with ease-in-out curve
       var progress = 0;
-      if (elapsed > 200) {
-        var raw = Math.min(1, (elapsed - 200) / 1300);
+      if (elapsed > 150) {
+        var raw = Math.min(1, (elapsed - 150) / 1000);
         progress = easeInOutCubic(raw);
       }
       if (fillEl) fillEl.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
@@ -15315,7 +15286,7 @@ GROUP BY p.category_name;
     }
     function onEnd(e) { if (e.target === el) cleanup(); }
     el.addEventListener('animationend', onEnd);
-    activeTimer = setTimeout(cleanup, (reduced ? 300 : 1300) + 120);
+    activeTimer = setTimeout(cleanup, (reduced ? 250 : 450) + 80);
   }
 
   if (html.classList.contains('is-repeat')) {

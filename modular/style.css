@@ -4691,11 +4691,11 @@ html[data-theme="dark"] .splash-glow {
 }
 
 .splash-path-a {
-  animation: splashDraw 380ms cubic-bezier(0.22, 1, 0.36, 1) 150ms forwards;
+  animation: splashDraw 340ms cubic-bezier(0.22, 1, 0.36, 1) 100ms forwards;
 }
 
 .splash-path-s {
-  animation: splashDraw 420ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+  animation: splashDraw 380ms cubic-bezier(0.22, 1, 0.36, 1) 130ms forwards;
 }
 
 @keyframes splashDraw {
@@ -4716,10 +4716,10 @@ html[data-theme="dark"] .splash-glow {
   font-size: clamp(1.25rem, 4vw, 1.5rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: var(--text, #1C1412);
+  color: var(--text, #1C1917);
   opacity: 0;
   transform: translate3d(0, 8px, 0);
-  animation: splashFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) 400ms forwards;
+  animation: splashFadeUp 360ms cubic-bezier(0.16, 1, 0.3, 1) 300ms forwards;
 }
 
 .splash-role {
@@ -4727,10 +4727,10 @@ html[data-theme="dark"] .splash-glow {
   font-weight: 500;
   font-size: 13px;
   line-height: 1.35;
-  color: var(--text-muted, #6B5E58);
+  color: var(--text-muted, #6B635E);
   opacity: 0;
   transform: translate3d(0, 8px, 0);
-  animation: splashFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) 480ms forwards;
+  animation: splashFadeUp 360ms cubic-bezier(0.16, 1, 0.3, 1) 370ms forwards;
 }
 
 @keyframes splashFadeUp {
@@ -4889,6 +4889,12 @@ html[data-theme="dark"] .splash-glow {
 html[data-theme="dark"] .hero-canvas-spotlight {
   display: none !important;
   background: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-canvas-spotlight {
+    display: none !important;
+    background: none !important;
+  }
 }
 
 /* 60px Sticky Header */
@@ -5571,22 +5577,31 @@ html[data-theme="dark"] .hero-canvas-spotlight {
   border: 1px solid var(--border-hairline);
   box-shadow: var(--card-shadow);
 }
+/* Dark mode clean flat #121010 (remove duplicate colored corner wash) */
 .hero-canvas-spotlight {
+  display: none;
+  background: none;
+}
+[data-theme="light"] .hero-canvas-spotlight {
+  display: block;
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 480px;
-  background: none;
+  background: radial-gradient(ellipse 65% 50% at 50% -10%, var(--accent-tint), transparent 70%);
   pointer-events: none;
   z-index: 0;
-}
-[data-theme="light"] .hero-canvas-spotlight {
-  background: radial-gradient(ellipse 65% 50% at 50% -10%, var(--accent-tint), transparent 70%);
 }
 [data-theme="dark"] .hero-canvas-spotlight {
   display: none !important;
   background: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-canvas-spotlight {
+    display: none !important;
+    background: none !important;
+  }
 }
 .hero-engineering-grid {
   position: absolute;
@@ -10192,6 +10207,7 @@ strong, b { font-weight: 700 !important; }
 .filter-pill-btn.active,
 .sql-preset-btn.active,
 .hub-slicer-pill.active,
+.pbi-slicer-btn.active,
 .dossier-jump-pill.active,
 .dock-pill-item.active,
 [data-theme="dark"] .dock-pill-item.active {
@@ -10263,27 +10279,23 @@ html.ql-lock, body.ql-lock { overflow: hidden !important; }
 }
 .ql-track { width: 168px; height: 2px; border-radius: 9999px; background: var(--border, #EAE4DC); overflow: hidden; }
 .ql-bar { display: block; width: 100%; height: 100%; background: var(--primary, #6B1829); transform: scaleX(0); transform-origin: left; }
-html.is-repeat .ql-overlay { display: grid; will-change: opacity, backdrop-filter; animation: ql-bg 1.3s ease forwards; }
-html.is-repeat .ql-logo { will-change: transform, opacity; animation: ql-logo 1.3s ease forwards; }
-html.is-repeat .ql-glow { will-change: transform, opacity; animation: ql-glow 1.3s ease-in-out forwards; }
-html.is-repeat .ql-bar { will-change: transform; animation: ql-bar 0.7s ease-in-out 0.25s forwards; }
+html.is-repeat .ql-overlay { display: grid; will-change: opacity, backdrop-filter; animation: ql-bg 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+html.is-repeat .ql-logo { will-change: transform, opacity; animation: ql-logo 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+html.is-repeat .ql-glow { display: none; }
+html.is-repeat .ql-bar { will-change: transform; animation: ql-bar 320ms cubic-bezier(0.22, 1, 0.36, 1) 40ms forwards; }
 @keyframes ql-bg {
-  0% { opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); }
-  19.2%, 73.1% { opacity: 1; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  0% { opacity: 1; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  52% { opacity: 1; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
   100% { opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); }
 }
 @keyframes ql-logo {
-  0% { opacity: 0; transform: scale(0.92); }
-  19.2%, 73.1% { opacity: 1; transform: scale(1) translateY(0); }
-  100% { opacity: 0; transform: translateY(-8px); }
-}
-@keyframes ql-glow {
-  0%, 19.2%, 73.1%, 100% { opacity: 0; transform: scale(0.9); }
-  46% { opacity: 1; transform: scale(1.1); }
+  0% { opacity: 1; transform: scale(1) translateY(0); }
+  55% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: translateY(-6px); }
 }
 @keyframes ql-bar { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) {
-  html.is-repeat .ql-overlay { animation: ql-fade 0.3s ease forwards; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html.is-repeat .ql-overlay { animation: ql-fade 250ms ease forwards; backdrop-filter: none; -webkit-backdrop-filter: none; }
   html.is-repeat .ql-logo { animation: none; opacity: 1; transform: none; }
   html.is-repeat .ql-glow { display: none; }
   html.is-repeat .ql-bar { animation: none; transform: scaleX(1); }

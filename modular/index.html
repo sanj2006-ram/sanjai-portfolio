@@ -109,101 +109,60 @@
     })();
   </script>
 
-  <!-- One-Time Splash Gate Pre-Hydration (Runs Before First Paint · Zero Flash) -->
+  <!-- Unified Dual-Mode Loader Gate Pre-Hydration (1.4s First-Session Intro · 450ms Frosted Reveal on Refresh · ?loader=1) -->
   <script>
     (function () {
-      var SPLASH_KEY = 'sa_splash_v1';
-      var SPLASH_TTL_DAYS = 7;
-      var SPLASH_TTL_MS = SPLASH_TTL_DAYS * 86400000;
-      var COOKIE_STR = 'sa_splash=1; Max-Age=604800; SameSite=Lax;' + (location.protocol === 'https:' ? ' Secure;' : '') + ' Path=/';
-
+      var INTRO_KEY = 'sa_intro_seen';
+      var html = document.documentElement;
       var search = '';
       try { search = window.location.search || ''; } catch (e) {}
-      var forceShow = /[?&]splash=1(?:&|$)/.test(search);
-      var forceSkip = /[?&]splash=0(?:&|$)/.test(search);
-
-      var isBackForward = false;
-      try {
-        var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
-        if (navEntries && navEntries.length && navEntries[0].type === 'back_forward') {
-          isBackForward = true;
-        } else if (performance.navigation && performance.navigation.type === 2) {
-          isBackForward = true;
-        }
-      } catch (e) {}
-
-      var fresh = false;
-      if (!forceShow && !forceSkip && !isBackForward) {
-        try {
-          var raw = localStorage.getItem(SPLASH_KEY);
-          if (raw) {
-            var ts = parseInt(raw, 10);
-            if (!isNaN(ts) && (Date.now() - ts) < SPLASH_TTL_MS) {
-              fresh = true;
-            }
-          }
-        } catch (e) {}
-        if (!fresh) {
-          try {
-            if ((document.cookie || '').indexOf('sa_splash=1') !== -1) {
-              fresh = true;
-            }
-          } catch (e) {}
-        }
-      }
-
-      var show = !forceSkip && !isBackForward && (forceShow || !fresh);
-      if (show) {
-        try { localStorage.setItem(SPLASH_KEY, String(Date.now())); } catch (e) {}
-        try { document.cookie = COOKIE_STR; } catch (e) {}
-        window.__SA_SPLASH_START = (window.performance && performance.now) ? performance.now() : Date.now();
-        document.documentElement.classList.add('splash-on');
-      }
-    })();
-  </script>
-  <style id="splash-critical-css">
-    #splash { display: none; }
-    html.is-repeat #splash { display: none !important; }
-    html.is-first #quick-loader { display: none !important; }
-    html.splash-on { overflow: hidden !important; }
-    html.splash-on #splash { display: flex; position: fixed; inset: 0; z-index: 99999; background: #FAF8F5; }
-    html[data-theme="dark"].splash-on #splash { background: #121010; }
-  </style>
-  <script>
-    (function () {
-      var html = document.documentElement;
-      try {
-        var t = localStorage.getItem('sa_theme') || localStorage.getItem('sr_portfolio_theme');
-        if (!t) {
-          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-        }
-        html.setAttribute('data-theme', t);
-      } catch (e) {}
+      var forceIntro = /[?&](?:loader|splash)=1(?:&|$)/.test(search);
+      var forceQuick = /[?&]loader=quick(?:&|$)/.test(search);
+      var forceSkip = /[?&](?:loader|splash)=0(?:&|$)/.test(search);
 
       var navType = '';
       try {
-        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation');
-        navType = (nav && nav[0] && nav[0].type) || '';
+        var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+        navType = (navEntries && navEntries[0] && navEntries[0].type) || '';
         if (!navType && performance.navigation) {
           if (performance.navigation.type === 1) navType = 'reload';
           else if (performance.navigation.type === 2) navType = 'back_forward';
         }
       } catch (e) {}
 
-      var isRepeat = navType === 'reload' || navType === 'back_forward';
-      if (!isRepeat) {
-        try { isRepeat = sessionStorage.getItem('sa_loaded') === '1'; }
-        catch (e) { isRepeat = true; }
+      var introSeen = false;
+      try { introSeen = sessionStorage.getItem(INTRO_KEY) === '1'; } catch (e) { introSeen = false; }
+
+      var isRepeat = !forceIntro && (forceQuick || navType === 'reload' || navType === 'back_forward' || introSeen);
+
+      if (forceSkip) {
+        html.classList.add('is-skip');
+        return;
       }
 
-      html.classList.add(isRepeat ? 'is-repeat' : 'is-first');
       if (isRepeat) {
-        html.classList.remove('splash-on');
-        html.classList.add('ql-lock');
+        html.classList.remove('splash-on', 'is-first');
+        html.classList.add('is-repeat', 'ql-lock');
+      } else {
+        html.classList.remove('is-repeat', 'ql-lock');
+        html.classList.add('is-first', 'splash-on');
+        window.__SA_SPLASH_START = (window.performance && performance.now) ? performance.now() : Date.now();
       }
     })();
   </script>
-  <noscript><style>#splash{display:none!important;}html,body{overflow:auto!important;}</style></noscript>
+  <style id="splash-critical-css">
+    #splash { display: none; }
+    #quick-loader { display: none; }
+    html.is-repeat #splash,
+    html.is-skip #splash { display: none !important; }
+    html.is-first #quick-loader,
+    html.is-skip #quick-loader { display: none !important; }
+    html.splash-on { overflow: hidden !important; }
+    html.splash-on #splash { display: flex; position: fixed; inset: 0; z-index: 99999; background: #FAF8F5; }
+    html[data-theme="dark"].splash-on #splash { background: #121010; }
+    html.is-repeat #quick-loader { display: grid; position: fixed; inset: 0; z-index: 100000; }
+  </style>
+  <noscript><style>#splash,#quick-loader{display:none!important;}html,body{overflow:auto!important;}</style></noscript>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="deck-body">

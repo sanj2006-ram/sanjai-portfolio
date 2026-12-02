@@ -538,11 +538,11 @@
   };
 
   /* --------------------------------------------------------------------------
-     5. ONE-TIME BRANDED INTRO SPLASH CONTROLLER (1800ms · Maroon Palette)
+     5. DUAL-MODE INTRO SPLASH CONTROLLER (1400ms First Visit · ?loader=1)
      -------------------------------------------------------------------------- */
-  var SPLASH_MS = 1800;
-  var SPLASH_EXIT_MS = 300;
-  var SPLASH_MAX_MS = 3000;
+  var SPLASH_MS = 1400;
+  var SPLASH_EXIT_MS = 250;
+  var SPLASH_MAX_MS = 2600;
   var splashControllerStarted = false;
 
   function initLoadingExperience() {
@@ -596,7 +596,7 @@
         if (splashEl && splashEl.parentNode) {
           splashEl.parentNode.removeChild(splashEl);
         }
-        try { sessionStorage.setItem('sa_loaded', '1'); } catch (e) {}
+        try { sessionStorage.setItem('sa_intro_seen', '1'); } catch (e) {}
       } finally {
         releaseScrollLock();
         revealPage();
@@ -699,8 +699,8 @@
       });
     }
 
-    var minExitAt = SPLASH_MS - SPLASH_EXIT_MS; // 1500ms -> removed at 1800ms
-    var maxExitAt = SPLASH_MAX_MS - SPLASH_EXIT_MS; // 2700ms -> removed at 3000ms cap
+    var minExitAt = SPLASH_MS - SPLASH_EXIT_MS; // 1150ms -> removed at 1400ms
+    var maxExitAt = SPLASH_MAX_MS - SPLASH_EXIT_MS; // 2350ms -> removed at 2600ms cap
 
     function easeInOutCubic(t) {
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -711,10 +711,10 @@
       var now = (window.performance && performance.now) ? performance.now() : Date.now();
       var elapsed = Math.max(0, now - startTime);
 
-      // 0.20s to 1.50s: thin progress bar fills 0 -> 100% with ease-in-out curve
+      // 0.15s to 1.15s: thin progress bar fills 0 -> 100% with ease-in-out curve
       var progress = 0;
-      if (elapsed > 200) {
-        var raw = Math.min(1, (elapsed - 200) / 1300);
+      if (elapsed > 150) {
+        var raw = Math.min(1, (elapsed - 150) / 1000);
         progress = easeInOutCubic(raw);
       }
       if (fillEl) fillEl.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
@@ -1925,7 +1925,7 @@
     }
     function onEnd(e) { if (e.target === el) cleanup(); }
     el.addEventListener('animationend', onEnd);
-    activeTimer = setTimeout(cleanup, (reduced ? 300 : 1300) + 120);
+    activeTimer = setTimeout(cleanup, (reduced ? 250 : 450) + 80);
   }
 
   if (html.classList.contains('is-repeat')) {
