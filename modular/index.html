@@ -24,13 +24,13 @@
   <meta name="twitter:image" content="https://sanjai-analytics.vercel.app/assets/og-preview.png">
 
   <!-- Favicon & Brand Icons -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2" />
   <link rel="shortcut icon" href="/favicon.ico?v=2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
   <link rel="manifest" href="/site.webmanifest?v=2" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF7F4">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8F5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161212">
   <!-- Preload Critical Above-The-Fold Variable Fonts -->
   <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -163,31 +163,43 @@
   </script>
   <style id="splash-critical-css">
     #splash { display: none; }
+    html.is-repeat #splash { display: none !important; }
+    html.is-first #quick-loader { display: none !important; }
     html.splash-on { overflow: hidden !important; }
-    html.splash-on #splash { display: flex; position: fixed; inset: 0; z-index: 99999; background: #FBF7F4; }
+    html.splash-on #splash { display: flex; position: fixed; inset: 0; z-index: 99999; background: #FAF8F5; }
     html[data-theme="dark"].splash-on #splash { background: #161212; }
   </style>
   <script>
     (function () {
       var html = document.documentElement;
+      try {
+        var t = localStorage.getItem('sa_theme') || localStorage.getItem('sr_portfolio_theme');
+        if (!t) {
+          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        html.setAttribute('data-theme', t);
+      } catch (e) {}
+
       var navType = '';
       try {
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation');
         navType = (nav && nav[0] && nav[0].type) || '';
+        if (!navType && performance.navigation) {
+          if (performance.navigation.type === 1) navType = 'reload';
+          else if (performance.navigation.type === 2) navType = 'back_forward';
+        }
       } catch (e) {}
+
       var isRepeat = navType === 'reload' || navType === 'back_forward';
       if (!isRepeat) {
         try { isRepeat = sessionStorage.getItem('sa_loaded') === '1'; }
         catch (e) { isRepeat = true; }
       }
+
       html.classList.add(isRepeat ? 'is-repeat' : 'is-first');
       if (isRepeat) {
         html.classList.remove('splash-on');
         html.classList.add('ql-lock');
-      } else {
-        window.addEventListener('splash:done', function () {
-          try { sessionStorage.setItem('sa_loaded', '1'); } catch (e) {}
-        }, { once: true });
       }
     })();
   </script>
@@ -311,29 +323,19 @@
   <header class="deck-header" role="banner">
     <div class="header-inner">
       
-      <!-- Brand Logo: Concept 1 Monogram + Wordmark -->
-      <a href="#overview" class="brand-group" aria-label="Sanjai Analytics" onclick="event.preventDefault(); window.goToScreen(0);">
+      <!-- Brand Logo: Geometric SA Monogram (32x32 Deep Burgundy Rounded Square) + Wordmark -->
+      <a href="#overview" class="brand-group" aria-label="Sanjai Analytics Home" onclick="event.preventDefault(); window.goToScreen(0); var ov = document.getElementById('overview'); if (ov) { ov.scrollTo({ top: 0, behavior: 'smooth' }); }">
         <div class="brand-symbol" aria-hidden="true">
-            <svg viewBox="0 0 178 126" width="38" height="27" fill="none" class="brand-svg-mark" aria-hidden="true">
-              <!-- Orange A: Apex & Right Leg -->
-              <path class="brand-orange-shape" d="M 115 10.5 L 176 122.5 L 154.5 122.5 L 115 50.5 L 94 45 Z" fill="var(--brand-orange, var(--accent))" />
-              <!-- Orange A: Lower Left Leg -->
-              <path class="brand-orange-shape" d="M 78.5 73.5 L 98 73.5 L 71 122.5 L 50 122.5 Z" fill="var(--brand-orange, var(--accent))" />
-
-              <!-- Navy S: Main Spine & Right Loop -->
-              <path class="brand-navy-shape" d="M 107.5 1.5 L 35 1.5 C 15 1.5, 1.5 15, 1.5 34.5 C 1.5 54, 15 72.5, 35 72.5 L 92 72.5 C 101 72.5, 106.5 77.5, 106.5 85 C 106.5 92.5, 101.5 98, 89.5 103 L 78 122.5 L 98 122.5 C 114 122.5, 127 107.5, 127 86 C 127 66.5, 117.5 51.5, 103 51.5 L 35 51.5 C 26 51.5, 21.5 44, 21.5 34.5 C 21.5 25, 26 22.5, 35 22.5 L 97.5 22.5 Z" fill="var(--brand-navy, var(--text-primary))" />
-              <!-- Navy S: Bottom-Left Foot -->
-              <path class="brand-navy-shape" d="M 17 102.5 L 54.5 102.5 L 43.5 122.5 L 3.5 122.5 Z" fill="var(--brand-navy, var(--text-primary))" />
-            </svg>
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none" class="brand-svg-mark" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#6B1829"/>
+            <path d="M13.5 9.5H8.75C7.23 9.5 6 10.73 6 12.25C6 13.77 7.23 15 8.75 15H11.5C13.02 15 14.25 16.23 14.25 17.75C14.25 19.27 13.02 20.5 11.5 20.5H6.25" stroke="#FAF8F5" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.75 20.5L20 9.5L24.25 20.5M17.15 17.25H22.85" stroke="#FAF8F5" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="7" y="23.5" width="4" height="2.2" rx="1.1" fill="#FAF8F5" fill-opacity="0.65"/>
+            <rect x="13.5" y="23.5" width="5" height="2.2" rx="1.1" fill="#FAF8F5" fill-opacity="0.82"/>
+            <rect x="21" y="23.5" width="4" height="2.2" rx="1.1" fill="#FAF8F5"/>
+          </svg>
         </div>
-        <div class="brand-title-wrap">
-          <span class="brand-title-name">SANJAI</span>
-          <div class="brand-title-sub">
-            <span class="brand-title-rule" aria-hidden="true"></span>
-            <span class="brand-title-role">ANALYTICS</span>
-            <span class="brand-title-rule" aria-hidden="true"></span>
-          </div>
-        </div>
+        <span class="brand-wordmark">Sanjai Analytics</span>
       </a>
 
       <!-- Center Desktop Nav Links (6 screens) -->
@@ -1502,7 +1504,7 @@
                   <div class="category-breakdown-block" id="cat-block-commercial">
                     <div class="cat-block-header">
                       <div class="cat-identity">
-                        <span class="cat-bullet" style="background:#F59E0B;"></span>
+                        <span class="cat-bullet" style="background:var(--warning);"></span>
                         <strong class="cat-name">Commercial Supplies</strong>
                       </div>
                       <div class="cat-margin-badge text-amber">
@@ -1512,7 +1514,7 @@
                     </div>
                     <!-- Horizontal Progress Bar -->
                     <div class="cat-progress-track">
-                      <div class="cat-progress-fill" id="cat-bar-commercial" style="width: 56.2%; background:#F59E0B;"></div>
+                      <div class="cat-progress-fill" id="cat-bar-commercial" style="width: 56.2%; background:var(--warning);"></div>
                       <div class="cat-target-marker" style="left: 60%;" title="30.0% Standard Target"></div>
                     </div>
                     <!-- Detailed Analytical Metrics Row -->
@@ -1540,7 +1542,7 @@
                   <div class="category-breakdown-block" id="cat-block-hardware">
                     <div class="cat-block-header">
                       <div class="cat-identity">
-                        <span class="cat-bullet" style="background:#10B981;"></span>
+                        <span class="cat-bullet" style="background:var(--positive);"></span>
                         <strong class="cat-name">Hardware &amp; IT</strong>
                       </div>
                       <div class="cat-margin-badge text-green">
@@ -1550,7 +1552,7 @@
                     </div>
                     <!-- Horizontal Progress Bar -->
                     <div class="cat-progress-track">
-                      <div class="cat-progress-fill" id="cat-bar-hardware" style="width: 71.2%; background:#10B981;"></div>
+                      <div class="cat-progress-fill" id="cat-bar-hardware" style="width: 71.2%; background:var(--positive);"></div>
                       <div class="cat-target-marker" style="left: 70%;" title="35.0% Hardware Target"></div>
                     </div>
                     <!-- Detailed Analytical Metrics Row -->
@@ -1633,7 +1635,7 @@
                     <tr class="regional-row" id="row-chennai" data-region="Chennai" onclick="selectRegion('Chennai')">
                       <td>
                         <div class="region-cell-name">
-                          <span class="region-flag-dot" style="background:#10B981;"></span>
+                          <span class="region-flag-dot" style="background:var(--positive);"></span>
                           <strong>Chennai</strong>
                           <span class="region-badge-pill">HQ Base</span>
                         </div>
@@ -1648,7 +1650,7 @@
                     <tr class="regional-row" id="row-coimbatore" data-region="Coimbatore" onclick="selectRegion('Coimbatore')">
                       <td>
                         <div class="region-cell-name">
-                          <span class="region-flag-dot" style="background:#F59E0B;"></span>
+                          <span class="region-flag-dot" style="background:var(--warning);"></span>
                           <strong>Coimbatore</strong>
                           <span class="region-badge-pill">Tier-2</span>
                         </div>
@@ -1663,7 +1665,7 @@
                     <tr class="regional-row" id="row-hyderabad" data-region="Hyderabad" onclick="selectRegion('Hyderabad')">
                       <td>
                         <div class="region-cell-name">
-                          <span class="region-flag-dot" style="background:#8B5CF6;"></span>
+                          <span class="region-flag-dot" style="background:var(--primary-text);"></span>
                           <strong>Hyderabad</strong>
                           <span class="region-badge-pill">Growth</span>
                         </div>
@@ -2654,25 +2656,18 @@ GROUP BY p.category_name;
 
           <!-- Bottom Screen Colophon & Sarvesh Works Attribution Fail-Safe -->
           <footer class="deck-screen-footer" role="contentinfo">
-            <div class="footer-brand-lockup" style="display:flex; flex-direction:column; align-items:center; text-align:center;">
-              
-            <svg viewBox="0 0 178 126" width="38" height="27" fill="none" class="brand-svg-mark" aria-hidden="true">
-              <!-- Orange A: Apex & Right Leg -->
-              <path class="brand-orange-shape" d="M 115 10.5 L 176 122.5 L 154.5 122.5 L 115 50.5 L 94 45 Z" fill="var(--brand-orange, var(--accent))" />
-              <!-- Orange A: Lower Left Leg -->
-              <path class="brand-orange-shape" d="M 78.5 73.5 L 98 73.5 L 71 122.5 L 50 122.5 Z" fill="var(--brand-orange, var(--accent))" />
-
-              <!-- Navy S: Main Spine & Right Loop -->
-              <path class="brand-navy-shape" d="M 107.5 1.5 L 35 1.5 C 15 1.5, 1.5 15, 1.5 34.5 C 1.5 54, 15 72.5, 35 72.5 L 92 72.5 C 101 72.5, 106.5 77.5, 106.5 85 C 106.5 92.5, 101.5 98, 89.5 103 L 78 122.5 L 98 122.5 C 114 122.5, 127 107.5, 127 86 C 127 66.5, 117.5 51.5, 103 51.5 L 35 51.5 C 26 51.5, 21.5 44, 21.5 34.5 C 21.5 25, 26 22.5, 35 22.5 L 97.5 22.5 Z" fill="var(--brand-navy, var(--text-primary))" />
-              <!-- Navy S: Bottom-Left Foot -->
-              <path class="brand-navy-shape" d="M 17 102.5 L 54.5 102.5 L 43.5 122.5 L 3.5 122.5 Z" fill="var(--brand-navy, var(--text-primary))" />
-            </svg>
-              <span class="footer-brand-name" style="font-size:18px; font-weight:700; color:var(--brand-navy, var(--text-primary)); letter-spacing:0.12em; margin-top:6px;">SANJAI</span>
-              <div class="footer-brand-sub" style="display:flex; align-items:center; gap:5px; width:130px; margin-top:2px;">
-                <div class="footer-brand-rule" style="flex:1; height:1.5px; background:var(--brand-navy, var(--text-primary));"></div>
-                <span class="footer-brand-role" style="font-size:12px; font-weight:700; color:var(--brand-orange, var(--accent)); letter-spacing:0.22em; text-transform:uppercase;">ANALYTICS</span>
-                <div class="footer-brand-rule" style="flex:1; height:1.5px; background:var(--brand-navy, var(--text-primary));"></div>
+            <div class="footer-brand-lockup" style="display:flex; align-items:center; justify-content:center; gap:10px; text-align:left;">
+              <div class="brand-symbol" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="32" height="32" fill="none" class="brand-svg-mark" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#6B1829"/>
+                  <path d="M13.5 9.5H8.75C7.23 9.5 6 10.73 6 12.25C6 13.77 7.23 15 8.75 15H11.5C13.02 15 14.25 16.23 14.25 17.75C14.25 19.27 13.02 20.5 11.5 20.5H6.25" stroke="#FAF8F5" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M15.75 20.5L20 9.5L24.25 20.5M17.15 17.25H22.85" stroke="#FAF8F5" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="7" y="23.5" width="4" height="2.2" rx="1.1" fill="#FAF8F5" fill-opacity="0.65"/>
+                  <rect x="13.5" y="23.5" width="5" height="2.2" rx="1.1" fill="#FAF8F5" fill-opacity="0.82"/>
+                  <rect x="21" y="23.5" width="4" height="2.2" rx="1.1" fill="#FAF8F5"/>
+                </svg>
               </div>
+              <span class="brand-wordmark">Sanjai Analytics</span>
             </div>
             <p class="footer-colophon-sub">B.Com (Computer Applications) &middot; Data Analyst &amp; BI Specialist &middot; Chennai, India</p>
 
