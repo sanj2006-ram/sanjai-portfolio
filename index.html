@@ -31,7 +31,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
   <link rel="manifest" href="/site.webmanifest?v=2" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8F5">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161212">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121010">
   <!-- Preload Critical Above-The-Fold Variable Fonts -->
   <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -167,7 +167,7 @@
     html.is-first #quick-loader { display: none !important; }
     html.splash-on { overflow: hidden !important; }
     html.splash-on #splash { display: flex; position: fixed; inset: 0; z-index: 99999; background: #FAF8F5; }
-    html[data-theme="dark"].splash-on #splash { background: #161212; }
+    html[data-theme="dark"].splash-on #splash { background: #121010; }
   </style>
   <script>
     (function () {
@@ -337,15 +337,15 @@ body[data-theme="light"],
   --shadow-elevated: 0 10px 28px rgba(82, 18, 31, 0.08), 0 4px 10px rgba(82, 18, 31, 0.04);
 }
 
-/* Dark Theme (Deep Warm Espresso-Charcoal & Burgundy Rose) */
+/* Dark Theme (Clean, Flat, Uniform Charcoal #121010 & Burgundy) */
 :root[data-theme="dark"],
 html[data-theme="dark"],
 body[data-theme="dark"],
 [data-theme="dark"] {
-  --bg: #161212;
-  --surface: #1E1818;
-  --surface-2: #281F1F;
-  --border: #362A2A;
+  --bg: #121010;
+  --surface: #1A1616;
+  --surface-2: #231D1D;
+  --border: #302828;
   --border-burgundy-tint: #6B3440;
   --border-strong: var(--border-burgundy-tint);
   --text: #F5EFEF;
@@ -369,7 +369,7 @@ body[data-theme="dark"],
   --bg-canvas: var(--bg);
   --bg-surface: var(--surface);
   --bg-subtle: var(--surface-2);
-  --bg-nav: rgba(22, 18, 18, 0.94);
+  --bg-nav: rgba(18, 16, 16, 0.94);
   --border-hairline: var(--border);
   --border-strong: var(--border-burgundy-tint);
   --border-subtle: var(--border);
@@ -408,10 +408,10 @@ body[data-theme="dark"],
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #161212;
-    --surface: #1E1818;
-    --surface-2: #281F1F;
-    --border: #362A2A;
+    --bg: #121010;
+    --surface: #1A1616;
+    --surface-2: #231D1D;
+    --border: #302828;
     --border-burgundy-tint: #6B3440;
     --text: #F5EFEF;
     --text-muted: #A69696;
@@ -432,7 +432,7 @@ body[data-theme="dark"],
     --bg-canvas: var(--bg);
     --bg-surface: var(--surface);
     --bg-subtle: var(--surface-2);
-    --bg-nav: rgba(22, 18, 18, 0.94);
+    --bg-nav: rgba(18, 16, 16, 0.94);
     --border-hairline: var(--border);
     --border-strong: var(--border-burgundy-tint);
     --border-subtle: var(--border);
@@ -4105,7 +4105,7 @@ html, body.deck-body {
 }
 .deck-nav-link.active {
   background: var(--bg-surface);
-  color: var(--accent-primary);
+  color: var(--primary-text);
   font-weight: 600 !important;
   box-shadow: 0 1px 3px rgba(0,0,0,0.08);
 }
@@ -4870,7 +4870,7 @@ html.splash-on #splash.splash-out .splash-inner {
 }
 
 html[data-theme="dark"] .splash-glow {
-  background: radial-gradient(circle, rgba(194, 69, 96, 0.06) 0%, transparent 70%);
+  display: none;
 }
 
 .splash-svg {
@@ -5064,7 +5064,7 @@ html[data-theme="dark"] .splash-glow {
    PRINCIPAL DESIGN SYSTEM UPGRADES (LINEAR / STRIPE / VERCEL HIGH-CRAFT)
    ========================================================================== */
 
-/* Atmospheric Radial Spotlight & Engineering Grid */
+/* Atmospheric Radial Spotlight (Light Only) & Uniform Subtle Engineering Dot Grid */
 .hero-canvas-spotlight {
   position: absolute;
   top: 0;
@@ -5072,18 +5072,16 @@ html[data-theme="dark"] .splash-glow {
   transform: translateX(-50%);
   width: 1000px;
   height: 480px;
-  background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(56, 189, 248, 0.14), transparent 70%);
+  background: none;
   pointer-events: none;
   z-index: 0;
 }
 .hero-engineering-grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, black 40%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, black 40%, transparent 80%);
-  opacity: 0.5;
+  opacity: 0.45;
   pointer-events: none;
   z-index: 0;
 }
@@ -5093,6 +5091,11 @@ html[data-theme="dark"] .splash-glow {
 [data-theme="light"] .hero-engineering-grid {
   background-image: radial-gradient(rgba(107, 24, 41, 0.05) 1px, transparent 1px);
   opacity: 0.7;
+}
+[data-theme="dark"] .hero-canvas-spotlight,
+html[data-theme="dark"] .hero-canvas-spotlight {
+  display: none !important;
+  background: none !important;
 }
 
 /* 60px Sticky Header */
@@ -5781,18 +5784,29 @@ html[data-theme="dark"] .splash-glow {
   left: 0;
   right: 0;
   height: 480px;
-  background: radial-gradient(ellipse 65% 50% at 50% -10%, var(--accent-tint), transparent 70%);
+  background: none;
   pointer-events: none;
   z-index: 0;
+}
+[data-theme="light"] .hero-canvas-spotlight {
+  background: radial-gradient(ellipse 65% 50% at 50% -10%, var(--accent-tint), transparent 70%);
+}
+[data-theme="dark"] .hero-canvas-spotlight {
+  display: none !important;
+  background: none !important;
 }
 .hero-engineering-grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(var(--border-hairline) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 28px 28px;
-  opacity: 0.5;
+  opacity: 0.45;
   pointer-events: none;
   z-index: 0;
+}
+[data-theme="light"] .hero-engineering-grid {
+  background-image: radial-gradient(rgba(107, 24, 41, 0.06) 1px, transparent 1px);
+  opacity: 0.6;
 }
 
 
@@ -6323,7 +6337,7 @@ a.btn.dossier-btn-email {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--accent-primary);
+  color: var(--primary-text);
   margin-bottom: 16px;
 }
 
@@ -6359,7 +6373,7 @@ a.btn.dossier-btn-email {
 }
 
 .overview-hero-subline .accent-highlight {
-  color: var(--accent-primary) !important;
+  color: var(--primary-text) !important;
   font-weight: 600 !important;
 }
 
@@ -10361,7 +10375,7 @@ strong, b { font-weight: 700 !important; }
 .dossier-jump-pill,
 .exec-action-btn,
 .bento-summary-card {
-  transition-property: transform, opacity !important;
+  transition-property: transform, opacity, box-shadow, filter !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -10375,6 +10389,59 @@ strong, b { font-weight: 700 !important; }
   }
 }
 
+/* Reusable Burgundy Gradient & Micro-Dot Textured Primary Surface */
+.btn-burgundy-textured,
+.btn-primary,
+.btn-nav-summary,
+.header-resume-pill,
+.view-tab-btn.active,
+.model-pill-btn.active,
+.filter-pill-btn.active,
+.sql-preset-btn.active,
+.hub-slicer-pill.active,
+.dossier-jump-pill.active,
+.dock-pill-item.active,
+[data-theme="dark"] .dock-pill-item.active {
+  background-color: #5E1423 !important;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(135deg, #7A1D30 0%, #4C0F1C 100%) !important;
+  background-size: 12px 12px, 100% 100% !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 4px 14px rgba(76, 15, 28, 0.28) !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease !important;
+}
+
+.btn-burgundy-textured:hover,
+.btn-primary:hover,
+.btn-nav-summary:hover,
+.header-resume-pill:hover,
+.view-tab-btn.active:hover,
+.model-pill-btn.active:hover,
+.filter-pill-btn.active:hover,
+.sql-preset-btn.active:hover,
+.hub-slicer-pill.active:hover,
+.dossier-jump-pill.active:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.08);
+  color: #FFFFFF !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 18px rgba(76, 15, 28, 0.38) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-burgundy-textured:hover,
+  .btn-primary:hover,
+  .btn-nav-summary:hover,
+  .header-resume-pill:hover {
+    transform: none;
+  }
+}
+
 /* Quick Repeat-Load Overlay (1.3s · Starts immediately from html.is-repeat) */
 html.is-repeat #splash { display: none !important; }
 html.is-first #quick-loader { display: none !important; }
@@ -10384,10 +10451,10 @@ html.ql-lock, body.ql-lock { overflow: hidden !important; }
   place-items: center; pointer-events: all; opacity: 0;
   background: rgba(250, 248, 245, 0.78);
 }
-[data-theme="dark"] .ql-overlay { background: rgba(22, 18, 18, 0.78); }
+[data-theme="dark"] .ql-overlay { background: rgba(18, 16, 16, 0.84); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .ql-overlay { background: rgba(250, 248, 245, 0.96); }
-  [data-theme="dark"] .ql-overlay { background: rgba(22, 18, 18, 0.96); }
+  [data-theme="dark"] .ql-overlay { background: rgba(18, 16, 16, 0.96); }
 }
 .ql-center { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .ql-logo {
@@ -10399,7 +10466,7 @@ html.ql-lock, body.ql-lock { overflow: hidden !important; }
   background: radial-gradient(circle, rgba(107, 24, 41, 0.24) 0%, transparent 70%); opacity: 0;
 }
 [data-theme="dark"] .ql-glow {
-  background: radial-gradient(circle, rgba(229, 122, 137, 0.24) 0%, transparent 70%);
+  display: none;
 }
 .ql-track { width: 168px; height: 2px; border-radius: 9999px; background: var(--border, #EAE4DC); overflow: hidden; }
 .ql-bar { display: block; width: 100%; height: 100%; background: var(--primary, #6B1829); transform: scaleX(0); transform-origin: left; }
@@ -10589,7 +10656,7 @@ html.is-repeat .ql-bar { will-change: transform; animation: ql-bar 0.7s ease-in-
         </button>
 
         <!-- Desktop Action Buttons: ⚡ 15s Summary + Download Resume -->
-        <button type="button" class="btn btn-sm btn-nav-summary desktop-only" onclick="window.openRecruiterSummaryModal()">
+        <button type="button" class="btn btn-sm btn-nav-summary btn-burgundy-textured desktop-only" onclick="window.openRecruiterSummaryModal()">
           <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-summary"></use></svg>
           <span>Quick summary</span>
         </button>
@@ -10599,7 +10666,7 @@ html.is-repeat .ql-bar { will-change: transform; animation: ql-bar 0.7s ease-in-
         </button>
 
         <!-- Mobile Right: Compact Resume Pill (<= 768px only) -->
-        <button type="button" class="header-resume-pill mobile-only" onclick="window.goToScreen(5)" aria-label="Go to Resume">
+        <button type="button" class="header-resume-pill btn-burgundy-textured mobile-only" onclick="window.goToScreen(5)" aria-label="Go to Resume">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           <span>Resume</span>
         </button>
@@ -10664,7 +10731,7 @@ html.is-repeat .ql-bar { will-change: transform; animation: ql-bar 0.7s ease-in-
         <button type="button" class="btn btn-outline" onclick="window.openRecruiterSummaryModal(); window.closeMobileMenu();" style="flex:1; justify-content:center; height:44px;">
           <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-summary"></use></svg><span>Quick summary</span>
         </button>
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-primary" onclick="window.closeMobileMenu()" style="flex:1; justify-content:center; height:44px;">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-burgundy-textured" onclick="window.closeMobileMenu()" style="flex:1; justify-content:center; height:44px;">
           <span>Email (Gmail)</span>
         </a>
             <div class="drawer-theme-box" style="margin-top: 12px;">
@@ -10715,7 +10782,7 @@ html.is-repeat .ql-bar { will-change: transform; animation: ql-bar 0.7s ease-in-
 
               <!-- Primary CTAs -->
               <div class="overview-hero-ctas">
-                <button type="button" class="btn btn-primary overview-cta-btn" onclick="window.goToScreen(1)">
+                <button type="button" class="btn btn-primary btn-burgundy-textured overview-cta-btn" onclick="window.goToScreen(1)">
                   <span>Try the dashboard</span>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
@@ -11097,7 +11164,7 @@ html.is-repeat .ql-bar { will-change: transform; animation: ql-bar 0.7s ease-in-
           </div>
 
           <div class="screen-next-bar">
-            <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(1)">
+            <button type="button" class="btn btn-primary btn-burgundy-textured screen-next-btn" onclick="window.goToScreen(1)">
               <span>Next: BI Cockpit</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
@@ -11966,7 +12033,7 @@ GROUP BY p.category_name;
         </div>
 
         <div class="screen-next-bar">
-          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(2)">
+          <button type="button" class="btn btn-primary btn-burgundy-textured screen-next-btn" onclick="window.goToScreen(2)">
             <span>Next: Projects</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
@@ -12149,7 +12216,7 @@ GROUP BY p.category_name;
         </div>
 
         <div class="screen-next-bar">
-          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(3)">
+          <button type="button" class="btn btn-primary btn-burgundy-textured screen-next-btn" onclick="window.goToScreen(3)">
             <span>Next: Skills</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
@@ -12389,7 +12456,7 @@ GROUP BY p.category_name;
           </div>
 
         <div class="screen-next-bar">
-          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(4)">
+          <button type="button" class="btn btn-primary btn-burgundy-textured screen-next-btn" onclick="window.goToScreen(4)">
             <span>Next: Experience</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
@@ -12540,7 +12607,7 @@ GROUP BY p.category_name;
         </div>
 
         <div class="screen-next-bar">
-          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(5)">
+          <button type="button" class="btn btn-primary btn-burgundy-textured screen-next-btn" onclick="window.goToScreen(5)">
             <span>Next: Resume</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
@@ -12578,7 +12645,7 @@ GROUP BY p.category_name;
           <!-- Top Sticky Action & Quick-Jump Bar (Directly Under Header While Scrolling) -->
           <div class="dossier-toolbar-wrap no-print" id="resume-sticky-toolbar">
             <div class="dossier-actions-row resume-actions">
-              <button type="button" class="btn btn-primary dossier-btn-print" onclick="window.printResume()" title="Download or Print PDF">
+              <button type="button" class="btn btn-primary btn-burgundy-textured dossier-btn-print" onclick="window.printResume()" title="Download or Print PDF">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Download PDF</span>
               </button>
@@ -12861,7 +12928,7 @@ GROUP BY p.category_name;
                 </div>
 
                 <div class="form-actions-row">
-                  <button type="submit" class="btn btn-primary" style="flex:1; justify-content:center;">
+                  <button type="submit" class="btn btn-primary btn-burgundy-textured" style="flex:1; justify-content:center;">
                     <span>Send Message</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                   </button>
@@ -12985,7 +13052,7 @@ GROUP BY p.category_name;
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-primary" onclick="window.closeModal('modal-recruiter-summary'); window.goToScreen(5);">
+        <button type="button" class="btn btn-primary btn-burgundy-textured" onclick="window.closeModal('modal-recruiter-summary'); window.goToScreen(5);">
           <span>View Full ATS Resume &rarr;</span>
         </button>
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
@@ -13220,7 +13287,7 @@ GROUP BY p.category_name;
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-primary" onclick="window.closeModal('modal-privacy-policy')">
+        <button type="button" class="btn btn-primary btn-burgundy-textured" onclick="window.closeModal('modal-privacy-policy')">
           <span>Understood &amp; Close</span>
         </button>
       </div>
@@ -13290,7 +13357,7 @@ GROUP BY p.category_name;
         <p class="legal-text">These Terms and Conditions shall be governed by and construed in accordance with the laws of <strong>India</strong>. Any dispute, claim, or controversy arising out of or relating to this Website shall be subject to the exclusive jurisdiction of the competent courts located in <strong>Chennai, Tamil Nadu, India</strong>.</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-primary" onclick="window.closeModal('modal-terms-conditions')">
+        <button type="button" class="btn btn-primary btn-burgundy-textured" onclick="window.closeModal('modal-terms-conditions')">
           <span>Accept &amp; Close</span>
         </button>
       </div>
@@ -13304,7 +13371,7 @@ GROUP BY p.category_name;
         Essential cookies for theme &amp; security.
       </p>
       <div class="cookie-consent-actions">
-        <button type="button" class="btn btn-primary cookie-btn-accept" onclick="window.acceptCookies('essential')">
+        <button type="button" class="btn btn-primary btn-burgundy-textured cookie-btn-accept" onclick="window.acceptCookies('essential')">
           <span>Accept</span>
         </button>
         <button type="button" class="btn btn-outline cookie-btn-dismiss" onclick="window.closeCookieBanner()">

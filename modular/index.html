@@ -31,7 +31,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
   <link rel="manifest" href="/site.webmanifest?v=2" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8F5">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161212">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121010">
   <!-- Preload Critical Above-The-Fold Variable Fonts -->
   <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -167,7 +167,7 @@
     html.is-first #quick-loader { display: none !important; }
     html.splash-on { overflow: hidden !important; }
     html.splash-on #splash { display: flex; position: fixed; inset: 0; z-index: 99999; background: #FAF8F5; }
-    html[data-theme="dark"].splash-on #splash { background: #161212; }
+    html[data-theme="dark"].splash-on #splash { background: #121010; }
   </style>
   <script>
     (function () {
@@ -363,7 +363,7 @@
         </button>
 
         <!-- Desktop Action Buttons: ⚡ 15s Summary + Download Resume -->
-        <button type="button" class="btn btn-sm btn-nav-summary desktop-only" onclick="window.openRecruiterSummaryModal()">
+        <button type="button" class="btn btn-sm btn-nav-summary btn-burgundy-textured desktop-only" onclick="window.openRecruiterSummaryModal()">
           <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-summary"></use></svg>
           <span>Quick summary</span>
         </button>
@@ -373,7 +373,7 @@
         </button>
 
         <!-- Mobile Right: Compact Resume Pill (<= 768px only) -->
-        <button type="button" class="header-resume-pill mobile-only" onclick="window.goToScreen(5)" aria-label="Go to Resume">
+        <button type="button" class="header-resume-pill btn-burgundy-textured mobile-only" onclick="window.goToScreen(5)" aria-label="Go to Resume">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           <span>Resume</span>
         </button>
@@ -438,7 +438,7 @@
         <button type="button" class="btn btn-outline" onclick="window.openRecruiterSummaryModal(); window.closeMobileMenu();" style="flex:1; justify-content:center; height:44px;">
           <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-summary"></use></svg><span>Quick summary</span>
         </button>
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-primary" onclick="window.closeMobileMenu()" style="flex:1; justify-content:center; height:44px;">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-burgundy-textured" onclick="window.closeMobileMenu()" style="flex:1; justify-content:center; height:44px;">
           <span>Email (Gmail)</span>
         </a>
             <div class="drawer-theme-box" style="margin-top: 12px;">
@@ -489,7 +489,7 @@
 
               <!-- Primary CTAs -->
               <div class="overview-hero-ctas">
-                <button type="button" class="btn btn-primary overview-cta-btn" onclick="window.goToScreen(1)">
+                <button type="button" class="btn btn-primary btn-burgundy-textured overview-cta-btn" onclick="window.goToScreen(1)">
                   <span>Try the dashboard</span>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
@@ -871,7 +871,7 @@
           </div>
 
           <div class="screen-next-bar">
-            <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(1)">
+            <button type="button" class="btn btn-primary btn-burgundy-textured screen-next-btn" onclick="window.goToScreen(1)">
               <span>Next: BI Cockpit</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
@@ -1740,7 +1740,7 @@ GROUP BY p.category_name;
         </div>
 
         <div class="screen-next-bar">
-          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(2)">
+          <button type="button" class="btn btn-primary btn-burgundy-textured screen-next-btn" onclick="window.goToScreen(2)">
             <span>Next: Projects</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
@@ -1923,7 +1923,7 @@ GROUP BY p.category_name;
         </div>
 
         <div class="screen-next-bar">
-          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(3)">
+          <button type="button" class="btn btn-primary btn-burgundy-textured screen-next-btn" onclick="window.goToScreen(3)">
             <span>Next: Skills</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
@@ -2163,7 +2163,7 @@ GROUP BY p.category_name;
           </div>
 
         <div class="screen-next-bar">
-          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(4)">
+          <button type="button" class="btn btn-primary btn-burgundy-textured screen-next-btn" onclick="window.goToScreen(4)">
             <span>Next: Experience</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
@@ -2314,7 +2314,7 @@ GROUP BY p.category_name;
         </div>
 
         <div class="screen-next-bar">
-          <button type="button" class="btn btn-primary screen-next-btn" onclick="window.goToScreen(5)">
+          <button type="button" class="btn btn-primary btn-burgundy-textured screen-next-btn" onclick="window.goToScreen(5)">
             <span>Next: Resume</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
@@ -2352,7 +2352,7 @@ GROUP BY p.category_name;
           <!-- Top Sticky Action & Quick-Jump Bar (Directly Under Header While Scrolling) -->
           <div class="dossier-toolbar-wrap no-print" id="resume-sticky-toolbar">
             <div class="dossier-actions-row resume-actions">
-              <button type="button" class="btn btn-primary dossier-btn-print" onclick="window.printResume()" title="Download or Print PDF">
+              <button type="button" class="btn btn-primary btn-burgundy-textured dossier-btn-print" onclick="window.printResume()" title="Download or Print PDF">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Download PDF</span>
               </button>
@@ -2635,7 +2635,7 @@ GROUP BY p.category_name;
                 </div>
 
                 <div class="form-actions-row">
-                  <button type="submit" class="btn btn-primary" style="flex:1; justify-content:center;">
+                  <button type="submit" class="btn btn-primary btn-burgundy-textured" style="flex:1; justify-content:center;">
                     <span>Send Message</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                   </button>
@@ -2759,7 +2759,7 @@ GROUP BY p.category_name;
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-primary" onclick="window.closeModal('modal-recruiter-summary'); window.goToScreen(5);">
+        <button type="button" class="btn btn-primary btn-burgundy-textured" onclick="window.closeModal('modal-recruiter-summary'); window.goToScreen(5);">
           <span>View Full ATS Resume &rarr;</span>
         </button>
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
@@ -2994,7 +2994,7 @@ GROUP BY p.category_name;
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-primary" onclick="window.closeModal('modal-privacy-policy')">
+        <button type="button" class="btn btn-primary btn-burgundy-textured" onclick="window.closeModal('modal-privacy-policy')">
           <span>Understood &amp; Close</span>
         </button>
       </div>
@@ -3064,7 +3064,7 @@ GROUP BY p.category_name;
         <p class="legal-text">These Terms and Conditions shall be governed by and construed in accordance with the laws of <strong>India</strong>. Any dispute, claim, or controversy arising out of or relating to this Website shall be subject to the exclusive jurisdiction of the competent courts located in <strong>Chennai, Tamil Nadu, India</strong>.</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-primary" onclick="window.closeModal('modal-terms-conditions')">
+        <button type="button" class="btn btn-primary btn-burgundy-textured" onclick="window.closeModal('modal-terms-conditions')">
           <span>Accept &amp; Close</span>
         </button>
       </div>
@@ -3078,7 +3078,7 @@ GROUP BY p.category_name;
         Essential cookies for theme &amp; security.
       </p>
       <div class="cookie-consent-actions">
-        <button type="button" class="btn btn-primary cookie-btn-accept" onclick="window.acceptCookies('essential')">
+        <button type="button" class="btn btn-primary btn-burgundy-textured cookie-btn-accept" onclick="window.acceptCookies('essential')">
           <span>Accept</span>
         </button>
         <button type="button" class="btn btn-outline cookie-btn-dismiss" onclick="window.closeCookieBanner()">
