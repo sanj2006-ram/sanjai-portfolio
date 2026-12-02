@@ -1766,3 +1766,114 @@
   });
 
 })();
+
+/* Overview Featured Project & Certifications Interactive Controller */
+(function () {
+  var grid = document.querySelector('.overview-featured-certs-grid');
+  if (!grid) return;
+
+  var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var isTouch = !!(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
+
+  var nodes = Array.prototype.slice.call(grid.querySelectorAll('.ov-pipe-node'));
+  var detailEl = document.getElementById('ov-pipe-detail');
+
+  function activateNode(target) {
+    nodes.forEach(function (node) {
+      var active = node === target;
+      node.classList.toggle('is-active', active);
+      node.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (detailEl && target.dataset.detail) {
+      detailEl.textContent = target.dataset.detail;
+    }
+  }
+
+  nodes.forEach(function (node) {
+    node.addEventListener('click', function () { activateNode(node); });
+    node.addEventListener('focus', function () { activateNode(node); });
+    if (!isTouch) {
+      node.addEventListener('mouseenter', function () { activateNode(node); });
+    }
+  });
+
+  var featuredCard = grid.querySelector('.ov-featured-card');
+  if (featuredCard && !isTouch && !reducedMotion) {
+    featuredCard.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var rect = featuredCard.getBoundingClientRect();
+      featuredCard.style.setProperty('--spot-x', (e.clientX - rect.left) + 'px');
+      featuredCard.style.setProperty('--spot-y', (e.clientY - rect.top) + 'px');
+      featuredCard.classList.add('has-spotlight');
+    });
+    featuredCard.addEventListener('pointerleave', function () {
+      featuredCard.classList.remove('has-spotlight');
+    });
+  }
+
+  var reveals = Array.prototype.slice.call(grid.querySelectorAll('.ov-reveal'));
+  var metricBar = grid.querySelector('.ov-metric-bar');
+
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+    if (metricBar) metricBar.classList.add('is-animated');
+    return;
+  }
+
+  grid.classList.add('ov-anim-ready');
+
+  var observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      if (entry.target === featuredCard && metricBar) {
+        metricBar.classList.add('is-animated');
+      }
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(function (el) { observer.observe(el); });
+})();
+
+/* Quick Repeat-Load Controller */
+(function () {
+  var html = document.documentElement;
+  var tpl = document.getElementById('quick-loader');
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var activeTimer = null;
+
+  function runQuickLoader() {
+    var el = document.getElementById('quick-loader') || (tpl && tpl.cloneNode(true));
+    if (!el) return;
+    if (!el.parentNode) document.body.insertBefore(el, document.body.firstChild);
+    clearTimeout(activeTimer);
+    html.classList.add('ql-lock');
+    document.body.classList.add('ql-lock');
+    el.setAttribute('role', 'status');
+    el.removeAttribute('aria-hidden');
+    el.classList.remove('is-running');
+    void el.offsetWidth;
+    el.classList.add('is-running');
+
+    function cleanup() {
+      clearTimeout(activeTimer);
+      el.removeEventListener('animationend', onEnd);
+      if (el.parentNode) el.parentNode.removeChild(el);
+      html.classList.remove('ql-lock', 'is-repeat');
+      document.body.classList.remove('ql-lock');
+      document.body.setAttribute('tabindex', '-1');
+      document.body.focus({ preventScroll: true });
+    }
+    function onEnd(e) { if (e.target === el) cleanup(); }
+    el.addEventListener('animationend', onEnd);
+    activeTimer = setTimeout(cleanup, (reduced ? 300 : 1300) + 120);
+  }
+
+  if (html.classList.contains('is-repeat')) runQuickLoader();
+  else if (tpl && tpl.parentNode) tpl.parentNode.removeChild(tpl);
+
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) runQuickLoader();
+  });
+})();

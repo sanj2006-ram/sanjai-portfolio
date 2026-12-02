@@ -167,6 +167,30 @@
     html.splash-on #splash { display: flex; position: fixed; inset: 0; z-index: 99999; background: #FBF7F4; }
     html[data-theme="dark"].splash-on #splash { background: #161212; }
   </style>
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var navType = '';
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation');
+        navType = (nav && nav[0] && nav[0].type) || '';
+      } catch (e) {}
+      var isRepeat = navType === 'reload' || navType === 'back_forward';
+      if (!isRepeat) {
+        try { isRepeat = sessionStorage.getItem('sa_loaded') === '1'; }
+        catch (e) { isRepeat = true; }
+      }
+      html.classList.add(isRepeat ? 'is-repeat' : 'is-first');
+      if (isRepeat) {
+        html.classList.remove('splash-on');
+        html.classList.add('ql-lock');
+      } else {
+        window.addEventListener('splash:done', function () {
+          try { sessionStorage.setItem('sa_loaded', '1'); } catch (e) {}
+        }, { once: true });
+      }
+    })();
+  </script>
   <noscript><style>#splash{display:none!important;}html,body{overflow:auto!important;}</style></noscript>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -271,6 +295,15 @@
         </div>
         <div class="splash-percent" id="splash-percent">0%</div>
       </div>
+    </div>
+  </div>
+
+  <!-- Quick Repeat-Load Overlay (1.3s · Blurred Glass · Skips Full Splash) -->
+  <div id="quick-loader" class="ql-overlay" aria-hidden="true" aria-label="Loading Sanjai Analytics">
+    <div class="ql-center">
+      <div class="ql-glow" aria-hidden="true"></div>
+      <span class="ql-logo">SANJAI ANALYTICS</span>
+      <div class="ql-track" aria-hidden="true"><span class="ql-bar"></span></div>
     </div>
   </div>
 
@@ -591,35 +624,140 @@
               </div>
             </div>
 
-            <!-- (c) Featured project mini card + (d) Certifications row -->
+            <!-- (c) Featured project hero card + (d) Certifications wallet card -->
             <div class="overview-featured-certs-grid">
-              <div class="overview-featured-card">
-                <span class="snapshot-label">FEATURED PROJECT</span>
-                <h3 class="featured-mini-title">Sales and revenue analytics pipeline</h3>
-                <p class="featured-mini-desc">Izeon Innovative Pvt Ltd &middot; 12,000+ rows in 3NF MySQL &amp; Power BI cutting weekly reporting by 40%.</p>
-                <button type="button" class="btn btn-outline featured-mini-btn" onclick="window.goToScreen(2)">
-                  <span>Read case study</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
-                </button>
-              </div>
 
-              <div class="overview-certs-card">
-                <span class="snapshot-label">CERTIFICATIONS</span>
-                <div class="overview-certs-list">
-                  <div class="overview-cert-row">
-                    <span class="overview-cert-dot"></span>
-                    <span>Power BI Data Analyst &mdash; Izeon Innovative</span>
+              <!-- FEATURED PROJECT CARD -->
+              <article class="ov-featured-card ov-reveal" style="--ov-delay: 0ms;" aria-labelledby="ov-fp-title">
+                <div class="ov-fp-spotlight" aria-hidden="true"></div>
+
+                <div class="ov-fp-inner">
+                  <div class="ov-fp-top">
+                    <span class="ov-card-label ov-card-label--inverse">FEATURED PROJECT</span>
+                    <span class="ov-flagship-badge">FLAGSHIP CASE STUDY</span>
                   </div>
-                  <div class="overview-cert-row">
-                    <span class="overview-cert-dot"></span>
-                    <span>MERN Stack Engineering Traineeship</span>
+
+                  <div class="ov-fp-copy">
+                    <h3 class="ov-fp-title" id="ov-fp-title">Sales and revenue analytics pipeline</h3>
+                    <p class="ov-fp-desc">
+                      Izeon Innovative Pvt Ltd &middot; 12,000+ rows in 3NF MySQL &amp; Power BI cutting weekly reporting by 40%.
+                    </p>
                   </div>
-                  <div class="overview-cert-row">
-                    <span class="overview-cert-dot"></span>
-                    <span>AI &amp; Cybersecurity Fundamentals</span>
+
+                  <!-- Interactive 4-Node Pipeline -->
+                  <div class="ov-pipeline-wrap">
+                    <div class="ov-pipeline" role="group" aria-label="Interactive data pipeline stages">
+                      <button type="button" class="ov-pipe-node is-active" aria-pressed="true"
+                              data-detail="Raw CSV: 12,000+ messy sales rows">
+                        <span class="ov-pipe-step-num" aria-hidden="true">01</span>
+                        <span class="ov-pipe-name">Raw CSV</span>
+                      </button>
+
+                      <span class="ov-pipe-conn" aria-hidden="true"><span class="ov-pipe-dot"></span></span>
+
+                      <button type="button" class="ov-pipe-node" aria-pressed="false"
+                              data-detail="Power Query ETL: Dates to ISO-8601, duplicates removed">
+                        <span class="ov-pipe-step-num" aria-hidden="true">02</span>
+                        <span class="ov-pipe-name">Power Query ETL</span>
+                      </button>
+
+                      <span class="ov-pipe-conn" aria-hidden="true"><span class="ov-pipe-dot"></span></span>
+
+                      <button type="button" class="ov-pipe-node" aria-pressed="false"
+                              data-detail="3NF MySQL: Fact_Sales + 3 dimension tables">
+                        <span class="ov-pipe-step-num" aria-hidden="true">03</span>
+                        <span class="ov-pipe-name">3NF MySQL</span>
+                      </button>
+
+                      <span class="ov-pipe-conn" aria-hidden="true"><span class="ov-pipe-dot"></span></span>
+
+                      <button type="button" class="ov-pipe-node" aria-pressed="false"
+                              data-detail="Power BI (DAX): 18+ measures, executive dashboard">
+                        <span class="ov-pipe-step-num" aria-hidden="true">04</span>
+                        <span class="ov-pipe-name">Power BI (DAX)</span>
+                      </button>
+                    </div>
+
+                    <p class="ov-pipe-detail" id="ov-pipe-detail" aria-live="polite">
+                      Raw CSV: 12,000+ messy sales rows
+                    </p>
+                  </div>
+
+                  <!-- Before / After Weekly Reporting Bar -->
+                  <div class="ov-metric-bar" aria-label="Weekly reporting time reduced by 40 percent">
+                    <div class="ov-metric-bar-head">
+                      <span class="ov-metric-bar-label">Weekly reporting time</span>
+                      <span class="ov-metric-delta">-40%</span>
+                    </div>
+                    <div class="ov-metric-track" role="img" aria-label="Before 100%, after 60%">
+                      <div class="ov-metric-fill"></div>
+                    </div>
+                  </div>
+
+                  <div class="ov-fp-actions">
+                    <button type="button" class="ov-fp-cta" onclick="window.goToScreen(2)">
+                      <span>Read case study</span>
+                      <span class="ov-fp-arrow" aria-hidden="true">&rarr;</span>
+                    </button>
                   </div>
                 </div>
-              </div>
+              </article>
+
+              <!-- CERTIFICATIONS CARD -->
+              <article class="ov-certs-card ov-reveal" style="--ov-delay: 80ms;" aria-labelledby="ov-certs-label">
+                <div class="ov-certs-top">
+                  <span class="ov-card-label" id="ov-certs-label">CERTIFICATIONS</span>
+                  <span class="ov-certs-count" aria-label="3 certifications">3</span>
+                </div>
+
+                <div class="ov-cert-wallet" role="list" aria-label="Verified certifications">
+                  <div class="ov-cert-item" role="listitem" tabindex="0">
+                    <span class="ov-cert-tile" aria-hidden="true">
+                      <svg width="18" height="18"><use href="#icon-chart"></use></svg>
+                    </span>
+                    <div class="ov-cert-text">
+                      <strong class="ov-cert-title">Power BI Data Analyst</strong>
+                      <span class="ov-cert-issuer">Izeon Innovative</span>
+                    </div>
+                    <span class="ov-cert-verified">
+                      <svg width="13" height="13" aria-hidden="true"><use href="#icon-check"></use></svg>
+                      <span>Verified</span>
+                    </span>
+                  </div>
+
+                  <div class="ov-cert-item" role="listitem" tabindex="0">
+                    <span class="ov-cert-tile" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                      </svg>
+                    </span>
+                    <div class="ov-cert-text">
+                      <strong class="ov-cert-title">MERN Stack Engineering Traineeship</strong>
+                      <span class="ov-cert-issuer">Full-Stack Development Fundamentals</span>
+                    </div>
+                    <span class="ov-cert-verified">
+                      <svg width="13" height="13" aria-hidden="true"><use href="#icon-check"></use></svg>
+                      <span>Verified</span>
+                    </span>
+                  </div>
+
+                  <div class="ov-cert-item" role="listitem" tabindex="0">
+                    <span class="ov-cert-tile" aria-hidden="true">
+                      <svg width="18" height="18"><use href="#icon-shield-check"></use></svg>
+                    </span>
+                    <div class="ov-cert-text">
+                      <strong class="ov-cert-title">AI &amp; Cybersecurity Fundamentals</strong>
+                      <span class="ov-cert-issuer">Enterprise Security &amp; Analytics</span>
+                    </div>
+                    <span class="ov-cert-verified">
+                      <svg width="13" height="13" aria-hidden="true"><use href="#icon-check"></use></svg>
+                      <span>Verified</span>
+                    </span>
+                  </div>
+                </div>
+              </article>
+
             </div>
 
             <!-- (e) Contact quick strip: Email, Call, GitHub, LinkedIn (44px tap targets) -->
