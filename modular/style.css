@@ -10301,3 +10301,17 @@ html.is-repeat .ql-bar { will-change: transform; animation: ql-bar 320ms cubic-b
   html.is-repeat .ql-bar { animation: none; transform: scaleX(1); }
   @keyframes ql-fade { 0% { opacity: 1; } 100% { opacity: 0; } }
 }
+
+/* GitHub Repository Action Links on Project Cards */
+.case-repo-actions,
+.sec-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.sec-links-row {
+  margin-top: auto;
+  padding-top: 12px;
+}

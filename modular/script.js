@@ -1026,9 +1026,9 @@
   };
 
   var sqlSandboxQueries = {
-    1: "-- Query 1: Sales Fact Table Aggregation\nSELECT \n    p.category_name, \n    COUNT(s.order_id) AS total_orders,\n    SUM(s.order_amount) AS gross_sales,\n    ROUND(AVG(s.margin_pct), 2) AS avg_margin\nFROM sales_fact s\nJOIN dim_product p ON s.product_id = p.product_id\nGROUP BY p.category_name;\n----------------------------------------------------------------------\n> Electronics    | 480 orders | ₹7,45,000 | 29.5% margin\n> Commercial     | 320 orders | ₹5,12,800 | 33.2% margin\n> Office Supplies| 620 orders | ₹2,18,400 | 24.1% margin\n[Query executed in 0.0018 seconds · Ready for Star Schema DirectQuery]",
-    2: "-- Query 2: Star Schema 3NF Customer & Date Dimension Join\nSELECT \n    c.city,\n    d.fiscal_month,\n    COUNT(DISTINCT s.customer_key) AS active_buyers,\n    ROUND(SUM(s.order_revenue), 2) AS regional_revenue\nFROM fact_sales s\nJOIN dim_customer c ON s.customer_key = c.customer_key\nJOIN dim_date d ON s.date_key = d.date_key\nGROUP BY c.city, d.fiscal_month\nORDER BY regional_revenue DESC;\n----------------------------------------------------------------------\n> Chennai   | May 2026 | 312 buyers | ₹8,42,100\n> Bangalore | May 2026 | 284 buyers | ₹6,89,500\n> Hyderabad | May 2026 | 196 buyers | ₹4,21,800\n[Query executed in 0.0021 seconds · 3NF Indexes Validated]",
-    3: "-- Query 3: Monthly Target Margin Attainment\nSELECT \n    p.category_name,\n    p.target_margin_pct,\n    ROUND(AVG(s.gross_margin / s.order_revenue) * 100, 1) AS actual_margin_pct,\n    CASE \n        WHEN AVG(s.gross_margin / s.order_revenue) >= p.target_margin_pct / 100 THEN 'TARGET MET'\n        ELSE 'BELOW TARGET'\n    END AS attainment_flag\nFROM fact_sales s\nJOIN dim_product p ON s.product_key = p.product_key\nGROUP BY p.category_name, p.target_margin_pct;\n----------------------------------------------------------------------\n> Hardware & IT         | 35.0% Target | 35.6% Actual | [TARGET MET]\n> Electronics           | 30.0% Target | 32.4% Actual | [TARGET MET]\n> Commercial Supplies   | 30.0% Target | 28.1% Actual | [BELOW TARGET]\n[Query executed in 0.0016 seconds · DAX Variance Aligned]"
+    1: "-- Query 1: Category Sales & Gross Margin Aggregation (Synthetic SEED=2026)\nSELECT\n    p.product_category,\n    COUNT(*) AS fulfilled_orders,\n    SUM(f.quantity) AS units_sold,\n    ROUND(SUM(f.net_revenue_inr), 2) AS net_revenue_inr,\n    ROUND(100.0 * SUM(f.gross_margin_inr) / SUM(f.net_revenue_inr), 2) AS margin_pct\nFROM fact_sales f\nJOIN dim_product p ON p.product_id = f.product_id\nWHERE f.is_fulfilled = 1\nGROUP BY p.product_category\nORDER BY net_revenue_inr DESC;\n----------------------------------------------------------------------\n> Electronics         | 4,146 orders | ₹28,25,39,712.00 | 30.89% margin\n> Hardware & IT       | 4,113 orders | ₹20,68,33,083.00 | 34.42% margin\n> Commercial Supplies | 4,040 orders | ₹3,83,55,098.00  | 27.27% margin\n[Measured locally in SQLite 3: 12.435 ms · MySQL 8 DDL in sql/schema.sql]",
+    2: "-- Query 2: South India Hub Performance & AOV (Synthetic SEED=2026)\nSELECT\n    region_city,\n    COUNT(*) AS orders,\n    ROUND(SUM(net_revenue_inr), 2) AS net_revenue_inr,\n    ROUND(SUM(net_revenue_inr) / COUNT(*), 2) AS aov_inr,\n    ROUND(100.0 * SUM(gross_margin_inr) / SUM(net_revenue_inr), 2) AS margin_pct\nFROM fact_sales\nWHERE is_fulfilled = 1\nGROUP BY region_city\nORDER BY net_revenue_inr DESC;\n----------------------------------------------------------------------\n> Chennai    | 4,690 orders | ₹19,68,91,711.00 | AOV ₹41,981.18 | 32.03%\n> Bangalore  | 4,105 orders | ₹17,64,91,877.00 | AOV ₹42,994.37 | 32.04%\n> Coimbatore | 2,005 orders | ₹8,81,75,922.00  | AOV ₹43,978.02 | 31.94%\n> Hyderabad  | 1,499 orders | ₹6,61,68,383.00  | AOV ₹44,141.68 | 31.93%\n[Measured locally in SQLite 3: 7.669 ms · 360 Canonical Customers]",
+    3: "-- Query 3: Indian Fiscal Year Comparison FY2025-26 vs FY2024-25 (Synthetic)\nSELECT\n    d.fiscal_year,\n    COUNT(*) AS fulfilled_orders,\n    ROUND(SUM(f.net_revenue_inr), 2) AS net_revenue_inr,\n    ROUND(SUM(f.gross_margin_inr), 2) AS gross_margin_inr\nFROM fact_sales f\nJOIN dim_date d ON d.date_key = f.date_key\nWHERE f.is_fulfilled = 1\nGROUP BY d.fiscal_year\nORDER BY d.fiscal_year;\n----------------------------------------------------------------------\n> FY2024-25 | 6,134 orders | ₹25,36,81,018.00 | GM ₹8,13,75,888.00\n> FY2025-26 | 6,165 orders | ₹27,40,46,875.00 | GM ₹8,75,45,085.00 (+8.03% YoY)\n[Measured locally in SQLite 3: 13.683 ms · Benchmark: 47.94x vs unindexed CSV]"
   };
 
   window.runSQLTest = function (testId) {
@@ -1058,9 +1058,9 @@
         '  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">',
         '    <div style="display:flex; align-items:center; gap:8px;">',
         '      <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10B981;"></span>',
-        '      <strong style="font-size:13px; color:var(--text-primary);">LIVE INTERACTIVE POWER BI PRO SIMULATOR</strong>',
+        '      <strong style="font-size:13px; color:var(--text-primary);">INTERACTIVE STAR SCHEMA SLICER (SYNTHETIC SEED=2026)</strong>',
         '    </div>',
-        '    <div style="font-size:12px; color:var(--text-muted); font-family:var(--font-body);">DirectQuery · MySQL 8.0 · 60fps Native</div>',
+        '    <div style="font-size:12px; color:var(--text-muted); font-family:var(--font-body);">SQLite 3 Parity · MySQL 8 DDL · 12,299 Fulfilled Orders</div>',
         '  </div>',
         '  <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">',
         '    <span style="font-size:12px; font-weight:600; color:var(--text-muted); align-self:center;">REGION SLICER:</span>',
@@ -1070,20 +1070,20 @@
         '  </div>',
         '  <div id="pbi-sliced-metrics" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:14px;">',
         '    <div style="background:var(--bg-subtle); padding:10px; border-radius:8px; border:1px solid var(--border-hairline);">',
-        '      <span style="font-size:12px; color:var(--text-muted); display:block;">SLICED REVENUE</span>',
-        '      <strong id="pbi-slice-rev" class="mono" style="font-size:16px; color:var(--text-primary);">₹18,45,200</strong>',
+        '      <span style="font-size:12px; color:var(--text-muted); display:block;">SLICED NET REVENUE</span>',
+        '      <strong id="pbi-slice-rev" class="mono" style="font-size:16px; color:var(--text-primary);">₹52,77,27,893</strong>',
         '    </div>',
         '    <div style="background:var(--bg-subtle); padding:10px; border-radius:8px; border:1px solid var(--border-hairline);">',
-        '      <span style="font-size:12px; color:var(--text-muted); display:block;">SLICED ORDERS</span>',
-        '      <strong id="pbi-slice-orders" class="mono" style="font-size:16px; color:var(--accent-primary);">12,480</strong>',
+        '      <span style="font-size:12px; color:var(--text-muted); display:block;">FULFILLED ORDERS</span>',
+        '      <strong id="pbi-slice-orders" class="mono" style="font-size:16px; color:var(--accent-primary);">12,299</strong>',
         '    </div>',
         '    <div style="background:var(--bg-subtle); padding:10px; border-radius:8px; border:1px solid var(--border-hairline);">',
-        '      <span style="font-size:12px; color:var(--text-muted); display:block;">AVG MARGIN</span>',
-        '      <strong id="pbi-slice-margin" class="mono" style="font-size:16px; color:var(--accent-green, #10B981);">32.4%</strong>',
+        '      <span style="font-size:12px; color:var(--text-muted); display:block;">GROSS MARGIN %</span>',
+        '      <strong id="pbi-slice-margin" class="mono" style="font-size:16px; color:var(--accent-green, #10B981);">32.01%</strong>',
         '    </div>',
         '  </div>',
         '  <div style="text-align:right;">',
-        '    <button type="button" class="btn btn-outline" style="font-size:12px; height:32px; padding:0 10px;" onclick="resetPowerBIEmbed()">↺ Reset to Static Facade</button>',
+        '    <button type="button" class="btn btn-outline" style="font-size:12px; height:32px; padding:0 10px;" onclick="resetPowerBIEmbed()">↺ Close Slicer Panel</button>',
         '  </div>',
         '</div>'
       ].join('\n');
@@ -1100,17 +1100,17 @@
     var marginEl = document.getElementById('pbi-slice-margin');
 
     if (region === 'Chennai') {
-      if (revEl) revEl.textContent = '₹9,84,500';
-      if (ordersEl) ordersEl.textContent = '6,420';
-      if (marginEl) marginEl.textContent = '33.8%';
+      if (revEl) revEl.textContent = '₹19,68,91,711';
+      if (ordersEl) ordersEl.textContent = '4,690';
+      if (marginEl) marginEl.textContent = '32.03%';
     } else if (region === 'Bangalore') {
-      if (revEl) revEl.textContent = '₹8,60,700';
-      if (ordersEl) ordersEl.textContent = '6,060';
-      if (marginEl) marginEl.textContent = '31.2%';
+      if (revEl) revEl.textContent = '₹17,64,91,877';
+      if (ordersEl) ordersEl.textContent = '4,105';
+      if (marginEl) marginEl.textContent = '32.04%';
     } else {
-      if (revEl) revEl.textContent = '₹18,45,200';
-      if (ordersEl) ordersEl.textContent = '12,480';
-      if (marginEl) marginEl.textContent = '32.4%';
+      if (revEl) revEl.textContent = '₹52,77,27,893';
+      if (ordersEl) ordersEl.textContent = '12,299';
+      if (marginEl) marginEl.textContent = '32.01%';
     }
   };
 
@@ -1127,8 +1127,9 @@
   /* --------------------------------------------------------------------------
      7B. REGIONAL PERFORMANCE REPORT INTERACTIVITY & CROSS-FILTERING
      -------------------------------------------------------------------------- */
-  function formatLakhs(val) {
-    if (isNaN(val) || val === null || val === undefined) return '₹0.00L';
+  function formatCompactINR(val) {
+    if (isNaN(val) || val === null || val === undefined) return '₹0';
+    if (val >= 10000000) return '₹' + (val / 10000000).toFixed(2) + 'Cr';
     return '₹' + (val / 100000).toFixed(2) + 'L';
   }
 
@@ -1137,29 +1138,29 @@
     if (isNaN(marginPct)) marginPct = 0.32;
 
     var ratio = revenue / 180000;
-    var blrRev = 689500 * ratio;
-    var chnRev = 584200 * ratio;
-    var cbeRev = 342800 * ratio;
-    var hydRev = 228700 * ratio;
-    var totalRev = 1845200 * ratio;
+    var chnRev = 196891711 * ratio;
+    var blrRev = 176491877 * ratio;
+    var cbeRev = 88175922 * ratio;
+    var hydRev = 66168383 * ratio;
+    var totalRev = 527727893 * ratio;
 
     // Bar Top Value Labels
     var valBlr = document.getElementById('bar-val-blr');
     var valChn = document.getElementById('bar-val-chn');
     var valCbe = document.getElementById('bar-val-cbe');
     var valHyd = document.getElementById('bar-val-hyd');
-    if (valBlr) valBlr.innerHTML = formatLakhs(blrRev) + ' <span class="bar-share-pct">37.4%</span>';
-    if (valChn) valChn.innerHTML = formatLakhs(chnRev) + ' <span class="bar-share-pct">31.7%</span>';
-    if (valCbe) valCbe.innerHTML = formatLakhs(cbeRev) + ' <span class="bar-share-pct">18.6%</span>';
-    if (valHyd) valHyd.innerHTML = formatLakhs(hydRev) + ' <span class="bar-share-pct">12.4%</span>';
+    if (valChn) valChn.innerHTML = formatCompactINR(chnRev) + ' <span class="bar-share-pct">37.3%</span>';
+    if (valBlr) valBlr.innerHTML = formatCompactINR(blrRev) + ' <span class="bar-share-pct">33.4%</span>';
+    if (valCbe) valCbe.innerHTML = formatCompactINR(cbeRev) + ' <span class="bar-share-pct">16.7%</span>';
+    if (valHyd) valHyd.innerHTML = formatCompactINR(hydRev) + ' <span class="bar-share-pct">12.5%</span>';
 
     // Hover Tooltip Revenue Displays
     var tipBlr = document.getElementById('tip-rev-blr');
     var tipChn = document.getElementById('tip-rev-chn');
     var tipCbe = document.getElementById('tip-rev-cbe');
     var tipHyd = document.getElementById('tip-rev-hyd');
-    if (tipBlr) tipBlr.textContent = formatINR(blrRev);
     if (tipChn) tipChn.textContent = formatINR(chnRev);
+    if (tipBlr) tipBlr.textContent = formatINR(blrRev);
     if (tipCbe) tipCbe.textContent = formatINR(cbeRev);
     if (tipHyd) tipHyd.textContent = formatINR(hydRev);
 
@@ -1169,24 +1170,24 @@
     var tdCbe = document.getElementById('td-rev-cbe');
     var tdHyd = document.getElementById('td-rev-hyd');
     var tdTotal = document.getElementById('td-total-rev');
-    if (tdBlr) tdBlr.textContent = formatINR(blrRev);
     if (tdChn) tdChn.textContent = formatINR(chnRev);
+    if (tdBlr) tdBlr.textContent = formatINR(blrRev);
     if (tdCbe) tdCbe.textContent = formatINR(cbeRev);
     if (tdHyd) tdHyd.textContent = formatINR(hydRev);
     if (tdTotal) tdTotal.textContent = formatINR(totalRev);
 
-    // Right Card: Category Gross Margin Breakdown
+    // Right Card: Category Gross Margin Breakdown (anchored to SEED=2026 baseline at 32.0%)
     var baseMargin = marginPct * 100;
-    var elecMargin = (baseMargin + 0.4).toFixed(1);
-    var commMargin = (baseMargin - 3.9).toFixed(1);
-    var hardMargin = (baseMargin + 3.6).toFixed(1);
+    var elecMargin = (baseMargin - 1.11).toFixed(2);
+    var commMargin = (baseMargin - 4.73).toFixed(2);
+    var hardMargin = (baseMargin + 2.42).toFixed(2);
 
     var elElecMargin = document.getElementById('cat-margin-electronics');
     var elElecDiff = document.getElementById('cat-diff-electronics');
     var elElecBar = document.getElementById('cat-bar-electronics');
     if (elElecMargin) elElecMargin.textContent = elecMargin + '%';
     if (elElecDiff) {
-      var diffE = (parseFloat(elecMargin) - 30.0).toFixed(1);
+      var diffE = (parseFloat(elecMargin) - 30.0).toFixed(2);
       elElecDiff.textContent = (diffE >= 0 ? '+' : '') + diffE + '% vs Target';
       elElecDiff.className = 'target-diff-pill ' + (diffE >= 0 ? 'text-green' : 'text-amber');
     }
@@ -1197,7 +1198,7 @@
     var elCommBar = document.getElementById('cat-bar-commercial');
     if (elCommMargin) elCommMargin.textContent = commMargin + '%';
     if (elCommDiff) {
-      var diffC = (parseFloat(commMargin) - 30.0).toFixed(1);
+      var diffC = (parseFloat(commMargin) - 30.0).toFixed(2);
       elCommDiff.textContent = (diffC >= 0 ? '+' : '') + diffC + '% vs Target';
       elCommDiff.className = 'target-diff-pill ' + (diffC >= 0 ? 'text-green' : 'text-amber');
     }
@@ -1208,7 +1209,7 @@
     var elHardBar = document.getElementById('cat-bar-hardware');
     if (elHardMargin) elHardMargin.textContent = hardMargin + '%';
     if (elHardDiff) {
-      var diffH = (parseFloat(hardMargin) - 35.0).toFixed(1);
+      var diffH = (parseFloat(hardMargin) - 35.0).toFixed(2);
       elHardDiff.textContent = (diffH >= 0 ? '+' : '') + diffH + '% vs Target';
       elHardDiff.className = 'target-diff-pill ' + (diffH >= 0 ? 'text-green' : 'text-amber');
     }
@@ -1292,9 +1293,9 @@
     var topPerformerText = document.getElementById('top-performer-text');
     if (topPerformerText) {
       if (selectedRegionState === 'All') {
-        topPerformerText.textContent = 'Top Hub: Bangalore';
-      } else if (selectedRegionState === 'Bangalore') {
-        topPerformerText.textContent = 'Top Hub: Bangalore (Selected)';
+        topPerformerText.textContent = 'Top Hub: Chennai';
+      } else if (selectedRegionState === 'Chennai') {
+        topPerformerText.textContent = 'Top Hub: Chennai (Selected)';
       } else {
         topPerformerText.textContent = 'Selected Hub: ' + selectedRegionState;
       }
@@ -1406,19 +1407,25 @@
       "Portfolio: https://sanjai-analytics.vercel.app/ | GitHub: github.com/sanj2006-ram",
       "",
       "PROFESSIONAL SUMMARY:",
-      "Commerce & Computer Applications graduate with practical internship experience in Power BI, DAX modeling, Power Query, and MySQL. Proficient in transforming 12,000+ raw sales records into normalized 3NF schemas and star-schema dimensional models.",
+      "Final-year Commerce & Computer Applications student (B.Com CA, Guru Nanak College, CGPA 8.6/10) with practical internship experience in Power BI, DAX modeling, Power Query, and MySQL.",
       "",
       "WORK EXPERIENCE:",
-      "Data Analytics & BI Intern — Izeon Innovative Pvt Ltd (May 2026 - June 2026)",
-      "- Ingested and normalized 12,000+ transactional sales records into 3NF MySQL schema.",
-      "- Automated Power Query M-code ETL pipelines, cutting reporting turnaround by 40%.",
-      "- Formulated 18+ DAX calculated measures (YTD Revenue, Gross Margin %, Retention Score).",
-      "- Built executive Power BI operational reporting cockpits.",
+      "Data Analytics & BI Intern — Izeon Innovative Pvt Ltd (Dates pending confirmation)",
+      "- Cleaned mixed spreadsheet/CSV exports using Power Query M-code ETL workflows.",
+      "- Worked on 3NF MySQL table structures, DAX calculated measures, and KPI scorecard templates.",
+      "",
+      "OPEN-SOURCE PORTFOLIO REPOSITORIES (SYNTHETIC SEED=2026 DATASETS):",
+      "1. Sales & Revenue Analytics Pipeline (github.com/sanj2006-ram/sales-revenue-analytics-pipeline)",
+      "   - 13,198 messy CSV rows -> 12,800 3NF Fact_Sales rows (0 drops), 18 DAX measures, 47.94x query speedup.",
+      "2. Departmental OPEX Variance & Budget Allocation Model (github.com/sanj2006-ram/opex-variance-budget-allocation)",
+      "   - 5,173 Tally Dr/Cr vouchers -> 5,038 net rows, 223 Critical Overrun alerts, 15 DAX measures, 154.35x speedup.",
+      "3. Retail Inventory Turnover & Stockout Prevention Engine (github.com/sanj2006-ram/retail-inventory-stockout-engine)",
+      "   - 36,797 raw SKU movements across 4 hubs x 24 SKUs, 21.76x turnover, 14 DAX measures, 963.25x speedup.",
       "",
       "EDUCATION:",
       "Bachelor of Commerce in Computer Applications — Guru Nanak College (2024 - 2027)",
       "Current CGPA: 8.6 / 10 | Coursework: DBMS, Financial Accounting, Statistics.",
-      "Higher Secondary Certificate (HSC) — Commerce with CA (2024, 86.2%)",
+      "Higher Secondary Certificate (HSC) — Sitadevi Garodia Hindu Vidyalaya, Chennai (2024, 85.0% Distinction)",
       "",
       "TECHNICAL COMPETENCIES:",
       "Power BI Desktop, DAX, Power Query (M-Code), MySQL, 3NF Normalization, Complex SQL Joins, Advanced Excel (VLOOKUP, Pivot, What-If), Tally Prime."
