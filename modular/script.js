@@ -1359,32 +1359,34 @@
   function initTheme() {
     var stored = null;
     try {
-      stored = localStorage.getItem('sa_theme') || localStorage.getItem('sr_portfolio_theme');
+      stored = localStorage.getItem('sa_theme');
     } catch (e) {}
-    var theme = stored;
-    if (!theme) {
-      theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-    }
+    var theme = (stored === 'light' || stored === 'dark')
+      ? stored
+      : ((window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark');
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.dataset.theme = theme;
-    document.body.setAttribute('data-theme', theme);
     updateThemeUI(theme);
   }
 
   window.toggleTheme = function () {
-    var current = document.documentElement.dataset.theme || document.body.getAttribute('data-theme') || 'dark';
+    var current = document.documentElement.dataset.theme || document.documentElement.getAttribute('data-theme') || 'dark';
     var next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     document.documentElement.dataset.theme = next;
-    document.body.setAttribute('data-theme', next);
     try {
       localStorage.setItem('sa_theme', next);
-      localStorage.setItem('sr_portfolio_theme', next);
     } catch (e) {}
     updateThemeUI(next);
     if (typeof window.recalculateSimulation === 'function') {
       window.recalculateSimulation();
     }
+    var chartBars = document.querySelectorAll('.cockpit-bar-fill, .bar-pill-fill');
+    chartBars.forEach(function (bar) {
+      bar.style.animation = 'none';
+      void bar.offsetHeight;
+      bar.style.animation = '';
+    });
   };
 
   /* --------------------------------------------------------------------------
