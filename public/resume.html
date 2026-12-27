@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Sanjai Ram M &mdash; Resume | Data Analyst &amp; BI Specialist</title>
+  <meta name="description" content="One-page A4 ATS resume and interactive mobile reader for Sanjai Ram M, Data Analyst & BI Specialist (Chennai).">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <link rel="stylesheet" href="tokens.css">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('sa_theme'); } catch (e) {}
+      var theme = (stored === 'light' || stored === 'dark')
+        ? stored
+        : ((window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: var(--s-16) var(--s-16);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      font-weight: var(--fw-regular);
+      overflow-x: clip;
+      transition: background-color var(--tr-theme), color var(--tr-theme);
+    }
+    button, input { font: inherit; color: inherit; }
+    button { padding: 0; border: 0; background: none; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p, ul { margin: 0; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .icon { width: 16px; height: 16px; flex-shrink: 0; display: block; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="light"] .icon-moon { display: block; }
+
+    /* Toolbar */
+    .resume-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: var(--s-12) var(--s-16);
+      background: var(--rail-glass);
+      border-bottom: var(--border-w) solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .resume-toolbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-8);
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s-8);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s-8);
+      height: 32px;
+      padding: 0 var(--s-12);
+      border-radius: var(--r-ctrl);
+      border: var(--border-w) solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body-tight);
+      font-weight: var(--fw-medium);
+      white-space: nowrap;
+      transition: background-color var(--tr-theme), color var(--tr-theme), border-color var(--tr-theme), transform 120ms ease;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--r-ctrl);
+      border: var(--border-w) solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .icon-btn:hover { border-color: var(--primary); color: var(--text); }
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 3px;
+      border-radius: var(--r-ctrl);
+      border: var(--border-w) solid var(--border);
+      background: var(--elevated);
+      gap: var(--s-4);
+    }
+    .segmented-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 24px;
+      padding: 0 var(--s-12);
+      border-radius: 6px;
+      font-size: var(--fs-caption);
+      line-height: var(--lh-body-tight);
+      font-weight: var(--fw-medium);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .segmented-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Stage */
+    .resume-stage {
+      padding: var(--s-24) var(--s-16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    body[data-mode="reader"] #page-view { display: none; }
+    body[data-mode="page"] #reader-view,
+    body[data-mode="page"] .reader-dock { display: none; }
+
+    /* ======================================================================
+       A4 PAGE SHEET (#sheet — always paper-white #FAF7F2 & Arial/Helvetica)
+       ====================================================================== */
+    #page-view {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .sheet-scale-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 210mm;
+      margin: 0 auto;
+      overflow: hidden;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    #sheet {
+      width: 210mm;
+      height: 297mm;
+      min-height: 297mm;
+      background: #FAF7F2;
+      color: #1C1917;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.7pt;
+      line-height: 1.38;
+      border-top: 7pt solid #8A5A10;
+      padding: 18pt 36pt 42pt 36pt;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 9pt;
+      overflow: hidden;
+      transform-origin: top left;
+      flex-shrink: 0;
+    }
+    #sheet a { color: #1C1917; text-decoration: none; }
+    #sheet a:hover { text-decoration: underline; }
+    .sh-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14pt;
+      padding-bottom: 8pt;
+      border-bottom: 0.7pt solid #DDD3C4;
+    }
+    .sh-name {
+      font-size: 25pt;
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1C1917;
+    }
+    .sh-title {
+      font-size: 11pt;
+      line-height: 1.3;
+      font-weight: 700;
+      color: #8A5A10;
+      margin-top: 2pt;
+    }
+    .sh-avail {
+      font-size: 8.2pt;
+      color: #5E564F;
+      margin-top: 3pt;
+    }
+    .sh-contacts {
+      text-align: right;
+      font-size: 8.2pt;
+      line-height: 1.42;
+      color: #5E564F;
+      flex-shrink: 0;
+    }
+    .sh-contacts a { color: #1C1917; font-weight: 600; }
+
+    /* 4-cell result strip */
+    .sh-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8pt;
+    }
+    .sh-kpi {
+      border: 0.7pt solid #DDD3C4;
+      border-radius: 5pt;
+      padding: 6pt 8pt;
+      background: #FFFFFF;
+    }
+    .sh-kpi-num {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #0F766E;
+      line-height: 1.15;
+    }
+    .sh-kpi-num--gold { color: #8A5A10; }
+    .sh-kpi-lbl {
+      font-size: 7.8pt;
+      line-height: 1.28;
+      color: #5E564F;
+      margin-top: 2pt;
+    }
+
+    /* Two columns: 2.16fr : 1fr, 18pt gap */
+    .sh-cols {
+      display: grid;
+      grid-template-columns: 2.16fr 1fr;
+      gap: 18pt;
+      align-items: start;
+    }
+    .sh-col { display: flex; flex-direction: column; gap: 9pt; }
+    .sh-sec { display: flex; flex-direction: column; gap: 4pt; }
+    .sh-head {
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: #8A5A10;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-bottom: 2.5pt;
+      border-bottom: 0.7pt solid #DDD3C4;
+      margin-bottom: 2pt;
+    }
+    .sh-item { display: flex; flex-direction: column; gap: 2pt; margin-bottom: 4pt; }
+    .sh-item:last-child { margin-bottom: 0; }
+    .sh-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6pt; }
+    .sh-strong { font-weight: 700; color: #1C1917; font-size: 8.9pt; }
+    .sh-meta { font-size: 8.2pt; color: #5E564F; }
+    .sh-teal { font-size: 8.2pt; font-weight: 700; color: #0F766E; white-space: nowrap; }
+    .sh-link { font-size: 8pt; color: #8A5A10 !important; font-weight: 600; }
+    .sh-ul { margin: 1pt 0 0 0; padding-left: 12pt; }
+    .sh-ul li { margin-bottom: 2pt; color: #1C1917; }
+    .sh-skill-grp { margin-bottom: 3pt; }
+    .sh-skill-title { font-weight: 700; font-size: 8.3pt; color: #1C1917; }
+    .sh-footer {
+      margin-top: auto;
+      padding-top: 6pt;
+      border-top: 0.7pt solid #DDD3C4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10pt;
+      font-size: 7.7pt;
+      color: #5E564F;
+    }
+    .sh-footer a { color: #8A5A10; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+
+    /* ======================================================================
+       MOBILE INTERACTIVE READER MODE (#reader-view — follows sa_theme)
+       ====================================================================== */
+    #reader-view {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-16);
+      padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    }
+    .rd-card {
+      padding: var(--s-16);
+      border-radius: var(--r-card);
+      border: var(--border-w) solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-12);
+    }
+    .rd-name { font-size: var(--fs-display); line-height: var(--lh-display); font-weight: var(--fw-medium); }
+    .rd-role { font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-medium); color: var(--primary); }
+    .rd-sub { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--muted); }
+    .rd-actions-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8); }
+    .rd-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8); }
+    .rd-kpi-card {
+      padding: var(--s-12);
+      border-radius: var(--r-ctrl);
+      border: var(--border-w) solid var(--border);
+      background: var(--elevated);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-4);
+    }
+    .rd-kpi-num { font-size: var(--fs-display); line-height: var(--lh-display); font-weight: var(--fw-medium); color: var(--data); }
+    .rd-kpi-num--gold { color: var(--primary); }
+    .rd-kpi-lbl { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted); }
+
+    /* Sticky chip bar */
+    .rd-chip-bar {
+      position: sticky;
+      top: 57px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: var(--s-8);
+      padding: var(--s-8) 0;
+      background: var(--bg);
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+    .rd-chip-bar::-webkit-scrollbar { display: none; }
+    .rd-chip {
+      scroll-snap-align: start;
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 var(--s-12);
+      border-radius: var(--r-pill);
+      border: var(--border-w) solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: var(--fs-caption);
+      font-weight: var(--fw-medium);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .rd-chip.is-active, .rd-chip[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--primary-tint);
+      color: var(--primary);
+    }
+
+    /* Animated Reader Accordions */
+    .rd-section { scroll-margin-top: 112px; }
+    .rd-acc-btn {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-8);
+      text-align: left;
+      font-size: var(--fs-title);
+      line-height: var(--lh-title);
+      font-weight: var(--fw-medium);
+      color: var(--text);
+    }
+    .rd-acc-chev {
+      font-size: var(--fs-caption);
+      color: var(--primary);
+      transition: transform 240ms ease;
+    }
+    .rd-acc-btn[aria-expanded="true"] .rd-acc-chev { transform: rotate(180deg); }
+    .rd-acc-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 340ms var(--ease-out-expo);
+    }
+    .rd-acc-panel.is-open { grid-template-rows: 1fr; }
+    .rd-acc-inner {
+      overflow: hidden;
+      min-height: 0;
+      visibility: hidden;
+      transition: visibility 0s linear 340ms;
+    }
+    .rd-acc-panel.is-open .rd-acc-inner { visibility: visible; transition: visibility 0s linear 0s; }
+    .rd-acc-body { padding-top: var(--s-8); display: flex; flex-direction: column; gap: var(--s-8); }
+    .rd-project-nested {
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--r-ctrl);
+      background: var(--elevated);
+      padding: var(--s-12);
+    }
+    .rd-proj-closed-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-8);
+      width: 100%;
+    }
+    .rd-metric { color: var(--data); font-size: var(--fs-caption); font-weight: var(--fw-medium); }
+    .rd-ul { padding-left: var(--s-16); display: flex; flex-direction: column; gap: var(--s-4); color: var(--muted); }
+    .rd-link { color: var(--primary); text-decoration: underline; word-break: break-word; }
+
+    /* Mobile bottom dock */
+    .reader-dock {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(var(--s-12) + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: var(--s-8);
+      padding: var(--s-4);
+      border-radius: var(--r-pill);
+      border: var(--border-w) solid var(--border-strong);
+      background: var(--surface);
+      box-shadow: var(--shadow-elevated);
+    }
+    .reader-dock .btn { height: 44px; padding: 0 var(--s-12); border-radius: var(--r-pill); }
+
+    @media (max-width: 540px) {
+      .rd-chip-bar { top: 112px; }
+      .rd-section { scroll-margin-top: 168px; }
+    }
+    @media (max-width: 899px) {
+      .btn, .icon-btn { height: 44px; }
+      .icon-btn { width: 44px; }
+      .segmented { height: 44px; }
+      .segmented-btn { height: 36px; }
+      .rd-chip { height: 32px; }
+    }
+
+    .toast-pill {
+      position: fixed;
+      left: 50%;
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      z-index: 9500;
+      padding: var(--s-8) var(--s-16);
+      border-radius: var(--r-pill);
+      border: var(--border-w) solid var(--border-strong);
+      background: var(--elevated);
+      color: var(--text);
+      font-size: var(--fs-body);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .toast-pill.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { background: #FAF7F2 !important; background-image: none !important; }
+      .resume-toolbar, #reader-view, .reader-dock, .toast-pill { display: none !important; }
+      #page-view { display: block !important; }
+      .resume-stage { padding: 0 !important; display: block !important; }
+      .sheet-scale-wrap { height: auto !important; display: block !important; }
+      #sheet { transform: none !important; box-shadow: none !important; margin: 0 !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body data-mode="page">
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  </svg>
+
+  <header class="resume-toolbar">
+    <div class="resume-toolbar-inner">
+      <div class="toolbar-group">
+        <a href="index.html" class="btn">Back</a>
+        <div class="segmented" role="group" aria-label="Resume view mode">
+          <button type="button" class="segmented-btn" id="btn-mode-reader" aria-pressed="false" onclick="setMode('reader')">Reader</button>
+          <button type="button" class="segmented-btn" id="btn-mode-page" aria-pressed="true" onclick="setMode('page')">A4 page</button>
+        </div>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="icon-btn" id="btn-resume-theme" aria-label="Switch theme" onclick="toggleResumeTheme()">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"/></svg>
+        </button>
+        <button type="button" class="btn" onclick="window.print()">Print</button>
+        <a href="Sanjai_Ram_M_Resume.pdf" download="Sanjai_Ram_M_Resume.pdf" class="btn btn-primary">Download PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="resume-stage">
+    <!-- A4 PAGE VIEW (#sheet) -->
+    <div id="page-view">
+      <div class="sheet-scale-wrap" id="sheet-scale-wrap">
+        <article id="sheet" aria-label="Sanjai Ram M A4 Resume">
+          <header class="sh-header">
+            <div>
+              <h1 class="sh-name">SANJAI RAM M</h1>
+              <div class="sh-title">Data Analyst &amp; Business Intelligence Specialist</div>
+              <div class="sh-avail">Open to Data Analyst &amp; BI Specialist roles &middot; Chennai &middot; Immediate availability</div>
+            </div>
+            <div class="sh-contacts">
+              <div><a href="mailto:sanjairam1179@gmail.com">sanjairam1179@gmail.com</a></div>
+              <div><a href="tel:+919445780179">+91 9445780179</a> &middot; Chennai, Tamil Nadu, India</div>
+              <div>GitHub: <a href="https://github.com/sanj2006-ram" target="_blank" rel="noopener noreferrer">github.com/sanj2006-ram</a></div>
+              <div>LinkedIn: <a href="https://www.linkedin.com/in/sanjai-ram-395627304" target="_blank" rel="noopener noreferrer">linkedin.com/in/sanjai-ram-395627304</a></div>
+              <div>Portfolio: <a href="https://sanjai-analytics.vercel.app" target="_blank" rel="noopener noreferrer">sanjai-analytics.vercel.app</a></div>
+            </div>
+          </header>
+
+          <section class="sh-kpis" aria-label="Key quantified outcomes">
+            <div class="sh-kpi">
+              <div class="sh-kpi-num">12,800</div>
+              <div class="sh-kpi-lbl">Clean 3NF fact rows from 13,198 raw CSV</div>
+            </div>
+            <div class="sh-kpi">
+              <div class="sh-kpi-num">47</div>
+              <div class="sh-kpi-lbl">Documented DAX measures across 3 models</div>
+            </div>
+            <div class="sh-kpi">
+              <div class="sh-kpi-num sh-kpi-num--gold">963.25x</div>
+              <div class="sh-kpi-lbl">Peak speedup (Sales 47.94x, OPEX 154.35x)</div>
+            </div>
+            <div class="sh-kpi">
+              <div class="sh-kpi-num">8.6</div>
+              <div class="sh-kpi-lbl">CGPA &middot; B.Com (CA), 2024&ndash;2027</div>
+            </div>
+          </section>
+
+          <div class="sh-cols">
+            <div class="sh-col">
+              <section class="sh-sec">
+                <h2 class="sh-head">Professional Summary &amp; Competencies</h2>
+                <p>Final-year B.Com (CA) student (CGPA 8.6/10) transforming messy multi-format CSV and Tally Dr/Cr voucher exports into indexed 3NF MySQL/SQLite star schemas, Power Query M ETL pipelines, and 47 documented Power BI DAX measures. Core competencies: Star Schema Modeling, DAX Time Intelligence, SQL CTEs &amp; Window Functions, Financial &amp; Inventory Variance Analysis.</p>
+              </section>
+
+              <section class="sh-sec">
+                <h2 class="sh-head">Experience</h2>
+                <div class="sh-item">
+                  <div class="sh-row">
+                    <span class="sh-strong">Data Analytics &amp; BI Intern &mdash; Izeon Innovative Pvt Ltd</span>
+                    <span class="sh-meta">Dates pending confirmation</span>
+                  </div>
+                  <div class="sh-meta">Chennai, Tamil Nadu, India</div>
+                  <ul class="sh-ul">
+                    <li>Cleaned multi-format spreadsheet and CSV exports using Power Query M toward 3NF MySQL schemas.</li>
+                    <li>Authored Power BI DAX calculated measures and relational star-schema joins under supervision.</li>
+                    <li>Built executive KPI scorecard templates omitting private or confidential company records.</li>
+                  </ul>
+                </div>
+              </section>
+
+              <section class="sh-sec">
+                <h2 class="sh-head">Selected Analytics Projects (Seeded Synthetic Data &middot; SEED=2026)</h2>
+
+                <div class="sh-item">
+                  <div class="sh-row">
+                    <span class="sh-strong">Sales &amp; Revenue Analytics Pipeline</span>
+                    <span class="sh-teal">47.94x Speedup &middot; 18 DAX</span>
+                  </div>
+                  <div class="sh-meta">MySQL 8.0 &middot; SQLite 3 &middot; Power Query M &middot; <a class="sh-link" href="https://github.com/sanj2006-ram/sales-revenue-analytics-pipeline" target="_blank" rel="noopener noreferrer">github.com/sanj2006-ram/sales-revenue-analytics-pipeline</a></div>
+                  <ul class="sh-ul">
+                    <li>Normalized 13,198 messy CSV rows into 12,800 valid 3NF fact rows with 0 dropped valid records and 150 quarantined fault lines.</li>
+                    <li>Engineered 18 DAX measures tracking ₹52.77 Cr net revenue across 12,299 fulfilled orders (+8.03% YoY) verified by 6 passing unit tests.</li>
+                  </ul>
+                </div>
+
+                <div class="sh-item">
+                  <div class="sh-row">
+                    <span class="sh-strong">Departmental OPEX Variance &amp; Budget Allocation Model</span>
+                    <span class="sh-teal">154.35x Speedup &middot; 15 DAX</span>
+                  </div>
+                  <div class="sh-meta">Tally Dr/Cr &middot; MySQL 8.0 &middot; Power Query M &middot; <a class="sh-link" href="https://github.com/sanj2006-ram/opex-variance-budget-allocation" target="_blank" rel="noopener noreferrer">github.com/sanj2006-ram/opex-variance-budget-allocation</a></div>
+                  <ul class="sh-ul">
+                    <li>Reconciled 5,173 Tally Dr/Cr vouchers into 5,038 validated SQL rows totaling ₹11.32 Cr actual vs ₹10.84 Cr budget (+4.44% variance).</li>
+                    <li>Built 15 DAX measures flagging 223 &gt;10% Critical Overrun items verified by 5 passing SQL-vs-DAX unit tests.</li>
+                  </ul>
+                </div>
+
+                <div class="sh-item">
+                  <div class="sh-row">
+                    <span class="sh-strong">Retail Inventory Turnover &amp; Stockout Prevention Engine</span>
+                    <span class="sh-teal">963.25x Speedup &middot; 14 DAX</span>
+                  </div>
+                  <div class="sh-meta">MySQL CTEs &amp; LAG &middot; Safety Stock ROP &middot; <a class="sh-link" href="https://github.com/sanj2006-ram/retail-inventory-stockout-engine" target="_blank" rel="noopener noreferrer">github.com/sanj2006-ram/retail-inventory-stockout-engine</a></div>
+                  <ul class="sh-ul">
+                    <li>Modeled 36,797 raw SKU movements (36,264 valid across 4 stores &times; 24 SKUs) with daily balance CTEs and Pareto ABC window functions.</li>
+                    <li>Quantified 21.76x turnover (16.77 days on hand), 98.96% fill rate, 19 Reorder Alerts, and 2 active stockouts (4 passing unit tests).</li>
+                  </ul>
+                </div>
+              </section>
+            </div>
+
+            <div class="sh-col">
+              <section class="sh-sec">
+                <h2 class="sh-head">Skills</h2>
+                <div class="sh-skill-grp">
+                  <div class="sh-skill-title">BI &amp; Visualization</div>
+                  <div>Power BI, CALCULATE, TOTALYTD, SAMEPERIODLASTYEAR, Power Query M</div>
+                </div>
+                <div class="sh-skill-grp">
+                  <div class="sh-skill-title">Databases &amp; SQL</div>
+                  <div>MySQL 8.0, SQLite 3, 3NF Schema, Window Functions (CTEs &amp; LAG), Python unittest</div>
+                </div>
+                <div class="sh-skill-grp">
+                  <div class="sh-skill-title">Accounting &amp; Operations</div>
+                  <div>MS Excel, Tally Prime, Trial Balance Dr/Cr, OPEX Budget Variance, Safety Stock ROP</div>
+                </div>
+              </section>
+
+              <section class="sh-sec">
+                <h2 class="sh-head">Education</h2>
+                <div class="sh-item">
+                  <div class="sh-strong">B.Com (Computer Applications)</div>
+                  <div class="sh-meta">Guru Nanak College (Autonomous), Chennai</div>
+                  <div class="sh-meta">2024 &ndash; 2027 &middot; CGPA 8.6 / 10</div>
+                </div>
+                <div class="sh-item">
+                  <div class="sh-strong">HSC &amp; SSLC</div>
+                  <div class="sh-meta">Sitadevi Garodia Hindu Vidyalaya, Chennai</div>
+                  <div class="sh-meta">2024 &middot; HSC 85.0% (Distinction)</div>
+                </div>
+              </section>
+
+              <section class="sh-sec">
+                <h2 class="sh-head">Certifications &amp; Training</h2>
+                <div class="sh-meta" style="margin-bottom: 2pt;">Certificate links pending</div>
+                <ul class="sh-ul">
+                  <li>Power BI Data Analyst &mdash; Izeon Innovative</li>
+                  <li>MERN Stack Traineeship</li>
+                  <li>AI &amp; Cybersecurity Fundamentals</li>
+                </ul>
+              </section>
+
+              <section class="sh-sec">
+                <h2 class="sh-head">Portfolio</h2>
+                <div>Live BI Cockpit, DAX simulator &amp; SQL runner: <a class="sh-link" href="https://sanjai-analytics.vercel.app" target="_blank" rel="noopener noreferrer">sanjai-analytics.vercel.app</a></div>
+              </section>
+            </div>
+          </div>
+
+          <footer class="sh-footer">
+            <span>Note: Project metrics derive from seeded synthetic datasets (SEED=2026); private Izeon records omitted.</span>
+            <a href="https://sarveshworks.vercel.app" target="_blank" rel="noopener noreferrer">Maintained &amp; Developed by Sarvesh Works</a>
+          </footer>
+        </article>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE MOBILE READER VIEW -->
+    <div id="reader-view">
+      <section class="rd-card" aria-label="Candidate summary and quick contact">
+        <div>
+          <h1 class="rd-name">Sanjai Ram M</h1>
+          <p class="rd-role">Data Analyst &amp; Business Intelligence Specialist</p>
+          <p class="rd-sub">Open to Data Analyst &amp; BI Specialist roles &middot; Chennai &middot; Immediate availability</p>
+        </div>
+        <div class="rd-actions-grid">
+          <a href="tel:+919445780179" class="btn">Call +91 9445780179</a>
+          <a href="mailto:sanjairam1179@gmail.com" class="btn">Email Sanjai</a>
+          <button type="button" class="btn" onclick="copyText('+91 9445780179', this, 'Phone copied')"><span>Copy phone</span></button>
+          <button type="button" class="btn" onclick="copyText('sanjairam1179@gmail.com', this, 'Email copied')"><span>Copy email</span></button>
+        </div>
+      </section>
+
+      <section class="rd-kpis" aria-label="Key metrics">
+        <div class="rd-kpi-card"><div class="rd-kpi-num mono">12,800</div><div class="rd-kpi-lbl">Clean 3NF rows from 13,198 CSV</div></div>
+        <div class="rd-kpi-card"><div class="rd-kpi-num mono">47</div><div class="rd-kpi-lbl">DAX measures across 3 models</div></div>
+        <div class="rd-kpi-card"><div class="rd-kpi-num rd-kpi-num--gold mono">963.25x</div><div class="rd-kpi-lbl">Peak speedup (47.94x / 154.35x)</div></div>
+        <div class="rd-kpi-card"><div class="rd-kpi-num mono">8.6</div><div class="rd-kpi-lbl">CGPA &middot; B.Com (CA), 2024&ndash;2027</div></div>
+      </section>
+
+      <nav class="rd-chip-bar" aria-label="Resume sections">
+        <a href="#rd-summary" class="rd-chip is-active" data-rd-nav="rd-summary">Summary</a>
+        <a href="#rd-experience" class="rd-chip" data-rd-nav="rd-experience">Experience</a>
+        <a href="#rd-projects" class="rd-chip" data-rd-nav="rd-projects">Projects</a>
+        <a href="#rd-skills" class="rd-chip" data-rd-nav="rd-skills">Skills</a>
+        <a href="#rd-education" class="rd-chip" data-rd-nav="rd-education">Education</a>
+        <a href="#rd-certs" class="rd-chip" data-rd-nav="rd-certs">Certifications</a>
+        <button type="button" class="rd-chip" id="btn-expand-all" aria-pressed="false" onclick="toggleExpandAll(this)">Expand all</button>
+      </nav>
+
+      <article class="rd-card rd-section" id="rd-summary">
+        <button type="button" class="rd-acc-btn" aria-expanded="true" aria-controls="panel-rd-summary" onclick="toggleSection(this)">
+          <span>Professional Summary</span>
+          <span class="rd-acc-chev" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="rd-acc-panel is-open" id="panel-rd-summary" aria-hidden="false">
+          <div class="rd-acc-inner"><div class="rd-acc-body">
+            <p class="rd-sub">Final-year B.Com (CA) student (CGPA 8.6/10) transforming multi-format CSV and Tally Dr/Cr voucher exports into indexed 3NF MySQL/SQLite star schemas, Power Query M ETL pipelines, and 47 documented Power BI DAX measures.</p>
+          </div></div>
+        </div>
+      </article>
+
+      <article class="rd-card rd-section" id="rd-experience">
+        <button type="button" class="rd-acc-btn" aria-expanded="true" aria-controls="panel-rd-experience" onclick="toggleSection(this)">
+          <span>Experience</span>
+          <span class="rd-acc-chev" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="rd-acc-panel is-open" id="panel-rd-experience" aria-hidden="false">
+          <div class="rd-acc-inner"><div class="rd-acc-body">
+            <div><strong>Data Analytics &amp; BI Intern &mdash; Izeon Innovative Pvt Ltd</strong></div>
+            <div class="rd-sub">Chennai, India &middot; Dates pending confirmation</div>
+            <ul class="rd-ul">
+              <li>Cleaned multi-format spreadsheet and CSV exports with Power Query M toward 3NF MySQL schemas.</li>
+              <li>Authored Power BI DAX measures and relational star-schema joins under supervision.</li>
+              <li>Built executive KPI scorecard templates omitting private company records.</li>
+            </ul>
+          </div></div>
+        </div>
+      </article>
+
+      <article class="rd-card rd-section" id="rd-projects">
+        <button type="button" class="rd-acc-btn" aria-expanded="false" aria-controls="panel-rd-projects" onclick="toggleSection(this)">
+          <span>Selected Analytics Projects (3)</span>
+          <span class="rd-acc-chev" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="rd-acc-panel" id="panel-rd-projects" aria-hidden="true">
+          <div class="rd-acc-inner"><div class="rd-acc-body">
+            <div class="rd-sub">Synthetic datasets generated via seeded scripts (SEED=2026).</div>
+
+            <div class="rd-project-nested">
+              <button type="button" class="rd-acc-btn" aria-expanded="false" aria-controls="proj-1" onclick="toggleSection(this)">
+                <span class="rd-proj-closed-meta">
+                  <span>Sales &amp; Revenue Analytics Pipeline<br><small class="rd-sub">MySQL 8.0 &middot; PQ M &middot; 18 DAX</small></span>
+                  <span class="rd-metric mono">47.94x</span>
+                </span>
+              </button>
+              <div class="rd-acc-panel" id="proj-1" aria-hidden="true">
+                <div class="rd-acc-inner"><div class="rd-acc-body">
+                  <ul class="rd-ul">
+                    <li>Normalized 13,198 messy CSV rows into 12,800 valid 3NF rows (0 drops, 150 fault lines quarantined).</li>
+                    <li>Tracked ₹52.77 Cr net revenue across 12,299 fulfilled orders (+8.03% YoY), 6 passing unit tests.</li>
+                  </ul>
+                  <a class="rd-link" href="https://github.com/sanj2006-ram/sales-revenue-analytics-pipeline" target="_blank" rel="noopener noreferrer">Open GitHub Repository</a>
+                </div></div>
+              </div>
+            </div>
+
+            <div class="rd-project-nested">
+              <button type="button" class="rd-acc-btn" aria-expanded="false" aria-controls="proj-2" onclick="toggleSection(this)">
+                <span class="rd-proj-closed-meta">
+                  <span>OPEX Variance &amp; Budget Allocation Model<br><small class="rd-sub">Tally Dr/Cr &middot; MySQL 8.0 &middot; 15 DAX</small></span>
+                  <span class="rd-metric mono">154.35x</span>
+                </span>
+              </button>
+              <div class="rd-acc-panel" id="proj-2" aria-hidden="true">
+                <div class="rd-acc-inner"><div class="rd-acc-body">
+                  <ul class="rd-ul">
+                    <li>Reconciled 5,173 Tally Dr/Cr vouchers into 5,038 SQL rows (₹11.32 Cr actual vs ₹10.84 Cr budget).</li>
+                    <li>Flagged 223 &gt;10% Critical Overrun items verified by 5 passing unit tests.</li>
+                  </ul>
+                  <a class="rd-link" href="https://github.com/sanj2006-ram/opex-variance-budget-allocation" target="_blank" rel="noopener noreferrer">Open GitHub Repository</a>
+                </div></div>
+              </div>
+            </div>
+
+            <div class="rd-project-nested">
+              <button type="button" class="rd-acc-btn" aria-expanded="false" aria-controls="proj-3" onclick="toggleSection(this)">
+                <span class="rd-proj-closed-meta">
+                  <span>Retail Inventory &amp; Stockout Engine<br><small class="rd-sub">MySQL CTEs &middot; ROP &middot; 14 DAX</small></span>
+                  <span class="rd-metric mono">963.25x</span>
+                </span>
+              </button>
+              <div class="rd-acc-panel" id="proj-3" aria-hidden="true">
+                <div class="rd-acc-inner"><div class="rd-acc-body">
+                  <ul class="rd-ul">
+                    <li>Modeled 36,797 SKU movements (36,264 valid across 4 stores &times; 24 SKUs) with LAG window CTEs.</li>
+                    <li>Quantified 21.76x turnover (16.77 days on hand), 98.96% fill rate, 19 Reorder Alerts (4 unit tests).</li>
+                  </ul>
+                  <a class="rd-link" href="https://github.com/sanj2006-ram/retail-inventory-stockout-engine" target="_blank" rel="noopener noreferrer">Open GitHub Repository</a>
+                </div></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <article class="rd-card rd-section" id="rd-skills">
+        <button type="button" class="rd-acc-btn" aria-expanded="false" aria-controls="panel-rd-skills" onclick="toggleSection(this)">
+          <span>Skills</span>
+          <span class="rd-acc-chev" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="rd-acc-panel" id="panel-rd-skills" aria-hidden="true">
+          <div class="rd-acc-inner"><div class="rd-acc-body">
+            <div><strong>BI &amp; Visualization:</strong> <span class="rd-sub">Power BI, CALCULATE, TOTALYTD, SAMEPERIODLASTYEAR, Power Query M</span></div>
+            <div><strong>Databases &amp; SQL:</strong> <span class="rd-sub">MySQL 8.0, SQLite 3, 3NF Schema, CTEs &amp; LAG, Python unittest</span></div>
+            <div><strong>Accounting &amp; Operations:</strong> <span class="rd-sub">MS Excel, Tally Prime, Trial Balance Dr/Cr, Safety Stock ROP</span></div>
+          </div></div>
+        </div>
+      </article>
+
+      <article class="rd-card rd-section" id="rd-education">
+        <button type="button" class="rd-acc-btn" aria-expanded="false" aria-controls="panel-rd-education" onclick="toggleSection(this)">
+          <span>Education</span>
+          <span class="rd-acc-chev" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="rd-acc-panel" id="panel-rd-education" aria-hidden="true">
+          <div class="rd-acc-inner"><div class="rd-acc-body">
+            <div><strong>B.Com (Computer Applications)</strong><div class="rd-sub">Guru Nanak College (Autonomous), Chennai &middot; 2024&ndash;2027 &middot; CGPA 8.6 / 10</div></div>
+            <div><strong>Higher Secondary (HSC) &amp; SSLC</strong><div class="rd-sub">Sitadevi Garodia Hindu Vidyalaya, Chennai &middot; 2024 &middot; HSC 85.0% (Distinction)</div></div>
+          </div></div>
+        </div>
+      </article>
+
+      <article class="rd-card rd-section" id="rd-certs">
+        <button type="button" class="rd-acc-btn" aria-expanded="false" aria-controls="panel-rd-certs" onclick="toggleSection(this)">
+          <span>Certifications &amp; Training</span>
+          <span class="rd-acc-chev" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="rd-acc-panel" id="panel-rd-certs" aria-hidden="true">
+          <div class="rd-acc-inner"><div class="rd-acc-body">
+            <div class="rd-sub">Certificate links pending</div>
+            <ul class="rd-ul">
+              <li>Power BI Data Analyst &mdash; Izeon Innovative</li>
+              <li>MERN Stack Traineeship</li>
+              <li>AI &amp; Cybersecurity Fundamentals</li>
+            </ul>
+            <div>Portfolio: <a class="rd-link" href="index.html">sanjai-analytics.vercel.app</a></div>
+          </div></div>
+        </div>
+      </article>
+
+      <footer class="rd-card">
+        <div class="rd-sub">Synthetic dataset note: Project benchmarks use seeded scripts (SEED=2026); private employer records omitted.</div>
+        <div><a class="rd-link" href="https://sarveshworks.vercel.app" target="_blank" rel="noopener noreferrer">Maintained &amp; Developed by Sarvesh Works</a></div>
+      </footer>
+    </div>
+  </main>
+
+  <div class="reader-dock" role="region" aria-label="Resume quick actions">
+    <a href="mailto:sanjairam1179@gmail.com" class="btn">Email</a>
+    <a href="tel:+919445780179" class="btn">Call</a>
+    <a href="Sanjai_Ram_M_Resume.pdf" download="Sanjai_Ram_M_Resume.pdf" class="btn btn-primary">Download PDF</a>
+  </div>
+
+  <div id="toast" class="toast-pill" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._tid);
+        t._tid = setTimeout(function () { t.classList.remove('show'); }, 2000);
+      }
+
+      window.copyText = function (val, btn, msg) {
+        var done = function () {
+          showToast(msg);
+          var sp = btn && btn.querySelector('span');
+          if (sp) {
+            var o = sp.textContent;
+            sp.textContent = 'Copied';
+            setTimeout(function () { sp.textContent = o; }, 1500);
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(done).catch(done);
+        } else { done(); }
+      };
+
+      window.toggleResumeTheme = function () {
+        var next = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('sa_theme', next); } catch (e) {}
+      };
+
+      function scaleSheet() {
+        var sheet = document.getElementById('sheet');
+        var wrap = document.getElementById('sheet-scale-wrap');
+        if (!sheet || !wrap) return;
+        wrap.style.height = '';
+        sheet.style.transform = '';
+        var avail = Math.max(260, wrap.parentElement ? (wrap.parentElement.clientWidth - 32) : wrap.clientWidth);
+        var naturalW = sheet.offsetWidth || 794;
+        var scale = Math.min(1, avail / naturalW);
+        if (scale < 0.999) {
+          sheet.style.transform = 'scale(' + scale.toFixed(4) + ')';
+          wrap.style.width = Math.floor(naturalW * scale) + 'px';
+          wrap.style.height = Math.ceil(sheet.offsetHeight * scale) + 'px';
+        } else {
+          wrap.style.width = '';
+          wrap.style.height = '';
+        }
+      }
+
+      window.setMode = function (mode) {
+        document.body.setAttribute('data-mode', mode);
+        var bR = document.getElementById('btn-mode-reader');
+        var bP = document.getElementById('btn-mode-page');
+        if (bR) bR.setAttribute('aria-pressed', mode === 'reader' ? 'true' : 'false');
+        if (bP) bP.setAttribute('aria-pressed', mode === 'page' ? 'true' : 'false');
+        if (mode === 'page') setTimeout(scaleSheet, 10);
+      };
+
+      window.toggleSection = function (btn, forceOpen) {
+        var pid = btn && btn.getAttribute('aria-controls');
+        var panel = pid && document.getElementById(pid);
+        if (!panel) return;
+        var open = typeof forceOpen === 'boolean' ? forceOpen : !panel.classList.contains('is-open');
+        panel.classList.toggle('is-open', open);
+        panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+
+      window.toggleExpandAll = function (chipBtn) {
+        var openAll = chipBtn.getAttribute('aria-pressed') !== 'true';
+        chipBtn.setAttribute('aria-pressed', openAll ? 'true' : 'false');
+        chipBtn.textContent = openAll ? 'Collapse all' : 'Expand all';
+        document.querySelectorAll('#reader-view .rd-acc-btn').forEach(function (b) {
+          window.toggleSection(b, openAll);
+        });
+      };
+
+      document.querySelectorAll('.rd-chip[data-rd-nav]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var targetId = chip.getAttribute('data-rd-nav');
+          var sec = document.getElementById(targetId);
+          var accBtn = sec && sec.querySelector('.rd-acc-btn');
+          if (accBtn) window.toggleSection(accBtn, true);
+          document.querySelectorAll('.rd-chip[data-rd-nav]').forEach(function (c) {
+            c.classList.toggle('is-active', c === chip);
+          });
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          var vis = entries.filter(function (en) { return en.isIntersecting; });
+          if (!vis.length) return;
+          vis.sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
+          var id = vis[0].target.id;
+          document.querySelectorAll('.rd-chip[data-rd-nav]').forEach(function (c) {
+            var act = c.getAttribute('data-rd-nav') === id;
+            c.classList.toggle('is-active', act);
+            if (act && c.scrollIntoView) {
+              try { c.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+            }
+          });
+        }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.4] });
+        document.querySelectorAll('#reader-view .rd-section').forEach(function (s) { obs.observe(s); });
+      }
+
+      var params = new URLSearchParams(window.location.search || '');
+      var qView = params.get('view');
+      var initialMode = (qView === 'page' || qView === 'reader') ? qView : (window.innerWidth < 900 ? 'reader' : 'page');
+      window.setMode(initialMode);
+      window.addEventListener('resize', scaleSheet);
+    })();
+  </script>
+</body>
+</html>
