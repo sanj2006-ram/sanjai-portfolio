@@ -54,6 +54,10 @@ h1, h2, h3, h4, p, ul {
   margin: 0;
 }
 
+strong, b, th {
+  font-weight: var(--fw-medium);
+}
+
 ul {
   padding-left: var(--s-16);
 }
@@ -2484,6 +2488,13 @@ html.is-repeat .ql-overlay {
   .print-resume-only {
     display: block !important;
     padding: 0;
+  }
+
+  .print-resume-name {
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+    font-weight: var(--fw-medium);
+    margin-bottom: var(--s-4);
   }
 
   .dossier-section {
