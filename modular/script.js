@@ -83,10 +83,28 @@
   /* --------------------------------------------------------------------------
      3. NAVIGATION, SMOOTH SCROLL & INTERSECTIONOBSERVER SCROLL-SPY
      -------------------------------------------------------------------------- */
+  function announce(msg) {
+    var region = document.getElementById('sa-live-announcer');
+    if (region) region.textContent = msg || '';
+  }
+
   function setActiveNav(sectionId) {
+    var activeIdx = SECTIONS.indexOf(sectionId);
+    if (activeIdx < 0) activeIdx = 0;
+
+    var nav = document.getElementById('rail-stepper-nav');
+    if (nav) {
+      var progress = SECTIONS.length > 1 ? (activeIdx / (SECTIONS.length - 1)) : 0;
+      nav.style.setProperty('--nav-progress', String(progress));
+    }
+
     document.querySelectorAll('[data-nav]').forEach(function (link) {
-      var active = link.getAttribute('data-nav') === sectionId;
+      var linkSec = link.getAttribute('data-nav');
+      var linkIdx = SECTIONS.indexOf(linkSec);
+      var active = linkSec === sectionId;
+      var passed = linkIdx !== -1 && linkIdx < activeIdx;
       link.classList.toggle('is-active', active);
+      link.classList.toggle('is-passed', passed);
       if (active) {
         link.setAttribute('aria-current', 'true');
         if (link.classList.contains('mobile-nav-pill') && link.scrollIntoView) {
@@ -99,6 +117,51 @@
       }
     });
   }
+
+  function initISTClock() {
+    function renderIST() {
+      var txt = '--:-- IST local time';
+      try {
+        var fmt = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        });
+        txt = fmt.format(new Date()) + ' IST local time';
+      } catch (e) {}
+      var r = document.getElementById('rail-ist-clock');
+      var m = document.getElementById('mobile-ist-clock');
+      if (r) r.textContent = txt;
+      if (m) m.textContent = txt;
+    }
+    renderIST();
+    setInterval(renderIST, 30000);
+  }
+
+  window.toggleFooterDisclosure = function (kind) {
+    var kinds = ['privacy', 'terms'];
+    var target = document.getElementById('footer-disclosure-' + kind);
+    if (!target) return;
+    var wasOpen = target.classList.contains('is-open');
+
+    kinds.forEach(function (k) {
+      var panel = document.getElementById('footer-disclosure-' + k);
+      var trigger = document.getElementById('btn-footer-' + k);
+      var shouldOpen = (k === kind) && !wasOpen;
+      if (panel) {
+        panel.classList.toggle('is-open', shouldOpen);
+        panel.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
+        panel.querySelectorAll('button, a').forEach(function (el) {
+          el.setAttribute('tabindex', shouldOpen ? '0' : '-1');
+        });
+      }
+      if (trigger) {
+        trigger.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      }
+    });
+    announce(wasOpen ? (kind + ' disclosure closed') : (kind + ' disclosure expanded'));
+  };
 
   var manualNavLockUntil = 0;
 
@@ -941,6 +1004,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     deckTrack = document.getElementById('deck-track');
     initTheme();
+    initISTClock();
     initLoadingExperience();
     initScrollSpy();
     initRevealsAndCounters();

@@ -242,11 +242,14 @@
   <header class="mobile-topbar" role="banner">
     <div class="mobile-topbar-row">
       <a href="#results" class="mobile-brand-lockup" aria-label="Sanjai Analytics Home">
-        <span class="rail-avatar-btn" aria-hidden="true">
-          <picture>
-            <source type="image/webp" srcset="assets/portrait-480.webp 480w, assets/portrait-768.webp 768w, assets/portrait-1200.webp 1200w" sizes="40px">
-            <img src="assets/portrait.jpg" alt="" class="rail-avatar-img" width="40" height="50">
-          </picture>
+        <span class="rail-avatar-btn rail-avatar-btn--sm" aria-hidden="true">
+          <span class="rail-avatar-frame">
+            <picture>
+              <source type="image/webp" srcset="assets/portrait-480.webp 480w, assets/portrait-768.webp 768w, assets/portrait-1200.webp 1200w" sizes="40px">
+              <img src="assets/portrait.jpg" alt="" class="rail-avatar-img" width="40" height="50">
+            </picture>
+          </span>
+          <span class="avatar-gold-tick" aria-hidden="true"></span>
         </span>
         <span class="mobile-brand-text">Sanjai Ram M</span>
       </a>
@@ -276,13 +279,16 @@
 
       <!-- STICKY LEFT RAIL (>= 1024px) -->
       <aside class="v2-rail" aria-label="Candidate profile and navigation">
-        <!-- Row 1: 40px Avatar + Theme Toggle on same row -->
+        <!-- Row 1: 60x75 Avatar (4:5, radius 12, gold corner tick) + Theme Toggle on same row -->
         <div class="rail-top-row">
           <button type="button" class="rail-avatar-btn" onclick="window.openAvatarModal()" aria-label="Open candidate portrait">
-            <picture>
-              <source type="image/webp" srcset="assets/portrait-480.webp 480w, assets/portrait-768.webp 768w, assets/portrait-1200.webp 1200w" sizes="40px">
-              <img src="assets/portrait.jpg" alt="Sanjai Ram M" class="rail-avatar-img" width="40" height="50" fetchpriority="high">
-            </picture>
+            <span class="rail-avatar-frame">
+              <picture>
+                <source type="image/webp" srcset="assets/portrait-480.webp 480w, assets/portrait-768.webp 768w, assets/portrait-1200.webp 1200w" sizes="60px">
+                <img src="assets/portrait.jpg" alt="Sanjai Ram M" class="rail-avatar-img" width="60" height="75" fetchpriority="high">
+              </picture>
+            </span>
+            <span class="avatar-gold-tick" aria-hidden="true"></span>
           </button>
           <button type="button" class="icon-btn" id="btn-theme-toggle" title="Switch theme" aria-label="Switch to Light Mode" onclick="window.toggleTheme()">
             <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"/></svg>
@@ -290,13 +296,16 @@
           </button>
         </div>
 
-        <!-- Row 2: Status Pill -->
-        <div class="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Available &middot; Chennai</span>
+        <!-- Row 2: Status Pill + Live Asia/Kolkata Clock -->
+        <div class="rail-status-group">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available &middot; Chennai</span>
+          </div>
+          <p class="rail-clock mono" id="rail-ist-clock">--:-- IST local time</p>
         </div>
 
-        <!-- Rows 3-5: Name, Role, Pitch -->
+        <!-- Rows 3-5: Name, Gold Role, Pitch -->
         <div class="rail-identity">
           <h1 class="rail-name">Sanjai Ram M</h1>
           <p class="rail-role">Data Analyst &amp; BI Specialist</p>
@@ -305,35 +314,42 @@
           Final-year B.Com (CA) student (CGPA 8.6) engineering 3NF SQL pipelines, Power Query M ETL, and 47 documented DAX measures.
         </p>
 
-        <!-- Row 6: Six Navigation Rows (32px, Gold Marker) -->
-        <nav class="rail-nav" aria-label="Primary sections">
-          <a href="#results" class="nav-link is-active" data-nav="results" aria-current="true">
-            <span class="nav-marker-slot" aria-hidden="true"><span class="nav-marker-bar"></span></span>
-            <span>Selected results</span>
+        <!-- Row 6: Six Stepper Navigation Rows (32px, Gold Progress Line + Dots + 01-06) -->
+        <nav class="rail-nav" id="rail-stepper-nav" aria-label="Primary sections" style="--nav-progress: 0;">
+          <div class="rail-nav-track" aria-hidden="true"><span class="rail-nav-fill" id="rail-nav-fill"></span></div>
+          <a href="#results" class="nav-link is-active" data-nav="results" data-step="0" aria-current="true">
+            <span class="nav-marker-slot" aria-hidden="true"><span class="nav-step-dot"></span></span>
+            <span class="nav-link-text">Selected results</span>
+            <span class="nav-step-num mono" aria-hidden="true">01</span>
           </a>
-          <a href="#projects" class="nav-link" data-nav="projects">
-            <span class="nav-marker-slot" aria-hidden="true"><span class="nav-marker-bar"></span></span>
-            <span>Projects</span>
+          <a href="#projects" class="nav-link" data-nav="projects" data-step="1">
+            <span class="nav-marker-slot" aria-hidden="true"><span class="nav-step-dot"></span></span>
+            <span class="nav-link-text">Projects</span>
+            <span class="nav-step-num mono" aria-hidden="true">02</span>
           </a>
-          <a href="#cockpit" class="nav-link" data-nav="cockpit">
-            <span class="nav-marker-slot" aria-hidden="true"><span class="nav-marker-bar"></span></span>
-            <span>Cockpit</span>
+          <a href="#cockpit" class="nav-link" data-nav="cockpit" data-step="2">
+            <span class="nav-marker-slot" aria-hidden="true"><span class="nav-step-dot"></span></span>
+            <span class="nav-link-text">Cockpit</span>
+            <span class="nav-step-num mono" aria-hidden="true">03</span>
           </a>
-          <a href="#experience" class="nav-link" data-nav="experience">
-            <span class="nav-marker-slot" aria-hidden="true"><span class="nav-marker-bar"></span></span>
-            <span>Experience</span>
+          <a href="#experience" class="nav-link" data-nav="experience" data-step="3">
+            <span class="nav-marker-slot" aria-hidden="true"><span class="nav-step-dot"></span></span>
+            <span class="nav-link-text">Experience</span>
+            <span class="nav-step-num mono" aria-hidden="true">04</span>
           </a>
-          <a href="#skills" class="nav-link" data-nav="skills">
-            <span class="nav-marker-slot" aria-hidden="true"><span class="nav-marker-bar"></span></span>
-            <span>Skills</span>
+          <a href="#skills" class="nav-link" data-nav="skills" data-step="4">
+            <span class="nav-marker-slot" aria-hidden="true"><span class="nav-step-dot"></span></span>
+            <span class="nav-link-text">Skills</span>
+            <span class="nav-step-num mono" aria-hidden="true">05</span>
           </a>
-          <a href="#contact" class="nav-link" data-nav="contact">
-            <span class="nav-marker-slot" aria-hidden="true"><span class="nav-marker-bar"></span></span>
-            <span>Contact</span>
+          <a href="#contact" class="nav-link" data-nav="contact" data-step="5">
+            <span class="nav-marker-slot" aria-hidden="true"><span class="nav-step-dot"></span></span>
+            <span class="nav-link-text">Contact</span>
+            <span class="nav-step-num mono" aria-hidden="true">06</span>
           </a>
         </nav>
 
-        <!-- Row 7-8: Download resume (Primary) + Email me + 3 Icon Buttons -->
+        <!-- Row 7-8: Download resume (Primary) + Email me + 4 Icon Buttons + Ctrl K hint -->
         <div class="rail-actions">
           <button type="button" class="btn btn-primary" id="btn-download-resume" onclick="window.handleResumeDownload(this)">
             <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
@@ -357,6 +373,7 @@
               <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
             </button>
           </div>
+          <p class="rail-shortcut-hint"><kbd class="kbd-hint mono">Ctrl K</kbd><span>Search and jump</span></p>
         </div>
       </aside>
 
@@ -365,9 +382,12 @@
 
         <!-- Mobile Profile Card (< 1024px) -->
         <section class="card mobile-profile-card" aria-label="Candidate overview">
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Available &middot; Chennai, India</span>
+          <div class="rail-status-group">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Available &middot; Chennai, India</span>
+            </div>
+            <p class="rail-clock mono" id="mobile-ist-clock">--:-- IST local time</p>
           </div>
           <p class="rail-role">Data Analyst &amp; BI Specialist &middot; B.Com (CA), CGPA <span class="mono">8.6</span></p>
           <p class="rail-pitch">
@@ -849,20 +869,47 @@ CALCULATE(
           </article>
         </section>
 
-        <!-- SINGLE SITE FOOTER (Min 48px Height, Mandatory Credit Intact) -->
+        <!-- SINGLE SITE FOOTER (Min 48px Height, Inline Disclosures, Mandatory Credit Intact) -->
         <footer class="v2-footer" id="sw-footer-colophon" role="contentinfo">
-          <div class="footer-left">
-            <span>&copy; 2026 Sanjai Ram M &middot; Chennai, India</span>
-            <span aria-hidden="true">&middot;</span>
-            <button type="button" class="footer-link" onclick="window.openPrivacyModal()">Privacy Policy</button>
-            <span aria-hidden="true">&middot;</span>
-            <button type="button" class="footer-link" onclick="window.openTermsModal()">Terms &amp; Conditions</button>
+          <div class="footer-disclosure" id="footer-disclosure-privacy" aria-hidden="true">
+            <div class="footer-disclosure-inner">
+              <div class="footer-disclosure-card">
+                <div class="footer-disclosure-head">
+                  <h3 class="footer-disclosure-title">Privacy Policy</h3>
+                  <button type="button" class="btn btn-secondary" onclick="window.toggleFooterDisclosure('privacy')" tabindex="-1">Close</button>
+                </div>
+                <p><strong>Data Processing (DPDP Act, 2023):</strong> Inquiries use your email client directly without backend tracking databases. Only essential storage (<code>sa_theme</code>, <code>sa_cookie_consent</code>, <code>sa_intro_seen</code>) is kept locally in your browser.</p>
+              </div>
+            </div>
           </div>
-          <a id="sw-credit-anchor" href="https://sarveshworks.vercel.app" target="_blank" rel="noopener noreferrer" class="sw-credit-link">
-            <svg class="sw-credit-mark" aria-hidden="true"><use href="#icon-sw-mark"/></svg>
-            <span>Maintained &amp; Developed by Sarvesh Works</span>
-          </a>
+
+          <div class="footer-disclosure" id="footer-disclosure-terms" aria-hidden="true">
+            <div class="footer-disclosure-inner">
+              <div class="footer-disclosure-card">
+                <div class="footer-disclosure-head">
+                  <h3 class="footer-disclosure-title">Terms &amp; Conditions</h3>
+                  <button type="button" class="btn btn-secondary" onclick="window.toggleFooterDisclosure('terms')" tabindex="-1">Close</button>
+                </div>
+                <p><strong>Simulated Data &amp; Use:</strong> All portfolio metrics, SQL outputs, and charts use synthetic datasets generated via seeded scripts (<code>SEED=2026</code>) and do not represent live employer or Izeon Innovative Pvt Ltd records. You may view or print the <strong>Resume</strong> for hiring evaluation. Indian law (Chennai jurisdiction).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="v2-footer-bar">
+            <div class="footer-left">
+              <span>&copy; 2026 Sanjai Ram M &middot; Chennai, India</span>
+              <span aria-hidden="true">&middot;</span>
+              <button type="button" class="footer-link" id="btn-footer-privacy" aria-expanded="false" aria-controls="footer-disclosure-privacy" onclick="window.toggleFooterDisclosure('privacy', this)">Privacy Policy</button>
+              <span aria-hidden="true">&middot;</span>
+              <button type="button" class="footer-link" id="btn-footer-terms" aria-expanded="false" aria-controls="footer-disclosure-terms" onclick="window.toggleFooterDisclosure('terms', this)">Terms &amp; Conditions</button>
+            </div>
+            <a id="sw-credit-anchor" href="https://sarveshworks.vercel.app" target="_blank" rel="noopener noreferrer" class="sw-credit-link">
+              <svg class="sw-credit-mark" aria-hidden="true"><use href="#icon-sw-mark"/></svg>
+              <span>Maintained &amp; Developed by Sarvesh Works</span>
+            </a>
+          </div>
         </footer>
+        <div id="sa-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
       </main>
     </div>
   </div>
