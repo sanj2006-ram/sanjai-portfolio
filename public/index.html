@@ -227,7 +227,7 @@
   --focus-ring: 0 0 0 2px var(--primary);
   --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.36);
   --shadow-elevated: 0 12px 28px rgba(0, 0, 0, 0.48);
-  --grid-dot: rgba(245, 241, 236, 0.04);
+  --grid-dot: var(--border-strong);
 
   /* Compatibility Aliases */
   --bg-canvas: var(--bg);
@@ -280,6 +280,7 @@
   --lh-title: 20px;
   --fs-display: 20px;
   --lh-display: 24px;
+  --lh-hero: 28px;
   --fw-regular: 400;
   --fw-medium: 500;
 
@@ -290,6 +291,7 @@
   --s-16: 16px;
   --s-24: 24px;
   --s-32: 32px;
+  --s-40: 40px;
   --s-48: 48px;
 
   /* Radii & Borders */
@@ -338,7 +340,7 @@
   --focus-ring: 0 0 0 2px var(--primary);
   --card-shadow: 0 4px 16px rgba(28, 25, 23, 0.05);
   --shadow-elevated: 0 10px 24px rgba(28, 25, 23, 0.09);
-  --grid-dot: rgba(28, 25, 23, 0.045);
+  --grid-dot: var(--border-strong);
 
   --accent-green-border: rgba(21, 128, 61, 0.25);
 
@@ -369,7 +371,7 @@ body {
   margin: 0;
   background-color: var(--bg);
   background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: var(--s-24) var(--s-24);
+  background-size: var(--s-16) var(--s-16);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--fs-body);

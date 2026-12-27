@@ -20,7 +20,7 @@ body {
   margin: 0;
   background-color: var(--bg);
   background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: var(--s-24) var(--s-24);
+  background-size: var(--s-16) var(--s-16);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
