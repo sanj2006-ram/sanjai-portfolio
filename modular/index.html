@@ -1174,6 +1174,14 @@ CALCULATE(
           <div><div class="palette-item-title">Switch theme</div><div class="palette-item-sub">Toggle Dark and Light modes</div></div>
           <span class="tag">Theme</span>
         </button>
+        <button type="button" class="palette-item" onclick="window.closeModal('modal-command-palette'); window.handleResumeDownload(document.getElementById('btn-download-resume'));">
+          <div><div class="palette-item-title">Download resume</div><div class="palette-item-sub">Open print/PDF view</div></div>
+          <span class="tag">PDF</span>
+        </button>
+        <button type="button" class="palette-item" onclick="window.closeModal('modal-command-palette'); window.copyContactValue('sanjairam1179@gmail.com', document.getElementById('btn-copy-email'), 'Email address copied');">
+          <div><div class="palette-item-title">Copy email</div><div class="palette-item-sub">sanjairam1179@gmail.com</div></div>
+          <span class="tag">Copy</span>
+        </button>
       </div>
     </div>
   </div>

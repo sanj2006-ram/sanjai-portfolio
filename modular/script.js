@@ -69,6 +69,7 @@
       localStorage.setItem('sa_theme', next);
     } catch (e) {}
     updateThemeUI(next);
+    announce('Switched to ' + next + ' theme');
 
     // Replay chart bar growth animation on theme toggle
     if (!REDUCED_MOTION) {
@@ -323,15 +324,16 @@
     trackEvent('resume_download', { source: btn.id || 'action-bar' });
 
     setTimeout(function () {
-      if (labelEl) labelEl.textContent = 'Downloaded';
+      if (labelEl) labelEl.textContent = 'Ready';
       window.printResume();
       window.showToast('Resume print/PDF dialog opened');
+      announce('Resume PDF ready');
 
       setTimeout(function () {
         if (labelEl) labelEl.textContent = originalText;
         btn.removeAttribute('aria-busy');
         btn.style.width = '';
-      }, 2100);
+      }, 2600);
     }, 500);
   };
 
@@ -456,6 +458,133 @@
     });
   }
 
+    var BENCHMARK_MODES = {
+      speedup: {
+        sales: { scale: 0.563, label: '47.94x speedup' },
+        opex: { scale: 0.734, label: '154.35x speedup' },
+        inventory: { scale: 1, label: '963.25x speedup' }
+      },
+      volume: {
+        sales: { scale: 0.359, label: '13,198 rows' },
+        opex: { scale: 0.141, label: '5,173 vouchers' },
+        inventory: { scale: 1, label: '36,797 movements' }
+      }
+    };
+
+    window.setBenchmarkMode = function (mode, btn) {
+      var card = document.getElementById('benchmarks-card');
+      var cfg = BENCHMARK_MODES[mode];
+      if (!card || !cfg) return;
+      card.setAttribute('data-mode', mode);
+      card.querySelectorAll('.segmented-btn').forEach(function (b) {
+        var active = b.getAttribute('data-bench') === mode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      ['sales', 'opex', 'inventory'].forEach(function (k) {
+        var bar = document.getElementById('bench-bar-' + k);
+        var val = document.getElementById('bench-val-' + k);
+        if (bar) bar.style.setProperty('--bench-scale', String(cfg[k].scale));
+        if (val) val.textContent = cfg[k].label;
+      });
+      announce('Benchmarks switched to ' + mode + ' view');
+    };
+
+    window.toggleCaseStudy = function (key, triggerEl) {
+      var panel = document.getElementById('cs-panel-' + key);
+      if (!panel) return;
+      var willOpen = !panel.classList.contains('is-open');
+      panel.classList.toggle('is-open', willOpen);
+      panel.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+      if (triggerEl) {
+        triggerEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        var lbl = triggerEl.querySelector('.btn-label');
+        if (lbl) lbl.textContent = willOpen ? 'Hide case study' : 'Case study';
+      }
+      announce(key + ' case study ' + (willOpen ? 'expanded' : 'collapsed'));
+    };
+
+    window.toggleExperienceResponsibilities = function (btn) {
+      var panel = document.getElementById('exp-resp-accordion');
+      if (!panel) return;
+      var willOpen = !panel.classList.contains('is-open');
+      panel.classList.toggle('is-open', willOpen);
+      panel.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+      if (btn) {
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        var lbl = btn.querySelector('.btn-label');
+        if (lbl) lbl.textContent = willOpen ? 'Hide responsibilities' : 'Show responsibilities';
+      }
+      announce('Internship responsibilities ' + (willOpen ? 'expanded' : 'collapsed'));
+    };
+
+    var PROJECT_TITLES = {
+      sales: 'Sales Pipeline',
+      opex: 'OPEX Variance',
+      inventory: 'Inventory Engine'
+    };
+
+    function initSkillLinking() {
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.skill-chip'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.project-linkable[data-project]'));
+      var status = document.getElementById('skills-match-status');
+      if (!chips.length || !cards.length) return;
+
+      var pinnedChip = null;
+
+      function applyMatch(chip) {
+        if (!chip) {
+          cards.forEach(function (c) {
+            c.classList.remove('is-dimmed', 'is-linked-highlight');
+          });
+          if (status) status.textContent = 'Hover, focus, or click a skill chip to highlight matching projects.';
+          return;
+        }
+        var raw = (chip.getAttribute('data-projects') || '').split(',').filter(Boolean);
+        var names = raw.map(function (k) { return PROJECT_TITLES[k] || k; });
+        cards.forEach(function (c) {
+          var proj = c.getAttribute('data-project');
+          var matched = raw.indexOf(proj) !== -1;
+          c.classList.toggle('is-linked-highlight', matched);
+          c.classList.toggle('is-dimmed', !matched);
+        });
+        if (status) {
+          status.textContent = 'Used in: ' + names.join(', ') + ' (' + chip.getAttribute('data-skill') + ')';
+        }
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('mouseenter', function () {
+          if (!pinnedChip) applyMatch(chip);
+        });
+        chip.addEventListener('mouseleave', function () {
+          if (!pinnedChip) applyMatch(null);
+        });
+        chip.addEventListener('focus', function () {
+          if (!pinnedChip) applyMatch(chip);
+        });
+        chip.addEventListener('blur', function () {
+          if (!pinnedChip) applyMatch(null);
+        });
+        chip.addEventListener('click', function () {
+          var wasPinned = (pinnedChip === chip);
+          chips.forEach(function (other) {
+            other.classList.remove('is-pinned');
+            other.setAttribute('aria-pressed', 'false');
+          });
+          if (wasPinned) {
+            pinnedChip = null;
+            applyMatch(null);
+          } else {
+            pinnedChip = chip;
+            chip.classList.add('is-pinned');
+            chip.setAttribute('aria-pressed', 'true');
+            applyMatch(chip);
+          }
+        });
+      });
+    }
+
   window.openCaseStudy = function (key, triggerEl) {
     var cs = CASE_STUDIES[key];
     if (!cs) return;
@@ -493,12 +622,16 @@
 
   window.setCockpitSeries = function (series, btn) {
     var grid = document.getElementById('cockpit-bars-grid');
+    var card = document.getElementById('cockpit');
     if (grid) grid.setAttribute('data-series', series);
-    document.querySelectorAll('.segmented-btn').forEach(function (b) {
-      var active = b.getAttribute('data-series') === series;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
+    if (card) {
+      card.querySelectorAll('.segmented-btn[data-series]').forEach(function (b) {
+        var active = b.getAttribute('data-series') === series;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    announce('Cockpit series set to ' + series);
   };
 
   window.toggleChartDataTable = function (btn) {
@@ -600,9 +733,9 @@
   };
 
   var SQL_OUTPUTS = {
-    1: "> Electronics         | 4,146 orders | ₹28,25,39,712.00 | 30.89% margin\n> Hardware & IT       | 4,113 orders | ₹20,68,33,083.00 | 34.42% margin\n> Commercial Supplies | 4,040 orders | ₹3,83,55,098.00  | 27.27% margin\n[Measured locally in SQLite 3: 12.435 ms | MySQL 8 DDL in sql/schema.sql]",
-    2: "> Chennai    | 4,690 orders | ₹19,68,91,711.00 | AOV ₹41,981.18 | 32.03%\n> Bangalore  | 4,105 orders | ₹17,64,91,877.00 | AOV ₹42,994.37 | 32.04%\n> Coimbatore | 2,005 orders | ₹8,81,75,922.00  | AOV ₹43,978.02 | 31.94%\n> Hyderabad  | 1,499 orders | ₹6,61,68,383.00  | AOV ₹44,141.68 | 31.93%\n[Measured locally in SQLite 3: 7.669 ms | 360 Canonical Customers]",
-    3: "> FY2024-25 | 6,134 orders | ₹25,36,81,018.00 | GM ₹8,13,75,888.00\n> FY2025-26 | 6,165 orders | ₹27,40,46,875.00 | GM ₹8,75,45,085.00 (+8.03% YoY)\n[Measured locally in SQLite 3: 13.683 ms | Benchmark: 47.94x vs unindexed CSV]"
+    1: "> Electronics         | 4,146 orders | ₹28.25 Cr | 30.89% margin\n> Hardware & IT       | 4,113 orders | ₹20.68 Cr | 34.42% margin\n> Commercial Supplies | 4,040 orders | ₹3.84 Cr  | 27.27% margin\n[Measured locally in SQLite 3: 12.435 ms | MySQL 8 DDL in sql/schema.sql]",
+    2: "> Chennai    | 4,690 orders | ₹19.69 Cr | AOV ₹41,981.18 | 32.03%\n> Bangalore  | 4,105 orders | ₹17.65 Cr | AOV ₹42,994.37 | 32.04%\n> Coimbatore | 2,005 orders | ₹8.82 Cr  | AOV ₹43,978.02 | 31.94%\n> Hyderabad  | 1,499 orders | ₹6.62 Cr  | AOV ₹44,141.68 | 31.93%\n[Measured locally in SQLite 3: 7.669 ms | 360 Canonical Customers]",
+    3: "> FY2024-25 | 6,134 orders | ₹25.37 Cr | GM ₹8.14 Cr\n> FY2025-26 | 6,165 orders | ₹27.40 Cr | GM ₹8.75 Cr (+8.03% YoY)\n[Measured locally in SQLite 3: 13.683 ms | Benchmark: 47.94x vs unindexed CSV]"
   };
 
   window.runSQLTest = function (testId, btnEl) {
@@ -613,6 +746,68 @@
       c.classList.toggle('is-active', active);
       c.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+  };
+
+  window.runStreamingSqlQuery = function (btnEl) {
+    var out = document.getElementById('sql-console-zone');
+    if (!out) return;
+    var btn = btnEl || document.getElementById('btn-run-sql');
+    if (btn && btn.getAttribute('aria-busy') === 'true') return;
+    var lbl = btn ? btn.querySelector('.btn-label') : null;
+    if (btn) btn.setAttribute('aria-busy', 'true');
+    if (lbl) lbl.textContent = 'Running';
+
+    var streamLines = [
+      { html: '&gt; <span title="₹28,25,39,712.00">Electronics         | 4,146 orders | ₹28.25 Cr | 30.89% margin</span>' },
+      { html: '&gt; <span title="₹20,68,33,083.00">Hardware &amp; IT       | 4,113 orders | ₹20.68 Cr | 34.42% margin</span>' },
+      { html: '&gt; <span title="₹3,83,55,098.00">Commercial Supplies | 4,040 orders | ₹3.84 Cr  | 27.27% margin</span>' }
+    ];
+
+    if (REDUCED_MOTION) {
+      out.innerHTML = streamLines.map(function (r) { return r.html; }).join('\n') +
+        '\n[Measured locally in SQLite 3: 12.435 ms | MySQL 8 DDL in sql/schema.sql]';
+      if (btn) btn.removeAttribute('aria-busy');
+      if (lbl) lbl.textContent = 'Run query';
+      announce('SQL query completed in 12.435 ms');
+      return;
+    }
+
+    var lines = [];
+    out.textContent = '> Executing category_mix.sql against SQLite 3 parity store...';
+    streamLines.forEach(function (row, idx) {
+      setTimeout(function () {
+        lines.push(row.html);
+        var tail = (idx === streamLines.length - 1)
+          ? '\n[Measured locally in SQLite 3: 12.435 ms | MySQL 8 DDL in sql/schema.sql]'
+          : '';
+        out.innerHTML = lines.join('\n') + tail;
+        if (idx === streamLines.length - 1) {
+          if (btn) btn.removeAttribute('aria-busy');
+          if (lbl) lbl.textContent = 'Run query';
+          announce('SQL query completed in 12.435 ms');
+        }
+      }, (idx + 1) * 380);
+    });
+  };
+
+  window.copyContactValue = function (val, btnEl, toastText) {
+    var btn = btnEl || null;
+    var label = btn ? btn.querySelector('.btn-label') : null;
+    var finish = function () {
+      window.showToast(toastText || 'Copied');
+      announce(toastText || 'Copied to clipboard');
+      if (label) {
+        var orig = label.textContent;
+        label.textContent = 'Copied';
+        setTimeout(function () { label.textContent = orig; }, 1500);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(finish).catch(function () { fallbackCopy(val); finish(); });
+    } else {
+      fallbackCopy(val);
+      finish();
+    }
   };
 
   function fallbackCopy(text) {
@@ -802,6 +997,11 @@
       return false;
     }
 
+    ['err-name', 'err-email', 'err-msg', 'err-consent'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = '';
+    });
+
     if (hasSentEmailThisSession()) {
       showFormFeedback('A message was already prepared in this session.', 'warning');
       return false;
@@ -810,20 +1010,38 @@
     var name = sanitizeInput(form.name && form.name.value);
     var email = sanitizeInput(form.email && form.email.value);
     var message = sanitizeInput(form.message && form.message.value);
+    var consentOk = !(form.privacy_consent && !form.privacy_consent.checked);
+    var hasErr = false;
 
-    if (!name || !email || email.indexOf('@') === -1 || !message) {
-      showFormFeedback('Please enter your name, a valid email address, and a short message.', 'error');
-      return false;
+    if (!name) {
+      var en = document.getElementById('err-name');
+      if (en) en.textContent = 'Name is required.';
+      hasErr = true;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      var ee = document.getElementById('err-email');
+      if (ee) ee.textContent = 'Enter a valid email address.';
+      hasErr = true;
+    }
+    if (!message || message.length < 10) {
+      var em = document.getElementById('err-msg');
+      if (em) em.textContent = 'Please enter at least 10 characters.';
+      hasErr = true;
+    }
+    if (!consentOk) {
+      var ec = document.getElementById('err-consent');
+      if (ec) ec.textContent = 'Consent is required before sending.';
+      hasErr = true;
     }
 
-    if (form.privacy_consent && !form.privacy_consent.checked) {
-      showFormFeedback('Please agree to the Privacy Policy and Terms before sending.', 'error');
+    if (hasErr) {
+      showFormFeedback('Please enter valid details in the highlighted fields.', 'error');
       return false;
     }
 
     if (submitBtn) {
       submitBtn.setAttribute('aria-busy', 'true');
-      if (labelEl) labelEl.textContent = 'Opening draft';
+      if (labelEl) labelEl.textContent = 'Sending';
     }
 
     markEmailSentThisSession();
@@ -840,6 +1058,7 @@
     }
 
     showFormFeedback('Email draft opened cleanly. Thank you for reaching out.', 'success');
+    announce('Contact email draft opened');
     form.reset();
 
     setTimeout(function () {
@@ -1010,6 +1229,7 @@
     initRevealsAndCounters();
     initAdaptiveLinks();
     initFilterKeyboardNav();
+    initSkillLinking();
     initGlobalKeyHandlers();
     window.recalculateSimulation();
     initIntegrityGuard();
