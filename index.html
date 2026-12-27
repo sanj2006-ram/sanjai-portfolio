@@ -945,7 +945,7 @@ img {
   display: flex;
   align-items: center;
   gap: var(--s-12);
-  min-height: 16px;
+  height: 24px;
 }
 
 .section-label-text {
@@ -1007,6 +1007,89 @@ img {
   min-width: 0;
 }
 
+/* Hero Card + Animated Pipeline Strip */
+.hero-pipeline-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-12);
+}
+
+.hero-headline {
+  font-size: var(--fs-display);
+  line-height: var(--lh-hero);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+
+.hero-sub {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--muted);
+}
+
+.pipeline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-8);
+  padding: var(--s-12);
+  border-radius: var(--r-ctrl);
+  border: var(--border-w) solid var(--border);
+  background: var(--elevated);
+}
+
+.pipeline-node {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--s-12);
+  border-radius: var(--r-ctrl);
+  border: var(--border-w) solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  animation: sa-node-pulse 3s var(--ease-out-expo) infinite;
+  animation-delay: calc(var(--p-step, 0) * 600ms);
+}
+
+@keyframes sa-node-pulse {
+  0%, 100% { border-color: var(--border-strong); }
+  12%, 22% { border-color: var(--primary); }
+}
+
+.pipeline-connector {
+  position: relative;
+  flex: 1 1 20px;
+  min-width: 16px;
+  height: 2px;
+  background: var(--border-strong);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.pipeline-dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--primary);
+  transform: translate(-6px, -50%);
+  animation: sa-dot-travel 3s var(--ease-out-expo) infinite;
+  animation-delay: calc(var(--c-step, 0) * 600ms);
+}
+
+@keyframes sa-dot-travel {
+  0% { transform: translate(-6px, -50%); opacity: 0; }
+  8% { opacity: 1; }
+  25% { transform: translate(32px, -50%); opacity: 1; }
+  30%, 100% { transform: translate(40px, -50%); opacity: 0; }
+}
+
 /* Selected Results Cards */
 .result-card {
   display: flex;
@@ -1022,10 +1105,91 @@ img {
   color: var(--data);
 }
 
+.result-num--gold {
+  color: var(--primary);
+}
+
 .result-caption {
   font-size: var(--fs-caption);
   line-height: var(--lh-caption);
   color: var(--muted);
+}
+
+/* Benchmarks Card (Speedup log-scale / Volume linear) */
+.benchmark-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-12);
+}
+
+.benchmark-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8);
+}
+
+.benchmark-title {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+
+.benchmark-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+
+.benchmark-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 112px;
+  align-items: center;
+  gap: var(--s-12);
+  height: 24px;
+}
+
+.benchmark-label {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.benchmark-track {
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--elevated);
+  border: var(--border-w) solid var(--border);
+  overflow: hidden;
+}
+
+.benchmark-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--data);
+  transform-origin: left center;
+  transform: scaleX(var(--bench-scale, 0.5));
+  transition: transform 700ms var(--ease-out-expo), background-color var(--tr-theme);
+}
+
+.benchmark-card[data-mode="speedup"] .benchmark-fill {
+  background: var(--primary);
+}
+
+.benchmark-val {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -1091,6 +1255,90 @@ img {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Skills-to-Projects Link States */
+.project-linkable {
+  transition: opacity 220ms ease, border-color var(--tr-theme), background-color var(--tr-theme);
+}
+
+.project-linkable.is-dimmed {
+  opacity: 0.42;
+}
+
+.project-linkable.is-linked-highlight {
+  border-color: var(--primary);
+}
+
+/* Animated Inline Accordions (Case Study & Responsibilities) */
+.inline-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 360ms var(--ease-out-expo);
+}
+
+.inline-accordion.is-open {
+  grid-template-rows: 1fr;
+}
+
+.inline-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+  visibility: hidden;
+  transition: visibility 0s linear 360ms;
+}
+
+.inline-accordion.is-open .inline-accordion-inner {
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+.case-study-box {
+  margin-top: var(--s-12);
+  padding: var(--s-12);
+  border-radius: var(--r-ctrl);
+  border: var(--border-w) solid var(--border);
+  background: var(--elevated);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-12);
+}
+
+.case-study-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-12);
+}
+
+.case-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--muted);
+}
+
+.case-step-title {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-medium);
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.project-compact-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-compact-item[hidden] {
+  display: none;
 }
 
 /* Meta Grid: 4 columns desktop, 2 columns below 600px container width */
@@ -1296,7 +1544,7 @@ img {
   color: var(--primary);
 }
 
-/* 80px Fixed-Slot Bar Chart */
+/* 96px Fixed-Slot Bar Chart */
 .cockpit-chart-panel {
   padding: var(--s-12);
   border: var(--border-w) solid var(--border);
@@ -1308,7 +1556,7 @@ img {
 }
 
 .cockpit-bars-grid {
-  height: 80px;
+  height: 96px;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--s-12);
@@ -1523,15 +1771,44 @@ img {
 }
 
 /* ==========================================================================
-   EXPERIENCE TIMELINE (8px dots centered on first text line)
+   EXPERIENCE TIMELINE (1.2s Gold Line + Expandable Responsibilities + 40px Certs)
    ========================================================================== */
 .timeline-list {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--s-16);
 }
 
+.timeline-rail-line {
+  position: absolute;
+  left: 7px;
+  top: 10px;
+  bottom: 16px;
+  width: 2px;
+  background: var(--border);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.timeline-rail-gold {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary);
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 1.2s var(--ease-out-expo);
+}
+
+.v2-section.is-visible .timeline-rail-gold {
+  transform: scaleY(1);
+}
+
 .timeline-item {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 16px minmax(0, 1fr);
   gap: var(--s-12);
@@ -1561,7 +1838,7 @@ img {
 .timeline-head-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--s-8);
 }
@@ -1573,9 +1850,9 @@ img {
   color: var(--text);
 }
 
-.timeline-date {
-  font-size: var(--fs-caption);
-  line-height: var(--lh-caption);
+.tag-muted {
+  background: var(--elevated);
+  border-color: var(--border);
   color: var(--muted);
 }
 
@@ -1592,15 +1869,19 @@ img {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--muted);
+  padding-top: var(--s-8);
 }
 
 .certs-list {
   display: flex;
   flex-direction: column;
-  gap: var(--s-8);
+  gap: var(--s-4);
 }
 
 .cert-item-row {
+  min-height: 40px;
+  padding: var(--s-8) 0;
+  border-bottom: var(--border-w) solid var(--border);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1609,6 +1890,40 @@ img {
   font-size: var(--fs-body);
   line-height: var(--lh-body-tight);
   color: var(--text);
+}
+
+.cert-item-row:last-child {
+  border-bottom: 0;
+}
+
+/* Interactive Skill Chips */
+.skill-chip {
+  transition: background-color var(--tr-theme), border-color var(--tr-theme), color var(--tr-theme);
+}
+
+.skill-chip:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.skill-chip.is-pinned,
+.skill-chip[aria-pressed="true"] {
+  background: var(--primary-tint);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.skills-match-banner {
+  min-height: 24px;
+  padding: 0 var(--s-12);
+  border-radius: var(--r-ctrl);
+  border: var(--border-w) solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--muted);
 }
 
 /* ==========================================================================
@@ -1716,7 +2031,23 @@ img {
 }
 
 .form-input {
-  height: 36px;
+  height: 32px;
+}
+
+.form-textarea {
+  height: 96px;
+  resize: vertical;
+}
+
+.form-field-error {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--danger);
+  min-height: 16px;
+}
+
+.form-field-error:empty {
+  display: none;
 }
 
 .form-input:focus,
@@ -1881,6 +2212,15 @@ img {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .case-study-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .benchmark-row {
+    grid-template-columns: 84px minmax(0, 1fr) 96px;
+    gap: var(--s-8);
+  }
+
   .contact-banner-card {
     flex-direction: column;
     align-items: flex-start;
@@ -1888,6 +2228,7 @@ img {
 
   .contact-banner-actions {
     width: 100%;
+    flex-wrap: wrap;
   }
 
   .cockpit-controls-grid {
@@ -1902,7 +2243,20 @@ img {
 @container (max-width: 540px) {
   [data-row] {
     grid-template-columns: 1fr;
-    grid-auto-rows: auto;
+  }
+
+  .pipeline-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-8);
+  }
+
+  .pipeline-node {
+    justify-content: center;
+  }
+
+  .pipeline-connector {
+    display: none;
   }
 }
 
@@ -2006,6 +2360,14 @@ img {
 
   .chip {
     height: 32px;
+  }
+
+  .skill-chip {
+    height: 32px;
+  }
+
+  .form-input {
+    height: 44px;
   }
 
   .segmented {
@@ -2502,6 +2864,10 @@ html.is-repeat .ql-overlay {
     opacity: 1 !important;
     transform: none !important;
   }
+
+  .pipeline-dot {
+    display: none !important;
+  }
 }
 
 </style>
@@ -2756,20 +3122,64 @@ html.is-repeat .ql-overlay {
             <span class="section-label-rule" aria-hidden="true"></span>
             <span class="section-label-meta">Synthetic data (SEED=2026)</span>
           </div>
+
+          <article class="card hero-pipeline-card">
+            <h3 class="hero-headline">Messy exports in. Decision-ready models out.</h3>
+            <p class="hero-sub">Power Query M normalization, indexed 3NF SQL warehouses, and 47 documented DAX measures verified against reproducible seeded data.</p>
+            <div class="pipeline-strip" role="img" aria-label="Five-stage analytics pipeline: Raw CSV to Power Query M to 3NF MySQL to DAX model to Power BI">
+              <span class="pipeline-node mono" style="--p-step: 0;">Raw CSV</span>
+              <span class="pipeline-connector" aria-hidden="true"><span class="pipeline-dot" style="--c-step: 0;"></span></span>
+              <span class="pipeline-node mono" style="--p-step: 1;">Power Query M</span>
+              <span class="pipeline-connector" aria-hidden="true"><span class="pipeline-dot" style="--c-step: 1;"></span></span>
+              <span class="pipeline-node mono" style="--p-step: 2;">3NF MySQL</span>
+              <span class="pipeline-connector" aria-hidden="true"><span class="pipeline-dot" style="--c-step: 2;"></span></span>
+              <span class="pipeline-node mono" style="--p-step: 3;">DAX model</span>
+              <span class="pipeline-connector" aria-hidden="true"><span class="pipeline-dot" style="--c-step: 3;"></span></span>
+              <span class="pipeline-node mono" style="--p-step: 4;">Power BI</span>
+            </div>
+          </article>
+
           <div data-row="results">
             <article class="card result-card">
               <div class="result-num mono js-countup" data-target="12800" data-decimals="0">12,800</div>
-              <p class="result-caption">3NF Fact_Sales rows cleaned from 13,198 raw CSV exports with zero drop delta</p>
+              <p class="result-caption">cleaned from 13,198 raw exports</p>
             </article>
             <article class="card result-card">
               <div class="result-num mono js-countup" data-target="47" data-decimals="0">47</div>
-              <p class="result-caption">Documented DAX measures across Sales (18), OPEX (15), and Inventory (14) models</p>
+              <p class="result-caption">Sales 18, OPEX 15, Inventory 14</p>
             </article>
             <article class="card result-card">
-              <div class="result-num mono js-countup" data-target="47.94" data-decimals="2" data-suffix="x">47.94x</div>
-              <p class="result-caption">Measured SQL star-schema query speedup on Sales; 154x OPEX and 963x Inventory</p>
+              <div class="result-num result-num--gold mono js-countup" data-target="47.94" data-decimals="2" data-suffix="x">47.94x</div>
+              <p class="result-caption">154x OPEX, 963x Inventory</p>
             </article>
           </div>
+
+          <article class="card benchmark-card" id="benchmarks-card" data-mode="speedup">
+            <div class="benchmark-head">
+              <h3 class="benchmark-title">Measured Pipeline Benchmarks</h3>
+              <div class="segmented" role="group" aria-label="Benchmark view">
+                <button type="button" class="segmented-btn is-active" data-bench="speedup" aria-pressed="true" onclick="window.setBenchmarkMode('speedup', this)">Speedup</button>
+                <button type="button" class="segmented-btn" data-bench="volume" aria-pressed="false" onclick="window.setBenchmarkMode('volume', this)">Volume</button>
+              </div>
+            </div>
+            <div class="benchmark-rows">
+              <div class="benchmark-row">
+                <span class="benchmark-label">Sales Pipeline</span>
+                <div class="benchmark-track"><span class="benchmark-fill" id="bench-bar-sales" style="--bench-scale: 0.563;"></span></div>
+                <span class="benchmark-val mono" id="bench-val-sales">47.94x speedup</span>
+              </div>
+              <div class="benchmark-row">
+                <span class="benchmark-label">OPEX Model</span>
+                <div class="benchmark-track"><span class="benchmark-fill" id="bench-bar-opex" style="--bench-scale: 0.734;"></span></div>
+                <span class="benchmark-val mono" id="bench-val-opex">154.35x speedup</span>
+              </div>
+              <div class="benchmark-row">
+                <span class="benchmark-label">Inventory Engine</span>
+                <div class="benchmark-track"><span class="benchmark-fill" id="bench-bar-inventory" style="--bench-scale: 1;"></span></div>
+                <span class="benchmark-val mono" id="bench-val-inventory">963.25x speedup</span>
+              </div>
+            </div>
+          </article>
         </section>
 
         <!-- SECTION 2: PROJECTS -->
@@ -2792,7 +3202,7 @@ html.is-repeat .ql-overlay {
 
           <div class="projects-stack" id="projects-list">
             <!-- Featured Project Card -->
-            <article class="card featured-project-card" id="project-izeon" data-category="bi">
+            <article class="card featured-project-card project-linkable" id="project-izeon" data-category="bi" data-project="sales">
               <div class="project-card-head">
                 <h3 class="project-card-title">Sales and revenue analytics pipeline</h3>
                 <span class="tag mono">SEED=2026</span>
@@ -2826,43 +3236,119 @@ html.is-repeat .ql-overlay {
                   <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>
                   <span>GitHub</span>
                 </a>
-                <button type="button" class="btn btn-secondary" onclick="window.openCaseStudy('sales', this)">
-                  <span>Case study</span>
+                <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="cs-panel-sales" onclick="window.toggleCaseStudy('sales', this)">
+                  <span class="btn-label">Case study</span>
                 </button>
+              </div>
+              <div class="inline-accordion" id="cs-panel-sales" aria-hidden="true">
+                <div class="inline-accordion-inner">
+                  <div class="case-study-box">
+                    <div class="case-study-steps">
+                      <div class="case-step">
+                        <span class="case-step-title">01 &middot; Ingest</span>
+                        <p>Extracted 13,198 synthetic messy CSV exports across Chennai, Bangalore, Coimbatore, and Hyderabad with mixed date formats and text-wrapped INR values.</p>
+                      </div>
+                      <div class="case-step">
+                        <span class="case-step-title">02 &middot; Normalize</span>
+                        <p>Standardized dates, currency text, city extraction, and duplicate customers via Power Query M into 12,800 clean 3NF Fact_Sales and dimension tables.</p>
+                      </div>
+                      <div class="case-step">
+                        <span class="case-step-title">03 &middot; Model</span>
+                        <p>Built 18 documented DAX measures using CALCULATE, TOTALYTD, and SAMEPERIODLASTYEAR on an indexed MySQL 8 / SQLite 3 star schema.</p>
+                      </div>
+                      <div class="case-step">
+                        <span class="case-step-title">04 &middot; Verify</span>
+                        <p>Automated reconciliation confirmed 0 dropped valid rows, 12,299 fulfilled orders (₹52.77 Cr net revenue, +8.03% YoY), and a measured 47.94x speedup.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </article>
 
-            <!-- Compact Project Row 2 (56px fixed height) -->
-            <div class="project-compact-row" data-category="finance bi">
-              <div class="compact-row-main">
-                <span class="compact-row-title">Departmental OPEX Variance &amp; Budget Allocation Model</span>
-                <span class="compact-row-stack">Tally Dr/Cr &middot; MySQL 8.0 &middot; 15 DAX &middot; 5,173 vouchers</span>
+            <!-- Compact Project Item 2 (56px fixed row + inline expandable case study) -->
+            <div class="project-compact-item project-linkable" data-category="finance bi" data-project="opex">
+              <div class="project-compact-row">
+                <div class="compact-row-main">
+                  <span class="compact-row-title">Departmental OPEX Variance &amp; Budget Allocation Model</span>
+                  <span class="compact-row-stack">Tally Dr/Cr &middot; MySQL 8.0 &middot; 15 DAX &middot; 5,173 vouchers</span>
+                </div>
+                <div class="compact-row-right">
+                  <span class="compact-row-metric mono">154.35x</span>
+                  <button type="button" class="icon-btn" aria-label="Case study for OPEX Variance Model" aria-expanded="false" aria-controls="cs-panel-opex" title="Case study" onclick="window.toggleCaseStudy('opex', this)">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-summary"/></svg>
+                  </button>
+                  <a href="https://github.com/sanj2006-ram/opex-variance-budget-allocation" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Open OPEX Variance repository on GitHub" title="GitHub repository">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>
+                  </a>
+                </div>
               </div>
-              <div class="compact-row-right">
-                <span class="compact-row-metric mono">154.35x</span>
-                <button type="button" class="icon-btn" aria-label="Read OPEX Variance case study" title="Case study" onclick="window.openCaseStudy('opex', this)">
-                  <svg class="icon" aria-hidden="true"><use href="#icon-summary"/></svg>
-                </button>
-                <a href="https://github.com/sanj2006-ram/opex-variance-budget-allocation" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Open OPEX Variance repository on GitHub" title="GitHub repository">
-                  <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>
-                </a>
+              <div class="inline-accordion" id="cs-panel-opex" aria-hidden="true">
+                <div class="inline-accordion-inner">
+                  <div class="case-study-box">
+                    <div class="case-study-steps">
+                      <div class="case-step">
+                        <span class="case-step-title">01 &middot; Ingest</span>
+                        <p>Parsed 5,173 synthetic Tally-format Dr/Cr ledger voucher rows across departmental cost centers (SEED=2026).</p>
+                      </div>
+                      <div class="case-step">
+                        <span class="case-step-title">02 &middot; Normalize</span>
+                        <p>Reconciled trial-balance entries to 5,038 validated SQL rows enforcing debit/credit parity and primary/foreign key constraints.</p>
+                      </div>
+                      <div class="case-step">
+                        <span class="case-step-title">03 &middot; Model</span>
+                        <p>Constructed 15 DAX measures in Power BI to isolate Budget vs Actual variance % and flag department overruns exceeding 10%.</p>
+                      </div>
+                      <div class="case-step">
+                        <span class="case-step-title">04 &middot; Verify</span>
+                        <p>Benchmark harness and SQL-vs-DAX parity checks recorded a measured 154.35x workflow speedup with zero reconciliation drift.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <!-- Compact Project Row 3 (56px fixed height) -->
-            <div class="project-compact-row" data-category="inventory bi">
-              <div class="compact-row-main">
-                <span class="compact-row-title">Retail Inventory Turnover &amp; Stockout Prevention Engine</span>
-                <span class="compact-row-stack">MySQL CTEs &middot; Safety Stock ROP &middot; 14 DAX &middot; 36,797 movements</span>
+            <!-- Compact Project Item 3 (56px fixed row + inline expandable case study) -->
+            <div class="project-compact-item project-linkable" data-category="inventory bi" data-project="inventory">
+              <div class="project-compact-row">
+                <div class="compact-row-main">
+                  <span class="compact-row-title">Retail Inventory Turnover &amp; Stockout Prevention Engine</span>
+                  <span class="compact-row-stack">MySQL CTEs &middot; Safety Stock ROP &middot; 14 DAX &middot; 36,797 movements</span>
+                </div>
+                <div class="compact-row-right">
+                  <span class="compact-row-metric mono">963.25x</span>
+                  <button type="button" class="icon-btn" aria-label="Case study for Inventory Stockout Engine" aria-expanded="false" aria-controls="cs-panel-inventory" title="Case study" onclick="window.toggleCaseStudy('inventory', this)">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-summary"/></svg>
+                  </button>
+                  <a href="https://github.com/sanj2006-ram/retail-inventory-stockout-engine" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Open Inventory Stockout repository on GitHub" title="GitHub repository">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>
+                  </a>
+                </div>
               </div>
-              <div class="compact-row-right">
-                <span class="compact-row-metric mono">963.25x</span>
-                <button type="button" class="icon-btn" aria-label="Read Inventory Stockout case study" title="Case study" onclick="window.openCaseStudy('inventory', this)">
-                  <svg class="icon" aria-hidden="true"><use href="#icon-summary"/></svg>
-                </button>
-                <a href="https://github.com/sanj2006-ram/retail-inventory-stockout-engine" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Open Inventory Stockout repository on GitHub" title="GitHub repository">
-                  <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>
-                </a>
+              <div class="inline-accordion" id="cs-panel-inventory" aria-hidden="true">
+                <div class="inline-accordion-inner">
+                  <div class="case-study-box">
+                    <div class="case-study-steps">
+                      <div class="case-step">
+                        <span class="case-step-title">01 &middot; Ingest</span>
+                        <p>Processed 36,797 synthetic stock movements spanning 4 hubs and 24 retail SKUs (SEED=2026).</p>
+                      </div>
+                      <div class="case-step">
+                        <span class="case-step-title">02 &middot; Normalize</span>
+                        <p>Built 3NF inventory movement tables in MySQL 8.0 tracking supplier lead time, daily issue velocity, and closing stock balances.</p>
+                      </div>
+                      <div class="case-step">
+                        <span class="case-step-title">03 &middot; Model</span>
+                        <p>Authored recursive/window CTEs (LAG) and 14 DAX measures for turnover ratio, safety stock, reorder point (ROP), and stockout risk flags.</p>
+                      </div>
+                      <div class="case-step">
+                        <span class="case-step-title">04 &middot; Verify</span>
+                        <p>Verified SQL totals against Python/DAX logic and measured a 963.25x speedup over manual spreadsheet triage.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -2978,7 +3464,7 @@ html.is-repeat .ql-overlay {
                     <label for="range-rev">Target Monthly Revenue</label>
                     <span class="slider-val mono" id="ctrl-rev-display">₹1,80,000</span>
                   </div>
-                  <input type="range" class="sa-range" id="range-rev" min="50000" max="500000" step="10000" value="180000" aria-valuetext="₹1,80,000" oninput="window.recalculateSimulation()">
+                  <input type="range" class="sa-range" id="range-rev" min="60000" max="300000" step="5000" value="180000" aria-valuetext="₹1,80,000" oninput="window.recalculateSimulation()">
                 </div>
 
                 <div class="slider-field">
@@ -2994,7 +3480,7 @@ html.is-repeat .ql-overlay {
                     <label for="range-ret">Repeat Customer Rate</label>
                     <span class="slider-val mono" id="ctrl-ret-display">40%</span>
                   </div>
-                  <input type="range" class="sa-range" id="range-ret" min="15" max="75" step="5" value="40" aria-valuetext="40%" oninput="window.recalculateSimulation()">
+                  <input type="range" class="sa-range" id="range-ret" min="10" max="80" step="5" value="40" aria-valuetext="40%" oninput="window.recalculateSimulation()">
                 </div>
               </div>
 
@@ -3021,13 +3507,16 @@ CALCULATE(
             <div class="cockpit-sql-bar">
               <div class="sql-preset-row">
                 <span class="section-label-meta">SQL OUTPUT (SQLite 3 Parity):</span>
+                <button type="button" class="btn btn-primary" id="btn-run-sql" onclick="window.runStreamingSqlQuery(this)">
+                  <span class="btn-label">Run query</span>
+                </button>
                 <button type="button" class="chip is-active" aria-pressed="true" onclick="window.runSQLTest(1, this)">1. Category mix</button>
                 <button type="button" class="chip" aria-pressed="false" onclick="window.runSQLTest(2, this)">2. Regional AOV</button>
                 <button type="button" class="chip" aria-pressed="false" onclick="window.runSQLTest(3, this)">3. FY24&ndash;26 YoY</button>
               </div>
-              <pre class="dax-pre" id="sql-console-zone">&gt; Electronics         | 4,146 orders | ₹28,25,39,712.00 | 30.89% margin
-&gt; Hardware &amp; IT       | 4,113 orders | ₹20,68,33,083.00 | 34.42% margin
-&gt; Commercial Supplies | 4,040 orders | ₹3,83,55,098.00  | 27.27% margin
+              <pre class="dax-pre" id="sql-console-zone">&gt; <span title="₹28,25,39,712.00">Electronics         | 4,146 orders | ₹28.25 Cr | 30.89% margin</span>
+&gt; <span title="₹20,68,33,083.00">Hardware &amp; IT       | 4,113 orders | ₹20.68 Cr | 34.42% margin</span>
+&gt; <span title="₹3,83,55,098.00">Commercial Supplies | 4,040 orders | ₹3.84 Cr  | 27.27% margin</span>
 [Measured locally in SQLite 3: 12.435 ms | MySQL 8 DDL in sql/schema.sql]</pre>
             </div>
           </article>
@@ -3042,19 +3531,29 @@ CALCULATE(
           </div>
 
           <div class="timeline-list">
+            <div class="timeline-rail-line" aria-hidden="true"><span class="timeline-rail-gold"></span></div>
             <div class="timeline-item">
               <div class="timeline-dot-col" aria-hidden="true"><span class="timeline-dot"></span></div>
               <article class="card timeline-card-body">
                 <div class="timeline-head-row">
                   <h3 class="timeline-role">Data Analytics &amp; BI Intern</h3>
-                  <span class="timeline-date mono">Dates Pending Confirmation</span>
+                  <span class="tag tag-muted">Dates Pending Confirmation</span>
                 </div>
                 <p class="timeline-org">Izeon Innovative Pvt Ltd &middot; Chennai, India</p>
-                <ul class="timeline-bullets">
-                  <li>Cleaned multi-format CSV and spreadsheet exports with Power Query M toward 3NF MySQL schemas.</li>
-                  <li>Authored DAX calculated measures and star-schema relationships in Power BI Desktop.</li>
-                  <li>Prepared recurring executive KPI scorecard templates (private company records omitted).</li>
-                </ul>
+                <div>
+                  <button type="button" class="btn btn-secondary" id="btn-exp-resp" aria-expanded="false" aria-controls="exp-resp-accordion" onclick="window.toggleExperienceResponsibilities(this)">
+                    <span class="btn-label">Show responsibilities</span>
+                  </button>
+                </div>
+                <div class="inline-accordion" id="exp-resp-accordion" aria-hidden="true">
+                  <div class="inline-accordion-inner">
+                    <ul class="timeline-bullets">
+                      <li>Cleaned multi-format CSV and spreadsheet exports with Power Query M toward 3NF MySQL schemas.</li>
+                      <li>Authored DAX calculated measures and star-schema relationships in Power BI Desktop.</li>
+                      <li>Prepared recurring executive KPI scorecard templates (private company records omitted).</li>
+                    </ul>
+                  </div>
+                </div>
               </article>
             </div>
 
@@ -3063,7 +3562,7 @@ CALCULATE(
               <article class="card timeline-card-body">
                 <div class="timeline-head-row">
                   <h3 class="timeline-role">Bachelor of Commerce (Computer Applications) &mdash; B.Com (CA)</h3>
-                  <span class="timeline-date mono">2024 &ndash; 2027</span>
+                  <span class="tag tag-muted mono">2024 &ndash; 2027</span>
                 </div>
                 <p class="timeline-org">Guru Nanak College (Autonomous), Chennai &middot; <span class="mono">CGPA 8.6 / 10</span></p>
                 <p class="project-card-summary">
@@ -3077,7 +3576,7 @@ CALCULATE(
               <article class="card timeline-card-body">
                 <div class="timeline-head-row">
                   <h3 class="timeline-role">Higher Secondary (HSC) &amp; SSLC</h3>
-                  <span class="timeline-date mono">2024</span>
+                  <span class="tag tag-muted mono">2024</span>
                 </div>
                 <p class="timeline-org">Sitadevi Garodia Hindu Vidyalaya, Chennai &middot; <span class="mono">HSC 85.0% (Distinction)</span></p>
               </article>
@@ -3088,15 +3587,15 @@ CALCULATE(
               <div class="certs-list">
                 <div class="cert-item-row">
                   <span class="cert-name">Power BI Data Analyst &mdash; Izeon Innovative</span>
-                  <span class="tag">Certificate Pending Link</span>
+                  <span class="tag tag-muted">Certificate Pending Link</span>
                 </div>
                 <div class="cert-item-row">
                   <span class="cert-name">MERN Stack Traineeship</span>
-                  <span class="tag">Certificate Pending Link</span>
+                  <span class="tag tag-muted">Certificate Pending Link</span>
                 </div>
                 <div class="cert-item-row">
                   <span class="cert-name">AI &amp; Cybersecurity Fundamentals</span>
-                  <span class="tag">Certificate Pending Link</span>
+                  <span class="tag tag-muted">Certificate Pending Link</span>
                 </div>
               </div>
             </article>
@@ -3111,15 +3610,19 @@ CALCULATE(
             <span class="section-label-meta">3 Core Domains</span>
           </div>
 
+          <div class="skills-match-banner" id="skills-match-status" aria-live="polite">
+            Hover, focus, or click a skill chip to highlight matching projects.
+          </div>
+
           <div data-row="skills">
             <article class="card skill-card">
               <h3 class="skill-card-title">BI &amp; Visualization</h3>
               <p class="skill-card-desc">Star schema modeling and 47 documented DAX measures with Indian FY time intelligence and ISBLANK guards.</p>
               <div class="tags-cluster">
-                <span class="tag">Power BI Pro</span>
-                <span class="tag">CALCULATE</span>
-                <span class="tag">TOTALYTD</span>
-                <span class="tag">Power Query M</span>
+                <button type="button" class="chip skill-chip" data-skill="Power BI" data-projects="sales,opex,inventory" aria-pressed="false">Power BI</button>
+                <button type="button" class="chip skill-chip" data-skill="CALCULATE" data-projects="sales,opex,inventory" aria-pressed="false">CALCULATE</button>
+                <button type="button" class="chip skill-chip" data-skill="TOTALYTD" data-projects="sales" aria-pressed="false">TOTALYTD</button>
+                <button type="button" class="chip skill-chip" data-skill="Power Query M" data-projects="sales" aria-pressed="false">Power Query M</button>
               </div>
             </article>
 
@@ -3127,10 +3630,10 @@ CALCULATE(
               <h3 class="skill-card-title">Databases &amp; SQL</h3>
               <p class="skill-card-desc">3NF normalization, foreign-key integrity constraints, CTEs, window functions, and Python unittest verification.</p>
               <div class="tags-cluster">
-                <span class="tag">MySQL 8.0</span>
-                <span class="tag">SQLite 3</span>
-                <span class="tag">3NF Schema</span>
-                <span class="tag">CTEs &amp; LAG</span>
+                <button type="button" class="chip skill-chip" data-skill="MySQL 8.0" data-projects="sales,opex,inventory" aria-pressed="false">MySQL 8.0</button>
+                <button type="button" class="chip skill-chip" data-skill="SQLite" data-projects="sales" aria-pressed="false">SQLite</button>
+                <button type="button" class="chip skill-chip" data-skill="3NF Schema" data-projects="sales,opex,inventory" aria-pressed="false">3NF Schema</button>
+                <button type="button" class="chip skill-chip" data-skill="CTEs & LAG" data-projects="inventory" aria-pressed="false">CTEs &amp; LAG</button>
               </div>
             </article>
 
@@ -3138,10 +3641,10 @@ CALCULATE(
               <h3 class="skill-card-title">Analytics &amp; Accounting</h3>
               <p class="skill-card-desc">Tally Prime Dr/Cr ledger reconciliation, OPEX budget variance tracking, safety stock ROP, and Excel modeling.</p>
               <div class="tags-cluster">
-                <span class="tag">MS Excel</span>
-                <span class="tag">Tally Prime</span>
-                <span class="tag">Trial Balance</span>
-                <span class="tag">ROP / Turnover</span>
+                <button type="button" class="chip skill-chip" data-skill="MS Excel" data-projects="opex" aria-pressed="false">MS Excel</button>
+                <button type="button" class="chip skill-chip" data-skill="Tally Prime" data-projects="opex" aria-pressed="false">Tally Prime</button>
+                <button type="button" class="chip skill-chip" data-skill="Trial Balance" data-projects="opex" aria-pressed="false">Trial Balance</button>
+                <button type="button" class="chip skill-chip" data-skill="ROP / Turnover" data-projects="inventory" aria-pressed="false">ROP / Turnover</button>
               </div>
             </article>
           </div>
@@ -3165,9 +3668,13 @@ CALCULATE(
                 <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
                 <span>Send email</span>
               </a>
-              <a href="tel:+919445780179" class="btn btn-secondary js-call-btn">
+              <button type="button" class="btn btn-secondary" id="btn-copy-email" onclick="window.copyContactValue('sanjairam1179@gmail.com', this, 'Email address copied')">
+                <svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>
+                <span class="btn-label">Copy email</span>
+              </button>
+              <a href="tel:+919445780179" class="btn btn-secondary js-call-btn" id="btn-copy-phone">
                 <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>
-                <span class="btn-label">Call</span>
+                <span class="btn-label">Copy phone</span>
               </a>
             </div>
           </article>
@@ -3184,30 +3691,38 @@ CALCULATE(
               <div class="contact-form-grid">
                 <div class="form-field">
                   <label for="sender-name-input" class="form-label">Name</label>
-                  <input type="text" id="sender-name-input" name="name" class="form-input" placeholder="Your name or organization" required>
+                  <input type="text" id="sender-name-input" name="name" class="form-input" placeholder="Your name or organization" aria-describedby="err-name" required>
+                  <span class="form-field-error" id="err-name" role="alert"></span>
                 </div>
                 <div class="form-field">
                   <label for="sender-email-input" class="form-label">Email address</label>
-                  <input type="email" id="sender-email-input" name="email" class="form-input" placeholder="recruiter@company.com" required>
+                  <input type="email" id="sender-email-input" name="email" class="form-input" placeholder="recruiter@company.com" aria-describedby="err-email" required>
+                  <span class="form-field-error" id="err-email" role="alert"></span>
                 </div>
               </div>
 
               <div class="form-field">
-                <label for="sender-msg-input" class="form-label">Message</label>
-                <textarea id="sender-msg-input" name="message" class="form-textarea" rows="3" placeholder="Role details or interview availability..." required></textarea>
+                <label for="sender-msg-input" class="form-label">Message (min 10 characters)</label>
+                <textarea id="sender-msg-input" name="message" class="form-textarea" rows="4" placeholder="Role details or interview availability..." aria-describedby="err-msg" required></textarea>
+                <span class="form-field-error" id="err-msg" role="alert"></span>
               </div>
 
               <div class="form-consent-row">
-                <input type="checkbox" id="privacy-consent-checkbox" name="privacy_consent" required>
+                <input type="checkbox" id="privacy-consent-checkbox" name="privacy_consent" aria-describedby="err-consent" required>
                 <label for="privacy-consent-checkbox">
                   I agree to the <button type="button" class="inline-link" onclick="window.openPrivacyModal()">Privacy Policy</button> &amp; <button type="button" class="inline-link" onclick="window.openTermsModal()">Terms</button>.
                 </label>
               </div>
+              <span class="form-field-error" id="err-consent" role="alert"></span>
 
               <div class="project-actions-row">
                 <button type="submit" class="btn btn-primary" id="btn-contact-submit">
                   <span class="btn-label">Send message</span>
                 </button>
+              </div>
+            </form>
+          </article>
+        </section>
               </div>
             </form>
           </article>
