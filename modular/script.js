@@ -16,6 +16,45 @@
     5: 'contact'
   };
 
+  /* Single Canonical DATA Integrity Object (Source of Truth) */
+  var DATA = window.SA_PORTFOLIO_DATA = {
+    person: {
+      name: 'Sanjai Ram M',
+      jobTitle: 'Data Analyst & BI Specialist',
+      city: 'Chennai',
+      region: 'Tamil Nadu',
+      country: 'IN',
+      email: 'sanjairam1179@gmail.com',
+      phone: '+91 9445780179',
+      alumniOf: 'Guru Nanak College',
+      cgpa: '8.6 / 10',
+      hsc: '85.0% (Distinction)',
+      github: 'https://github.com/sanj2006-ram',
+      linkedin: 'https://www.linkedin.com/in/sanjai-ram-395627304'
+    },
+    facts: {
+      rawSales: 13198,
+      cleanSales: 12800,
+      daxTotal: 47,
+      daxSales: 18,
+      daxOpex: 15,
+      daxInventory: 14,
+      speedupSales: 47.94,
+      speedupOpex: 154.35,
+      speedupInventory: 963.25,
+      opexVouchers: 5173,
+      opexValid: 5038,
+      invMovements: 36797,
+      orders: 12299,
+      netRevenueCr: 52.77,
+      yoyPct: 8.03,
+      sqlMs: 12.435,
+      defaultRevenue: 180000,
+      defaultMargin: 32,
+      defaultRepeat: 40
+    }
+  };
+
   var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var IS_COARSE_POINTER = !!(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
 
@@ -45,6 +84,10 @@
       b.setAttribute('aria-label', nextLabel);
       b.setAttribute('title', nextLabel);
     });
+    var metaTheme = document.querySelector('meta[name="theme-color"]:not([media])') || document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#121010' : '#FAF7F2');
+    }
   }
 
   function initTheme() {
@@ -153,6 +196,8 @@
       if (panel) {
         panel.classList.toggle('is-open', shouldOpen);
         panel.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
+        if (shouldOpen) panel.removeAttribute('inert');
+        else panel.setAttribute('inert', '');
         panel.querySelectorAll('button, a').forEach(function (el) {
           el.setAttribute('tabindex', shouldOpen ? '0' : '-1');
         });
@@ -216,10 +261,16 @@
     }
 
     window.addEventListener('scroll', function () {
+      var docEl = document.documentElement;
+      var progEl = document.getElementById('sa-top-prog');
+      if (progEl) {
+        var frac = docEl.scrollTop / Math.max(1, docEl.scrollHeight - docEl.clientHeight);
+        progEl.style.transform = 'scaleX(' + Math.min(1, Math.max(0, frac)).toFixed(4) + ')';
+      }
       if (Date.now() < manualNavLockUntil) return;
       if (window.scrollY <= 36) {
         setActiveNav('results');
-      } else if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24)) {
+      } else if ((window.innerHeight + window.scrollY) >= (docEl.scrollHeight - 24)) {
         setActiveNav('contact');
       }
     }, { passive: true });
@@ -302,9 +353,26 @@
   };
 
   window.printResume = function () {
-    try {
-      window.print();
-    } catch (e) {}
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+      window.open('/Sanjai_Ram_M_Resume.pdf', '_blank', 'noopener');
+      return;
+    }
+    var f = document.createElement('iframe');
+    f.src = '/resume.html?view=page';
+    f.setAttribute('aria-hidden', 'true');
+    f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+    f.onload = function () {
+      setTimeout(function () {
+        try {
+          f.contentWindow.focus();
+          f.contentWindow.print();
+        } catch (e) {}
+      }, 300);
+    };
+    document.body.appendChild(f);
+    setTimeout(function () {
+      if (f.parentNode) f.parentNode.removeChild(f);
+    }, 60000);
   };
 
   window.handleResumeDownload = function (btn) {
@@ -460,14 +528,14 @@
 
     var BENCHMARK_MODES = {
       speedup: {
-        sales: { scale: 0.563, label: '47.94x speedup' },
-        opex: { scale: 0.734, label: '154.35x speedup' },
-        inventory: { scale: 1, label: '963.25x speedup' }
+        sales: { scale: Math.log10(DATA.facts.speedupSales) / 3, label: DATA.facts.speedupSales + 'x speedup' },
+        opex: { scale: Math.log10(DATA.facts.speedupOpex) / 3, label: DATA.facts.speedupOpex + 'x speedup' },
+        inventory: { scale: Math.log10(DATA.facts.speedupInventory) / 3, label: DATA.facts.speedupInventory + 'x speedup' }
       },
       volume: {
-        sales: { scale: 0.359, label: '13,198 rows' },
-        opex: { scale: 0.141, label: '5,173 vouchers' },
-        inventory: { scale: 1, label: '36,797 movements' }
+        sales: { scale: DATA.facts.rawSales / DATA.facts.invMovements, label: DATA.facts.rawSales.toLocaleString('en-US') + ' rows' },
+        opex: { scale: DATA.facts.opexVouchers / DATA.facts.invMovements, label: DATA.facts.opexVouchers.toLocaleString('en-US') + ' vouchers' },
+        inventory: { scale: 1, label: DATA.facts.invMovements.toLocaleString('en-US') + ' movements' }
       }
     };
 
@@ -496,6 +564,8 @@
       var willOpen = !panel.classList.contains('is-open');
       panel.classList.toggle('is-open', willOpen);
       panel.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+      if (willOpen) panel.removeAttribute('inert');
+      else panel.setAttribute('inert', '');
       if (triggerEl) {
         triggerEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         var lbl = triggerEl.querySelector('.btn-label');
@@ -510,6 +580,8 @@
       var willOpen = !panel.classList.contains('is-open');
       panel.classList.toggle('is-open', willOpen);
       panel.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+      if (willOpen) panel.removeAttribute('inert');
+      else panel.setAttribute('inert', '');
       if (btn) {
         btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         var lbl = btn.querySelector('.btn-label');
@@ -658,6 +730,13 @@
     var revenue = parseFloat(revSlider.value);
     var marginPct = parseFloat(marginSlider.value) / 100;
     var retentionPct = parseFloat(retSlider.value) / 100;
+
+    [revSlider, marginSlider, retSlider].forEach(function (sl) {
+      var mn = parseFloat(sl.min || '0');
+      var mx = parseFloat(sl.max || '100');
+      var pct = mx > mn ? (((parseFloat(sl.value) - mn) / (mx - mn)) * 100).toFixed(2) + '%' : '0%';
+      sl.style.setProperty('--v', pct);
+    });
 
     var revFmt = formatINR(revenue);
     var marginText = marginSlider.value + '%';
@@ -835,6 +914,8 @@
     if (!modal) return;
     lastFocusedTrigger = triggerEl || document.activeElement;
     window.closeAllModals(true);
+    modal.removeAttribute('hidden');
+    modal.removeAttribute('inert');
     modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -850,6 +931,8 @@
     if (!modal) return;
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('hidden', '');
+    modal.setAttribute('inert', '');
     document.body.style.overflow = '';
     if (!skipRestoreFocus && lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
       try { lastFocusedTrigger.focus(); } catch (e) {}
@@ -1083,6 +1166,8 @@
       if (document.cookie.indexOf('sa_cookie_consent=') !== -1) decided = true;
     } catch (e) {}
     if (!decided) {
+      banner.removeAttribute('hidden');
+      banner.removeAttribute('inert');
       banner.style.display = 'block';
     }
   };
@@ -1103,7 +1188,11 @@
       }
     } catch (e) {}
     var banner = document.getElementById('cookie-consent-banner');
-    if (banner) banner.style.display = 'none';
+    if (banner) {
+      banner.style.display = 'none';
+      banner.setAttribute('hidden', '');
+      banner.setAttribute('inert', '');
+    }
   };
 
   /* --------------------------------------------------------------------------
@@ -1199,6 +1288,8 @@
 
     function triggerLockdown() {
       if (overlay) {
+        overlay.removeAttribute('hidden');
+        overlay.removeAttribute('inert');
         overlay.classList.add('active');
         overlay.setAttribute('aria-hidden', 'false');
       }

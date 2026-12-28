@@ -47,7 +47,7 @@
         "@type": "Person",
         "@id": "https://sanjai-analytics.vercel.app/#person",
         "name": "Sanjai Ram M",
-        "jobTitle": "Data Analyst & Business Intelligence Specialist",
+        "jobTitle": "Data Analyst & BI Specialist",
         "description": "Final-year Commerce & Computer Applications student with practical internship and portfolio experience in Power BI, DAX modeling, Power Query, and MySQL.",
         "url": "https://sanjai-analytics.vercel.app/",
         "email": "sanjairam1179@gmail.com",
@@ -228,6 +228,8 @@
   --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.36);
   --shadow-elevated: 0 12px 28px rgba(0, 0, 0, 0.48);
   --grid-dot: var(--border-strong);
+  --print-paper: #FFFFFF;
+  --print-ink: #1C1917;
 
   /* Compatibility Aliases */
   --bg-canvas: var(--bg);
@@ -341,6 +343,8 @@
   --card-shadow: 0 4px 16px rgba(28, 25, 23, 0.05);
   --shadow-elevated: 0 10px 24px rgba(28, 25, 23, 0.09);
   --grid-dot: var(--border-strong);
+  --print-paper: #FFFFFF;
+  --print-ink: #1C1917;
 
   --accent-green-border: rgba(21, 128, 61, 0.25);
 
@@ -698,15 +702,30 @@ img {
   display: block;
 }
 
+/* Top Scroll Progress Indicator */
+.scroll-prog-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 60;
+  pointer-events: none;
+  transition: transform 100ms linear;
+}
+
 .avatar-gold-tick {
   position: absolute;
-  right: -2px;
-  bottom: -2px;
+  top: -4px;
+  right: -4px;
   width: 12px;
   height: 12px;
+  border-top: 2px solid var(--primary);
   border-right: 2px solid var(--primary);
-  border-bottom: 2px solid var(--primary);
-  border-bottom-right-radius: var(--r-card);
+  border-top-right-radius: 6px;
   pointer-events: none;
 }
 
@@ -723,7 +742,7 @@ img {
 .rail-avatar-btn--sm .avatar-gold-tick {
   width: 8px;
   height: 8px;
-  border-bottom-right-radius: var(--r-ctrl);
+  border-top-right-radius: 4px;
 }
 
 .rail-avatar-img {
@@ -890,6 +909,24 @@ img {
 
 .rail-actions .btn {
   width: 100%;
+}
+
+.rail-resume-sublink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  min-height: 24px;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-medium);
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rail-resume-sublink:hover {
+  color: var(--text);
 }
 
 .rail-social-row {
@@ -1720,9 +1757,51 @@ img {
 }
 
 .sa-range {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  accent-color: var(--primary);
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
+}
+
+.sa-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--primary) var(--v, 50%), var(--border-strong) var(--v, 50%));
+}
+
+.sa-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+
+.sa-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+
+.sa-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.sa-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--surface);
 }
 
 .dax-box {
@@ -2378,6 +2457,10 @@ img {
     height: 44px;
   }
 
+  .rail-resume-sublink {
+    min-height: 44px;
+  }
+
   .segmented {
     height: 44px;
   }
@@ -2815,54 +2898,40 @@ html.is-repeat .ql-overlay {
 }
 
 /* ==========================================================================
-   PRINTABLE ATS RESUME DOSSIER (@media print ONLY on page, screen-hidden)
+   PRINT SAFETY (@media print — isolates Ctrl+P on main site cleanly)
    ========================================================================== */
-.print-resume-only {
-  display: none;
-}
-
 @media print {
-  .v2-rail,
-  .mobile-topbar,
-  .floating-pill-bar,
-  .v2-main,
-  .cookie-consent-bar,
-  .modal-backdrop,
+  .scroll-prog-bar,
+  #splash,
+  #quick-loader,
   .sa-splash,
   .ql-overlay,
-  .toast-pill {
+  .cookie-consent-bar,
+  .toast-pill,
+  .skip-link,
+  [role="dialog"],
+  .modal-backdrop,
+  .integrity-lockout-overlay {
     display: none !important;
   }
 
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
   body {
-    background: var(--surface) !important;
+    background: var(--print-paper) !important;
     background-image: none !important;
-    color: var(--text) !important;
+    color: var(--print-ink) !important;
   }
 
-  .print-resume-only {
-    display: block !important;
-    padding: 0;
-  }
-
-  .print-resume-name {
-    font-size: var(--fs-display);
-    line-height: var(--lh-display);
-    font-weight: var(--fw-medium);
-    margin-bottom: var(--s-4);
-  }
-
-  .dossier-section {
-    margin-bottom: var(--s-16);
-    break-inside: avoid;
-  }
-
-  .dossier-section-heading {
-    font-size: var(--fs-body);
-    font-weight: var(--fw-medium);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: var(--s-4);
-    margin-bottom: var(--s-8);
+  .v2-rail,
+  .mobile-topbar,
+  .floating-pill-bar,
+  footer,
+  .v2-footer {
+    position: static !important;
   }
 }
 
@@ -2889,6 +2958,7 @@ html.is-repeat .ql-overlay {
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
+  <div class="scroll-prog-bar" id="sa-top-prog" aria-hidden="true"></div>
 
   <!-- Shared 16px SVG Symbol Sprite (stroke 1.75px, currentColor) -->
   <svg style="display: none;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -3080,6 +3150,7 @@ html.is-repeat .ql-overlay {
             <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
             <span class="btn-label">Download resume</span>
           </button>
+          <a href="resume.html" class="rail-resume-sublink">Open resume (reader and A4)</a>
           <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjairam1179@gmail.com&su=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" data-mailto="mailto:sanjairam1179@gmail.com?subject=Data%20Analytics%20%26%20BI%20Opportunity%20%E2%80%94%20Sanjai%20Ram%20M" target="_blank" rel="noopener noreferrer" class="btn btn-secondary js-email-link">
             <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
             <span>Email me</span>
@@ -3128,6 +3199,7 @@ html.is-repeat .ql-overlay {
               <span>Email me</span>
             </a>
           </div>
+          <div><a href="resume.html" class="rail-resume-sublink">Open resume (reader and A4)</a></div>
         </section>
 
         <!-- SECTION 1: SELECTED RESULTS -->
@@ -3140,7 +3212,7 @@ html.is-repeat .ql-overlay {
 
           <article class="card hero-pipeline-card">
             <h3 class="hero-headline">Messy exports in. Decision-ready models out.</h3>
-            <p class="hero-sub">Power Query M normalization, indexed 3NF SQL warehouses, and 47 documented DAX measures verified against reproducible seeded data.</p>
+            <p class="hero-sub">Final-year student transforming multi-format CSV and Tally ledger exports into normalized 3NF SQL warehouses and DAX reporting models.</p>
             <div class="pipeline-strip" role="img" aria-label="Five-stage analytics pipeline: Raw CSV to Power Query M to 3NF MySQL to DAX model to Power BI">
               <span class="pipeline-node mono" style="--p-step: 0;">Raw CSV</span>
               <span class="pipeline-connector" aria-hidden="true"><span class="pipeline-dot" style="--c-step: 0;"></span></span>
@@ -3157,15 +3229,15 @@ html.is-repeat .ql-overlay {
           <div data-row="results">
             <article class="card result-card">
               <div class="result-num mono js-countup" data-target="12800" data-decimals="0">12,800</div>
-              <p class="result-caption">cleaned from 13,198 raw exports</p>
+              <p class="result-caption">3NF Fact_Sales rows cleaned from 13,198 raw CSV exports with zero drop delta</p>
             </article>
             <article class="card result-card">
               <div class="result-num mono js-countup" data-target="47" data-decimals="0">47</div>
-              <p class="result-caption">Sales 18, OPEX 15, Inventory 14</p>
+              <p class="result-caption">Documented DAX measures across Sales (18), OPEX (15), and Inventory (14) models</p>
             </article>
             <article class="card result-card">
               <div class="result-num result-num--gold mono js-countup" data-target="47.94" data-decimals="2" data-suffix="x">47.94x</div>
-              <p class="result-caption">154x OPEX, 963x Inventory</p>
+              <p class="result-caption">Measured SQL star-schema query speedup on Sales; 154x OPEX and 963x Inventory</p>
             </article>
           </div>
 
@@ -3212,7 +3284,7 @@ html.is-repeat .ql-overlay {
               <button type="button" class="chip" data-filter="finance" aria-pressed="false" onclick="window.filterProjects('finance', this)">Finance</button>
               <button type="button" class="chip" data-filter="inventory" aria-pressed="false" onclick="window.filterProjects('inventory', this)">Inventory</button>
             </div>
-            <span class="section-disclaimer">Synthetic dataset generated with a seeded script (SEED=2026)</span>
+            <span class="section-disclaimer">Synthetic data (SEED=2026)</span>
           </div>
 
           <div class="projects-stack" id="projects-list">
@@ -3220,7 +3292,6 @@ html.is-repeat .ql-overlay {
             <article class="card featured-project-card project-linkable" id="project-izeon" data-category="bi" data-project="sales">
               <div class="project-card-head">
                 <h3 class="project-card-title">Sales and revenue analytics pipeline</h3>
-                <span class="tag mono">SEED=2026</span>
               </div>
               <p class="project-card-summary">
                 End-to-end commercial ETL normalizing messy South India exports (mixed date styles, dirty INR currency text, embedded cities, duplicate entities) into an indexed 3NF star schema across FY24&ndash;26.
@@ -3255,25 +3326,25 @@ html.is-repeat .ql-overlay {
                   <span class="btn-label">Case study</span>
                 </button>
               </div>
-              <div class="inline-accordion" id="cs-panel-sales" aria-hidden="true">
+              <div class="inline-accordion" id="cs-panel-sales" aria-hidden="true" inert>
                 <div class="inline-accordion-inner">
                   <div class="case-study-box">
                     <div class="case-study-steps">
                       <div class="case-step">
                         <span class="case-step-title">01 &middot; Ingest</span>
-                        <p>Extracted 13,198 synthetic messy CSV exports across Chennai, Bangalore, Coimbatore, and Hyderabad with mixed date formats and text-wrapped INR values.</p>
+                        <p>13,198 raw CSV rows with mixed date styles, dirty INR text, embedded cities and duplicate entities.</p>
                       </div>
                       <div class="case-step">
                         <span class="case-step-title">02 &middot; Normalize</span>
-                        <p>Standardized dates, currency text, city extraction, and duplicate customers via Power Query M into 12,800 clean 3NF Fact_Sales and dimension tables.</p>
+                        <p>Power Query M cleaning into an indexed 3NF star schema in MySQL 8, FY24-26.</p>
                       </div>
                       <div class="case-step">
                         <span class="case-step-title">03 &middot; Model</span>
-                        <p>Built 18 documented DAX measures using CALCULATE, TOTALYTD, and SAMEPERIODLASTYEAR on an indexed MySQL 8 / SQLite 3 star schema.</p>
+                        <p>18 documented DAX measures with Indian FY time intelligence.</p>
                       </div>
                       <div class="case-step">
                         <span class="case-step-title">04 &middot; Verify</span>
-                        <p>Automated reconciliation confirmed 0 dropped valid rows, 12,299 fulfilled orders (₹52.77 Cr net revenue, +8.03% YoY), and a measured 47.94x speedup.</p>
+                        <p>Python unittest checks, 12,800 clean rows, measured 47.94x speedup.</p>
                       </div>
                     </div>
                   </div>
@@ -3298,9 +3369,10 @@ html.is-repeat .ql-overlay {
                   </a>
                 </div>
               </div>
-              <div class="inline-accordion" id="cs-panel-opex" aria-hidden="true">
+              <div class="inline-accordion" id="cs-panel-opex" aria-hidden="true" inert>
                 <div class="inline-accordion-inner">
                   <div class="case-study-box">
+                    <p class="project-card-summary">Converts 5,173 Tally Dr/Cr vouchers into 5,038 valid rows in a relational MySQL 8.0 model with 15 DAX measures for departmental OPEX variance and budget allocation.</p>
                     <div class="case-study-steps">
                       <div class="case-step">
                         <span class="case-step-title">01 &middot; Ingest</span>
@@ -3341,9 +3413,10 @@ html.is-repeat .ql-overlay {
                   </a>
                 </div>
               </div>
-              <div class="inline-accordion" id="cs-panel-inventory" aria-hidden="true">
+              <div class="inline-accordion" id="cs-panel-inventory" aria-hidden="true" inert>
                 <div class="inline-accordion-inner">
                   <div class="case-study-box">
+                    <p class="project-card-summary">Models 36,797 stock movements across 4 hubs and 24 SKUs with MySQL CTEs and window functions, plus safety-stock and reorder-point (ROP) logic and 14 DAX measures.</p>
                     <div class="case-study-steps">
                       <div class="case-step">
                         <span class="case-step-title">01 &middot; Ingest</span>
@@ -3495,7 +3568,7 @@ html.is-repeat .ql-overlay {
                     <label for="range-ret">Repeat Customer Rate</label>
                     <span class="slider-val mono" id="ctrl-ret-display">40%</span>
                   </div>
-                  <input type="range" class="sa-range" id="range-ret" min="10" max="80" step="5" value="40" aria-valuetext="40%" oninput="window.recalculateSimulation()">
+                  <input type="range" class="sa-range" id="range-ret" min="10" max="80" step="1" value="40" aria-valuetext="40%" oninput="window.recalculateSimulation()">
                 </div>
               </div>
 
@@ -3560,7 +3633,7 @@ CALCULATE(
                     <span class="btn-label">Show responsibilities</span>
                   </button>
                 </div>
-                <div class="inline-accordion" id="exp-resp-accordion" aria-hidden="true">
+                <div class="inline-accordion" id="exp-resp-accordion" aria-hidden="true" inert>
                   <div class="inline-accordion-inner">
                     <ul class="timeline-bullets">
                       <li>Cleaned multi-format CSV and spreadsheet exports with Power Query M toward 3NF MySQL schemas.</li>
@@ -3634,7 +3707,7 @@ CALCULATE(
               <h3 class="skill-card-title">BI &amp; Visualization</h3>
               <p class="skill-card-desc">Star schema modeling and 47 documented DAX measures with Indian FY time intelligence and ISBLANK guards.</p>
               <div class="tags-cluster">
-                <button type="button" class="chip skill-chip" data-skill="Power BI" data-projects="sales,opex,inventory" aria-pressed="false">Power BI</button>
+                <button type="button" class="chip skill-chip" data-skill="Power BI Pro" data-projects="sales,opex,inventory" aria-pressed="false">Power BI Pro</button>
                 <button type="button" class="chip skill-chip" data-skill="CALCULATE" data-projects="sales,opex,inventory" aria-pressed="false">CALCULATE</button>
                 <button type="button" class="chip skill-chip" data-skill="TOTALYTD" data-projects="sales" aria-pressed="false">TOTALYTD</button>
                 <button type="button" class="chip skill-chip" data-skill="Power Query M" data-projects="sales" aria-pressed="false">Power Query M</button>
@@ -3646,7 +3719,7 @@ CALCULATE(
               <p class="skill-card-desc">3NF normalization, foreign-key integrity constraints, CTEs, window functions, and Python unittest verification.</p>
               <div class="tags-cluster">
                 <button type="button" class="chip skill-chip" data-skill="MySQL 8.0" data-projects="sales,opex,inventory" aria-pressed="false">MySQL 8.0</button>
-                <button type="button" class="chip skill-chip" data-skill="SQLite" data-projects="sales" aria-pressed="false">SQLite</button>
+                <button type="button" class="chip skill-chip" data-skill="SQLite 3" data-projects="sales" aria-pressed="false">SQLite 3</button>
                 <button type="button" class="chip skill-chip" data-skill="3NF Schema" data-projects="sales,opex,inventory" aria-pressed="false">3NF Schema</button>
                 <button type="button" class="chip skill-chip" data-skill="CTEs & LAG" data-projects="inventory" aria-pressed="false">CTEs &amp; LAG</button>
               </div>
@@ -3745,26 +3818,29 @@ CALCULATE(
 
         <!-- SINGLE SITE FOOTER (Min 48px Height, Inline Disclosures, Mandatory Credit Intact) -->
         <footer class="v2-footer" id="sw-footer-colophon" role="contentinfo">
-          <div class="footer-disclosure" id="footer-disclosure-privacy" aria-hidden="true">
+          <div class="footer-disclosure" id="footer-disclosure-privacy" aria-hidden="true" inert>
             <div class="footer-disclosure-inner">
               <div class="footer-disclosure-card">
                 <div class="footer-disclosure-head">
                   <h3 class="footer-disclosure-title">Privacy Policy</h3>
                   <button type="button" class="btn btn-secondary" onclick="window.toggleFooterDisclosure('privacy')" tabindex="-1">Close</button>
                 </div>
-                <p><strong>Data Processing (DPDP Act, 2023):</strong> Inquiries use your email client directly without backend tracking databases. Only essential storage (<code>sa_theme</code>, <code>sa_cookie_consent</code>, <code>sa_intro_seen</code>) is kept locally in your browser.</p>
+                <p><strong>Website:</strong> <a href="https://sanjai-analytics.vercel.app/" class="inline-link" target="_blank" rel="noopener noreferrer">https://sanjai-analytics.vercel.app/</a> &middot; <strong>Owner:</strong> Sanjai Ram M &middot; <strong>Maintenance:</strong> Sarvesh Works (<a href="https://sarveshworks.vercel.app" class="inline-link" target="_blank" rel="noopener noreferrer">sarveshworks.vercel.app</a>)</p>
+                <p>We collect only the contact details voluntarily entered into recruitment inquiries (name, email, message), alongside strictly functional storage (<code>sa_theme</code>, <code>sa_email_sent</code> anti-spam session cookie, and cookie consent choice). No third-party advertising pixels or tracking profiles are used.</p>
+                <p>To request access, correction, or erasure under the DPDP Act 2023, email <strong>sanjairam1179@gmail.com</strong>.</p>
               </div>
             </div>
           </div>
 
-          <div class="footer-disclosure" id="footer-disclosure-terms" aria-hidden="true">
+          <div class="footer-disclosure" id="footer-disclosure-terms" aria-hidden="true" inert>
             <div class="footer-disclosure-inner">
               <div class="footer-disclosure-card">
                 <div class="footer-disclosure-head">
                   <h3 class="footer-disclosure-title">Terms &amp; Conditions</h3>
                   <button type="button" class="btn btn-secondary" onclick="window.toggleFooterDisclosure('terms')" tabindex="-1">Close</button>
                 </div>
-                <p><strong>Simulated Data &amp; Use:</strong> All portfolio metrics, SQL outputs, and charts use synthetic datasets generated via seeded scripts (<code>SEED=2026</code>) and do not represent live employer or Izeon Innovative Pvt Ltd records. You may view or print the <strong>Resume</strong> for hiring evaluation. Indian law (Chennai jurisdiction).</p>
+                <p><strong>Simulated Data Disclaimer:</strong> All interactive metrics, regional breakdowns, SQL outputs, and charts in the Cockpit and Projects sections use synthetic datasets generated via seeded scripts (<code>SEED=2026</code>) solely to demonstrate BI engineering proficiency. They do not represent live employer or Izeon Innovative Pvt Ltd records.</p>
+                <p><strong>Intellectual Property &amp; Acceptable Use:</strong> Portfolio case studies and code belong to Sanjai Ram M, with frontend maintenance by Sarvesh Works. You may view or print the <strong>Resume</strong> for legitimate hiring evaluation. Governed by Indian law (Chennai jurisdiction).</p>
               </div>
             </div>
           </div>
@@ -3804,41 +3880,8 @@ CALCULATE(
     </a>
   </div>
 
-  <!-- Print-Only Single-Column ATS Resume (@media print) -->
-  <section id="resume" class="print-resume-only" aria-label="Printable ATS Resume">
-    <div class="print-resume-name">SANJAI RAM M</div>
-    <p>Data Analyst &amp; Business Intelligence Specialist &middot; Chennai, Tamil Nadu, India</p>
-    <p>Email: sanjairam1179@gmail.com &middot; Phone: +91 9445780179 &middot; GitHub: github.com/sanj2006-ram</p>
-    <div class="dossier-section">
-      <h2 class="dossier-section-heading">01. PROFESSIONAL SUMMARY</h2>
-      <p>Final-year Commerce &amp; Computer Applications student (B.Com CA, Guru Nanak College, CGPA 8.6/10) experienced in transforming messy CSV and Tally exports into 3NF SQL warehouses, Power Query M ETL pipelines, and 47 documented DAX measures.</p>
-    </div>
-    <div class="dossier-section">
-      <h2 class="dossier-section-heading">02. INTERNSHIP EXPERIENCE</h2>
-      <p><strong>Data Analytics &amp; BI Intern &mdash; Izeon Innovative Pvt Ltd</strong> (Dates Pending Confirmation)</p>
-      <ul>
-        <li>Cleaned multi-format spreadsheet/CSV exports with Power Query M toward 3NF MySQL schemas.</li>
-        <li>Practiced DAX measure engineering and Power BI scorecard layouts under supervision.</li>
-      </ul>
-    </div>
-    <div class="dossier-section">
-      <h2 class="dossier-section-heading">03. KEY ANALYTICS PROJECTS (SYNTHETIC SEED=2026 REPOSITORIES)</h2>
-      <ul>
-        <li><strong>Sales &amp; Revenue Analytics Pipeline</strong> (github.com/sanj2006-ram/sales-revenue-analytics-pipeline): 13,198 raw CSV rows cleaned to 12,800 3NF rows (0 drops), 18 DAX measures, 47.94x query speedup.</li>
-        <li><strong>Departmental OPEX Variance &amp; Budget Allocation Model</strong> (github.com/sanj2006-ram/opex-variance-budget-allocation): 5,173 Tally Dr/Cr vouchers to 5,038 valid rows, 15 DAX measures, 154.35x speedup.</li>
-        <li><strong>Retail Inventory Turnover &amp; Stockout Prevention Engine</strong> (github.com/sanj2006-ram/retail-inventory-stockout-engine): 36,797 movements across 4 hubs x 24 SKUs, 14 DAX measures, 963.25x speedup.</li>
-      </ul>
-    </div>
-    <div class="dossier-section">
-      <h2 class="dossier-section-heading">04. EDUCATION &amp; CERTIFICATIONS</h2>
-      <p><strong>B.Com (Computer Applications)</strong> &mdash; Guru Nanak College (2024 &ndash; 2027) &middot; CGPA 8.6 / 10</p>
-      <p><strong>HSC</strong> &mdash; Sitadevi Garodia Hindu Vidyalaya (2024) &middot; 85.0% (Distinction)</p>
-      <p>Certifications: Power BI Data Analyst (Certificate Pending Link), MERN Stack Traineeship (Certificate Pending Link), AI &amp; Cybersecurity Fundamentals (Certificate Pending Link).</p>
-    </div>
-  </section>
-
   <!-- Case Study Modal -->
-  <div class="modal-backdrop" id="modal-case-study" aria-hidden="true" onclick="if(event.target === this) window.closeModal('modal-case-study')">
+  <div class="modal-backdrop" id="modal-case-study" aria-hidden="true" hidden inert onclick="if(event.target === this) window.closeModal('modal-case-study')">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cs-modal-title">
       <div class="modal-header">
         <div>
@@ -3861,7 +3904,7 @@ CALCULATE(
   </div>
 
   <!-- Command Palette Modal (Ctrl/Cmd + K) -->
-  <div class="modal-backdrop" id="modal-command-palette" aria-hidden="true" onclick="if(event.target === this) window.closeModal('modal-command-palette')">
+  <div class="modal-backdrop" id="modal-command-palette" aria-hidden="true" hidden inert onclick="if(event.target === this) window.closeModal('modal-command-palette')">
     <div class="modal-card" role="dialog" aria-modal="true" aria-label="Command Palette">
       <div class="palette-search-box">
         <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
@@ -3903,6 +3946,10 @@ CALCULATE(
           <div><div class="palette-item-title">Download resume</div><div class="palette-item-sub">Open print/PDF view</div></div>
           <span class="tag">PDF</span>
         </button>
+        <button type="button" class="palette-item" onclick="window.closeModal('modal-command-palette'); window.location.href='resume.html';">
+          <div><div class="palette-item-title">Open resume (reader and A4)</div><div class="palette-item-sub">Interactive reader and one-page A4 sheet</div></div>
+          <span class="tag">Resume</span>
+        </button>
         <button type="button" class="palette-item" onclick="window.closeModal('modal-command-palette'); window.copyContactValue('sanjairam1179@gmail.com', document.getElementById('btn-copy-email'), 'Email address copied');">
           <div><div class="palette-item-title">Copy email</div><div class="palette-item-sub">sanjairam1179@gmail.com</div></div>
           <span class="tag">Copy</span>
@@ -3912,7 +3959,7 @@ CALCULATE(
   </div>
 
   <!-- Avatar Preview Modal -->
-  <div class="modal-backdrop" id="modal-avatar-preview" aria-hidden="true" onclick="if(event.target === this) window.closeModal('modal-avatar-preview')">
+  <div class="modal-backdrop" id="modal-avatar-preview" aria-hidden="true" hidden inert onclick="if(event.target === this) window.closeModal('modal-avatar-preview')">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="avatar-modal-title">
       <div class="modal-header">
         <h3 class="modal-title" id="avatar-modal-title">Sanjai Ram M</h3>
@@ -3935,7 +3982,7 @@ CALCULATE(
   </div>
 
   <!-- Sarvesh Works Integrity Fail-Safe Lockdown Overlay -->
-  <div id="integrity-error-overlay" class="integrity-lockout-overlay" aria-hidden="true">
+  <div id="integrity-error-overlay" class="integrity-lockout-overlay" aria-hidden="true" hidden inert>
     <div class="integrity-lockout-box" role="alertdialog" aria-labelledby="lockout-title">
       <h3 class="modal-title" id="lockout-title">Portfolio Integrity Error</h3>
       <p class="project-card-summary">
@@ -3945,7 +3992,7 @@ CALCULATE(
   </div>
 
   <!-- Privacy Policy Modal -->
-  <div class="modal-backdrop" id="modal-privacy-policy" aria-hidden="true" onclick="if(event.target === this) window.closeModal('modal-privacy-policy')">
+  <div class="modal-backdrop" id="modal-privacy-policy" aria-hidden="true" hidden inert onclick="if(event.target === this) window.closeModal('modal-privacy-policy')">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
       <div class="modal-header">
         <div>
@@ -3968,7 +4015,7 @@ CALCULATE(
   </div>
 
   <!-- Terms & Conditions Modal -->
-  <div class="modal-backdrop" id="modal-terms-conditions" aria-hidden="true" onclick="if(event.target === this) window.closeModal('modal-terms-conditions')">
+  <div class="modal-backdrop" id="modal-terms-conditions" aria-hidden="true" hidden inert onclick="if(event.target === this) window.closeModal('modal-terms-conditions')">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
       <div class="modal-header">
         <div>
@@ -3990,7 +4037,7 @@ CALCULATE(
   </div>
 
   <!-- Cookie Consent Banner -->
-  <aside id="cookie-consent-banner" class="cookie-consent-bar" role="region" aria-label="Cookie and Session Consent" style="display:none;">
+  <aside id="cookie-consent-banner" class="cookie-consent-bar" role="region" aria-label="Cookie and Session Consent" hidden inert style="display:none;">
     <div class="cookie-consent-container">
       <p class="cookie-consent-desc">Essential cookies for theme &amp; security.</p>
       <div class="cookie-consent-actions">
@@ -4023,6 +4070,45 @@ CALCULATE(
     5: 'contact'
   };
 
+  /* Single Canonical DATA Integrity Object (Source of Truth) */
+  var DATA = window.SA_PORTFOLIO_DATA = {
+    person: {
+      name: 'Sanjai Ram M',
+      jobTitle: 'Data Analyst & BI Specialist',
+      city: 'Chennai',
+      region: 'Tamil Nadu',
+      country: 'IN',
+      email: 'sanjairam1179@gmail.com',
+      phone: '+91 9445780179',
+      alumniOf: 'Guru Nanak College',
+      cgpa: '8.6 / 10',
+      hsc: '85.0% (Distinction)',
+      github: 'https://github.com/sanj2006-ram',
+      linkedin: 'https://www.linkedin.com/in/sanjai-ram-395627304'
+    },
+    facts: {
+      rawSales: 13198,
+      cleanSales: 12800,
+      daxTotal: 47,
+      daxSales: 18,
+      daxOpex: 15,
+      daxInventory: 14,
+      speedupSales: 47.94,
+      speedupOpex: 154.35,
+      speedupInventory: 963.25,
+      opexVouchers: 5173,
+      opexValid: 5038,
+      invMovements: 36797,
+      orders: 12299,
+      netRevenueCr: 52.77,
+      yoyPct: 8.03,
+      sqlMs: 12.435,
+      defaultRevenue: 180000,
+      defaultMargin: 32,
+      defaultRepeat: 40
+    }
+  };
+
   var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var IS_COARSE_POINTER = !!(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
 
@@ -4052,6 +4138,10 @@ CALCULATE(
       b.setAttribute('aria-label', nextLabel);
       b.setAttribute('title', nextLabel);
     });
+    var metaTheme = document.querySelector('meta[name="theme-color"]:not([media])') || document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#121010' : '#FAF7F2');
+    }
   }
 
   function initTheme() {
@@ -4160,6 +4250,8 @@ CALCULATE(
       if (panel) {
         panel.classList.toggle('is-open', shouldOpen);
         panel.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
+        if (shouldOpen) panel.removeAttribute('inert');
+        else panel.setAttribute('inert', '');
         panel.querySelectorAll('button, a').forEach(function (el) {
           el.setAttribute('tabindex', shouldOpen ? '0' : '-1');
         });
@@ -4223,10 +4315,16 @@ CALCULATE(
     }
 
     window.addEventListener('scroll', function () {
+      var docEl = document.documentElement;
+      var progEl = document.getElementById('sa-top-prog');
+      if (progEl) {
+        var frac = docEl.scrollTop / Math.max(1, docEl.scrollHeight - docEl.clientHeight);
+        progEl.style.transform = 'scaleX(' + Math.min(1, Math.max(0, frac)).toFixed(4) + ')';
+      }
       if (Date.now() < manualNavLockUntil) return;
       if (window.scrollY <= 36) {
         setActiveNav('results');
-      } else if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24)) {
+      } else if ((window.innerHeight + window.scrollY) >= (docEl.scrollHeight - 24)) {
         setActiveNav('contact');
       }
     }, { passive: true });
@@ -4309,9 +4407,26 @@ CALCULATE(
   };
 
   window.printResume = function () {
-    try {
-      window.print();
-    } catch (e) {}
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+      window.open('/Sanjai_Ram_M_Resume.pdf', '_blank', 'noopener');
+      return;
+    }
+    var f = document.createElement('iframe');
+    f.src = '/resume.html?view=page';
+    f.setAttribute('aria-hidden', 'true');
+    f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+    f.onload = function () {
+      setTimeout(function () {
+        try {
+          f.contentWindow.focus();
+          f.contentWindow.print();
+        } catch (e) {}
+      }, 300);
+    };
+    document.body.appendChild(f);
+    setTimeout(function () {
+      if (f.parentNode) f.parentNode.removeChild(f);
+    }, 60000);
   };
 
   window.handleResumeDownload = function (btn) {
@@ -4467,14 +4582,14 @@ CALCULATE(
 
     var BENCHMARK_MODES = {
       speedup: {
-        sales: { scale: 0.563, label: '47.94x speedup' },
-        opex: { scale: 0.734, label: '154.35x speedup' },
-        inventory: { scale: 1, label: '963.25x speedup' }
+        sales: { scale: Math.log10(DATA.facts.speedupSales) / 3, label: DATA.facts.speedupSales + 'x speedup' },
+        opex: { scale: Math.log10(DATA.facts.speedupOpex) / 3, label: DATA.facts.speedupOpex + 'x speedup' },
+        inventory: { scale: Math.log10(DATA.facts.speedupInventory) / 3, label: DATA.facts.speedupInventory + 'x speedup' }
       },
       volume: {
-        sales: { scale: 0.359, label: '13,198 rows' },
-        opex: { scale: 0.141, label: '5,173 vouchers' },
-        inventory: { scale: 1, label: '36,797 movements' }
+        sales: { scale: DATA.facts.rawSales / DATA.facts.invMovements, label: DATA.facts.rawSales.toLocaleString('en-US') + ' rows' },
+        opex: { scale: DATA.facts.opexVouchers / DATA.facts.invMovements, label: DATA.facts.opexVouchers.toLocaleString('en-US') + ' vouchers' },
+        inventory: { scale: 1, label: DATA.facts.invMovements.toLocaleString('en-US') + ' movements' }
       }
     };
 
@@ -4503,6 +4618,8 @@ CALCULATE(
       var willOpen = !panel.classList.contains('is-open');
       panel.classList.toggle('is-open', willOpen);
       panel.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+      if (willOpen) panel.removeAttribute('inert');
+      else panel.setAttribute('inert', '');
       if (triggerEl) {
         triggerEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         var lbl = triggerEl.querySelector('.btn-label');
@@ -4517,6 +4634,8 @@ CALCULATE(
       var willOpen = !panel.classList.contains('is-open');
       panel.classList.toggle('is-open', willOpen);
       panel.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+      if (willOpen) panel.removeAttribute('inert');
+      else panel.setAttribute('inert', '');
       if (btn) {
         btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         var lbl = btn.querySelector('.btn-label');
@@ -4665,6 +4784,13 @@ CALCULATE(
     var revenue = parseFloat(revSlider.value);
     var marginPct = parseFloat(marginSlider.value) / 100;
     var retentionPct = parseFloat(retSlider.value) / 100;
+
+    [revSlider, marginSlider, retSlider].forEach(function (sl) {
+      var mn = parseFloat(sl.min || '0');
+      var mx = parseFloat(sl.max || '100');
+      var pct = mx > mn ? (((parseFloat(sl.value) - mn) / (mx - mn)) * 100).toFixed(2) + '%' : '0%';
+      sl.style.setProperty('--v', pct);
+    });
 
     var revFmt = formatINR(revenue);
     var marginText = marginSlider.value + '%';
@@ -4842,6 +4968,8 @@ CALCULATE(
     if (!modal) return;
     lastFocusedTrigger = triggerEl || document.activeElement;
     window.closeAllModals(true);
+    modal.removeAttribute('hidden');
+    modal.removeAttribute('inert');
     modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -4857,6 +4985,8 @@ CALCULATE(
     if (!modal) return;
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('hidden', '');
+    modal.setAttribute('inert', '');
     document.body.style.overflow = '';
     if (!skipRestoreFocus && lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
       try { lastFocusedTrigger.focus(); } catch (e) {}
@@ -5090,6 +5220,8 @@ CALCULATE(
       if (document.cookie.indexOf('sa_cookie_consent=') !== -1) decided = true;
     } catch (e) {}
     if (!decided) {
+      banner.removeAttribute('hidden');
+      banner.removeAttribute('inert');
       banner.style.display = 'block';
     }
   };
@@ -5110,7 +5242,11 @@ CALCULATE(
       }
     } catch (e) {}
     var banner = document.getElementById('cookie-consent-banner');
-    if (banner) banner.style.display = 'none';
+    if (banner) {
+      banner.style.display = 'none';
+      banner.setAttribute('hidden', '');
+      banner.setAttribute('inert', '');
+    }
   };
 
   /* --------------------------------------------------------------------------
@@ -5206,6 +5342,8 @@ CALCULATE(
 
     function triggerLockdown() {
       if (overlay) {
+        overlay.removeAttribute('hidden');
+        overlay.removeAttribute('inert');
         overlay.classList.add('active');
         overlay.setAttribute('aria-hidden', 'false');
       }
