@@ -98,5 +98,11 @@
       ]
     }
   ],
+  "rewrites": [
+    {
+      "source": "/resume",
+      "destination": "/resume.html"
+    }
+  ],
   "cleanUrls": false
 }
