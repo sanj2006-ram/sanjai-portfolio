@@ -51,6 +51,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      width: 100%;
       padding: var(--s-12) var(--s-16);
       background: var(--rail-glass);
       border-bottom: var(--border-w) solid var(--border);
@@ -58,17 +59,18 @@
       -webkit-backdrop-filter: blur(10px);
     }
     .resume-toolbar-inner {
-      max-width: 920px;
+      max-width: 794px;
+      width: 100%;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--s-8);
     }
     .toolbar-group {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       gap: var(--s-8);
     }
@@ -139,6 +141,9 @@
 
     /* Stage */
     .resume-stage {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       padding: var(--s-24) var(--s-16);
       display: flex;
       flex-direction: column;
@@ -149,38 +154,57 @@
     body[data-mode="page"] .reader-dock { display: none; }
 
     /* ======================================================================
-       A4 PAGE SHEET (#sheet — always paper-white #FAF7F2 & Arial/Helvetica)
+       A4 PAGE SHEET (#sheet — pure white paper #fff, exact 794px width)
        ====================================================================== */
     #page-view {
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
+      display: flex;
+      justify-content: center;
     }
-    .sheet-scale-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 210mm;
+    .sheet-viewport {
+      width: 794px;
+      height: 1123px;
       margin: 0 auto;
       overflow: hidden;
       touch-action: pan-x pan-y pinch-zoom;
     }
-    #sheet {
-      width: 210mm;
-      height: 297mm;
-      min-height: 297mm;
-      background: #FAF7F2;
+    .sheet-scaler {
+      width: 794px;
+      height: 1123px;
+      transform-origin: top left;
+    }
+    #sheet,
+    .sheet {
+      width: 794px;
+      height: 1123px;
+      min-height: 1123px;
+      background: #fff;
       color: #1C1917;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 8.7pt;
       line-height: 1.38;
-      border-top: 7pt solid #8A5A10;
-      padding: 18pt 36pt 42pt 36pt;
-      box-shadow: var(--shadow-elevated);
+      border: 1px solid #D9CFBF;
+      border-radius: 4px;
+      overflow: hidden;
+      padding: 0 36pt;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, .08), 0 14px 36px rgba(28, 25, 23, .14);
       display: flex;
       flex-direction: column;
       gap: 9pt;
-      overflow: hidden;
-      transform-origin: top left;
+      flex-shrink: 0;
+    }
+    .sh-band-top {
+      height: 6pt;
+      background: #8A5A10;
+      margin: 0 -36pt 21pt -36pt;
+      flex-shrink: 0;
+    }
+    .sh-band-bottom {
+      height: 3pt;
+      background: #8A5A10;
+      margin: 0 -36pt;
       flex-shrink: 0;
     }
     #sheet a { color: #1C1917; text-decoration: none; }
@@ -280,15 +304,16 @@
     .sh-footer {
       margin-top: auto;
       padding-top: 6pt;
+      padding-bottom: 13pt;
       border-top: 0.7pt solid #DDD3C4;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      gap: 10pt;
+      text-align: center;
+      width: 100%;
       font-size: 7.7pt;
       color: #5E564F;
     }
-    .sh-footer a { color: #8A5A10; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
 
     /* ======================================================================
        MOBILE INTERACTIVE READER MODE (#reader-view — follows sa_theme)
@@ -435,15 +460,26 @@
     }
     .reader-dock .btn { height: 44px; padding: 0 var(--s-12); border-radius: var(--r-pill); }
 
-    @media (max-width: 540px) {
-      .rd-chip-bar { top: 112px; }
-      .rd-section { scroll-margin-top: 168px; }
+    @media (max-width: 559px) {
+      .tb-lbl { display: none; }
+      .resume-toolbar-inner { gap: 4px; }
+      .toolbar-group { gap: 4px; }
+      .btn-icon-collapse { width: 34px; padding: 0; }
+      .resume-toolbar .icon-btn { width: 34px; }
+      .resume-toolbar .segmented-btn { padding: 0 7px; font-size: 11px; }
+      .btn-dl-pdf { padding: 0 8px; gap: 4px; font-size: 11.5px; flex-shrink: 0; }
+      .rd-chip-bar { top: 69px; }
+      .rd-section { scroll-margin-top: 120px; }
+    }
+    @media (max-width: 379px) {
+      .resume-toolbar-inner { flex-wrap: wrap; }
     }
     @media (max-width: 899px) {
       .btn, .icon-btn { height: 44px; }
       .icon-btn { width: 44px; }
-      .segmented { height: 44px; }
-      .segmented-btn { height: 36px; }
+      .resume-toolbar .btn, .resume-toolbar .icon-btn { height: 40px; }
+      .segmented { height: 40px; }
+      .segmented-btn { height: 32px; }
       .rd-chip { height: 32px; }
     }
 
@@ -467,12 +503,12 @@
 
     @media print {
       @page { size: A4; margin: 0; }
-      body { background: #FAF7F2 !important; background-image: none !important; }
+      body { background: #fff !important; background-image: none !important; }
       .resume-toolbar, #reader-view, .reader-dock, .toast-pill { display: none !important; }
       #page-view { display: block !important; }
       .resume-stage { padding: 0 !important; display: block !important; }
-      .sheet-scale-wrap { height: auto !important; display: block !important; }
-      #sheet { transform: none !important; box-shadow: none !important; margin: 0 !important; }
+      .sheet-viewport, .sheet-scaler { width: auto !important; height: auto !important; transform: none !important; overflow: visible !important; margin: 0 !important; }
+      #sheet, .sheet { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; width: 210mm !important; height: 297mm !important; min-height: 297mm !important; margin: 0 !important; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -481,6 +517,9 @@
 </head>
 <body data-mode="page">
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="icon-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
     <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></symbol>
     <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
   </svg>
@@ -488,7 +527,10 @@
   <header class="resume-toolbar">
     <div class="resume-toolbar-inner">
       <div class="toolbar-group">
-        <a href="index.html" class="btn">Back</a>
+        <a href="index.html" class="btn btn-icon-collapse" aria-label="Back to portfolio" title="Back">
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"/></svg>
+          <span class="tb-lbl">Back</span>
+        </a>
         <div class="segmented" role="group" aria-label="Resume view mode">
           <button type="button" class="segmented-btn" id="btn-mode-reader" aria-pressed="false" onclick="setMode('reader')">Reader</button>
           <button type="button" class="segmented-btn" id="btn-mode-page" aria-pressed="true" onclick="setMode('page')">A4 page</button>
@@ -499,8 +541,14 @@
           <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"/></svg>
           <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"/></svg>
         </button>
-        <button type="button" class="btn" onclick="window.print()">Print</button>
-        <a href="Sanjai_Ram_M_Resume.pdf" download="Sanjai_Ram_M_Resume.pdf" class="btn btn-primary">Download PDF</a>
+        <button type="button" class="btn btn-icon-collapse" aria-label="Print resume" title="Print" onclick="window.print()">
+          <svg class="icon" aria-hidden="true"><use href="#icon-printer"/></svg>
+          <span class="tb-lbl">Print</span>
+        </button>
+        <a href="Sanjai_Ram_M_Resume.pdf" download="Sanjai_Ram_M_Resume.pdf" class="btn btn-primary btn-dl-pdf">
+          <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
+          <span>Download PDF</span>
+        </a>
       </div>
     </div>
   </header>
@@ -508,8 +556,10 @@
   <main class="resume-stage">
     <!-- A4 PAGE VIEW (#sheet) -->
     <div id="page-view">
-      <div class="sheet-scale-wrap" id="sheet-scale-wrap">
-        <article id="sheet" aria-label="Sanjai Ram M A4 Resume">
+      <div class="sheet-viewport" id="sheet-viewport">
+        <div class="sheet-scaler" id="sheet-scaler">
+          <article id="sheet" class="sheet" aria-label="Sanjai Ram M A4 Resume">
+            <div class="sh-band-top" aria-hidden="true"></div>
           <header class="sh-header">
             <div>
               <h1 class="sh-name">SANJAI RAM M</h1>
@@ -658,9 +708,10 @@
 
           <footer class="sh-footer">
             <span>Note: Project metrics derive from seeded synthetic datasets (SEED=2026); private Izeon records omitted.</span>
-            <a href="https://sarveshworks.vercel.app" target="_blank" rel="noopener noreferrer">Maintained &amp; Developed by Sarvesh Works</a>
           </footer>
+          <div class="sh-band-bottom" aria-hidden="true"></div>
         </article>
+        </div>
       </div>
     </div>
 
@@ -838,9 +889,8 @@
         </div>
       </article>
 
-      <footer class="rd-card">
-        <div class="rd-sub">Synthetic dataset note: Project benchmarks use seeded scripts (SEED=2026); private employer records omitted.</div>
-        <div><a class="rd-link" href="https://sarveshworks.vercel.app" target="_blank" rel="noopener noreferrer">Maintained &amp; Developed by Sarvesh Works</a></div>
+      <footer class="rd-card" style="text-align: center;">
+        <div class="rd-sub">Note: Project metrics derive from seeded synthetic datasets (SEED=2026); private Izeon records omitted.</div>
       </footer>
     </div>
   </main>
@@ -888,20 +938,23 @@
 
       function scaleSheet() {
         var sheet = document.getElementById('sheet');
-        var wrap = document.getElementById('sheet-scale-wrap');
-        if (!sheet || !wrap) return;
-        wrap.style.height = '';
-        sheet.style.transform = '';
-        var avail = Math.max(260, wrap.parentElement ? (wrap.parentElement.clientWidth - 32) : wrap.clientWidth);
-        var naturalW = sheet.offsetWidth || 794;
+        var viewport = document.getElementById('sheet-viewport');
+        var scaler = document.getElementById('sheet-scaler');
+        if (!sheet || !viewport || !scaler) return;
+        viewport.style.width = '';
+        viewport.style.height = '';
+        scaler.style.transform = '';
+        var avail = Math.max(260, (document.getElementById('page-view') ? document.getElementById('page-view').clientWidth : window.innerWidth - 32));
+        var naturalW = 794;
+        var naturalH = sheet.offsetHeight || 1123;
         var scale = Math.min(1, avail / naturalW);
         if (scale < 0.999) {
-          sheet.style.transform = 'scale(' + scale.toFixed(4) + ')';
-          wrap.style.width = Math.floor(naturalW * scale) + 'px';
-          wrap.style.height = Math.ceil(sheet.offsetHeight * scale) + 'px';
+          scaler.style.transform = 'scale(' + scale.toFixed(4) + ')';
+          viewport.style.width = Math.round(naturalW * scale) + 'px';
+          viewport.style.height = Math.round(naturalH * scale) + 'px';
         } else {
-          wrap.style.width = '';
-          wrap.style.height = '';
+          viewport.style.width = naturalW + 'px';
+          viewport.style.height = Math.round(naturalH) + 'px';
         }
       }
 
