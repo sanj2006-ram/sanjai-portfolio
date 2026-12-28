@@ -347,15 +347,30 @@ img {
   display: block;
 }
 
+/* Top Scroll Progress Indicator */
+.scroll-prog-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 60;
+  pointer-events: none;
+  transition: transform 100ms linear;
+}
+
 .avatar-gold-tick {
   position: absolute;
-  right: -2px;
-  bottom: -2px;
+  top: -4px;
+  right: -4px;
   width: 12px;
   height: 12px;
+  border-top: 2px solid var(--primary);
   border-right: 2px solid var(--primary);
-  border-bottom: 2px solid var(--primary);
-  border-bottom-right-radius: var(--r-card);
+  border-top-right-radius: 6px;
   pointer-events: none;
 }
 
@@ -372,7 +387,7 @@ img {
 .rail-avatar-btn--sm .avatar-gold-tick {
   width: 8px;
   height: 8px;
-  border-bottom-right-radius: var(--r-ctrl);
+  border-top-right-radius: 4px;
 }
 
 .rail-avatar-img {
@@ -539,6 +554,24 @@ img {
 
 .rail-actions .btn {
   width: 100%;
+}
+
+.rail-resume-sublink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  min-height: 24px;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-medium);
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rail-resume-sublink:hover {
+  color: var(--text);
 }
 
 .rail-social-row {
@@ -1369,9 +1402,51 @@ img {
 }
 
 .sa-range {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  accent-color: var(--primary);
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
+}
+
+.sa-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--primary) var(--v, 50%), var(--border-strong) var(--v, 50%));
+}
+
+.sa-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+
+.sa-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+
+.sa-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.sa-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--surface);
 }
 
 .dax-box {
@@ -2027,6 +2102,10 @@ img {
     height: 44px;
   }
 
+  .rail-resume-sublink {
+    min-height: 44px;
+  }
+
   .segmented {
     height: 44px;
   }
@@ -2464,54 +2543,40 @@ html.is-repeat .ql-overlay {
 }
 
 /* ==========================================================================
-   PRINTABLE ATS RESUME DOSSIER (@media print ONLY on page, screen-hidden)
+   PRINT SAFETY (@media print — isolates Ctrl+P on main site cleanly)
    ========================================================================== */
-.print-resume-only {
-  display: none;
-}
-
 @media print {
-  .v2-rail,
-  .mobile-topbar,
-  .floating-pill-bar,
-  .v2-main,
-  .cookie-consent-bar,
-  .modal-backdrop,
+  .scroll-prog-bar,
+  #splash,
+  #quick-loader,
   .sa-splash,
   .ql-overlay,
-  .toast-pill {
+  .cookie-consent-bar,
+  .toast-pill,
+  .skip-link,
+  [role="dialog"],
+  .modal-backdrop,
+  .integrity-lockout-overlay {
     display: none !important;
   }
 
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
   body {
-    background: var(--surface) !important;
+    background: var(--print-paper) !important;
     background-image: none !important;
-    color: var(--text) !important;
+    color: var(--print-ink) !important;
   }
 
-  .print-resume-only {
-    display: block !important;
-    padding: 0;
-  }
-
-  .print-resume-name {
-    font-size: var(--fs-display);
-    line-height: var(--lh-display);
-    font-weight: var(--fw-medium);
-    margin-bottom: var(--s-4);
-  }
-
-  .dossier-section {
-    margin-bottom: var(--s-16);
-    break-inside: avoid;
-  }
-
-  .dossier-section-heading {
-    font-size: var(--fs-body);
-    font-weight: var(--fw-medium);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: var(--s-4);
-    margin-bottom: var(--s-8);
+  .v2-rail,
+  .mobile-topbar,
+  .floating-pill-bar,
+  footer,
+  .v2-footer {
+    position: static !important;
   }
 }
 

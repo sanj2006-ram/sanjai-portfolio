@@ -66,6 +66,8 @@
   --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.36);
   --shadow-elevated: 0 12px 28px rgba(0, 0, 0, 0.48);
   --grid-dot: var(--border-strong);
+  --print-paper: #FFFFFF;
+  --print-ink: #1C1917;
 
   /* Compatibility Aliases */
   --bg-canvas: var(--bg);
@@ -179,6 +181,8 @@
   --card-shadow: 0 4px 16px rgba(28, 25, 23, 0.05);
   --shadow-elevated: 0 10px 24px rgba(28, 25, 23, 0.09);
   --grid-dot: var(--border-strong);
+  --print-paper: #FFFFFF;
+  --print-ink: #1C1917;
 
   --accent-green-border: rgba(21, 128, 61, 0.25);
 
